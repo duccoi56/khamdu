@@ -1,4 +1,4 @@
-KHAM DƯ — CẨM NANG & CÔNG CỤ PHONG THỦY CHÍNH TÔNG (v28.19 · HOÀN TẤT 100% GÓI 1A–3E · 100% OFFLINE)
+KHAM DƯ — CẨM NANG & CÔNG CỤ PHONG THỦY CHÍNH TÔNG (v28.20 · HOÀN TẤT 100% GÓI 1A–3E · 100% OFFLINE)
 ======================================================================================================
 
 Điểm mới ở bản v27.0 (Gói Vá QA 1 & 2):
@@ -8,7 +8,7 @@ KHAM DƯ — CẨM NANG & CÔNG CỤ PHONG THỦY CHÍNH TÔNG (v28.19 · HOÀN 
 - Nâng cấp Service Worker (lọc riêng yêu cầu GET + fallback offline về ./index.html) và chống kéo cuộn nền trên iOS Safari (.ios-sheet overscroll-behavior: contain).
 - Đồng bộ phiên bản v27.0 trong tệp sao lưu JSON và tài liệu hướng dẫn.
 
-Tổng quan toàn bộ tính năng hiện có (v28.19):
+Tổng quan toàn bộ tính năng hiện có (v28.20):
 - 21 Chương học chuyên sâu (kèm hộp Ghi nhớ nhanh và trích dẫn ẩn 3 lớp Kinh điển · Drive · Hiệu đính).
 - 212 Thuật ngữ chuẩn chữ Hán phồn thể (212/212 thuật ngữ đủ trường & gắn thẻ chạm-giải-nghĩa trực tiếp trong bài; 0 mục mồ côi; đã đối chiếu trực tiếp 12/36 tập Drive).
 - 64 câu Mini-Quiz (đảo phương án ngẫu nhiên, cân bằng độ dài) + Bài kiểm tra cuối khóa 20 câu + 47 Thẻ Ghi Nhớ (Flashcards, 0 thẻ bị cắt, ≤ 160 ký tự) có bộ lọc "Chỉ ôn chưa thuộc".
@@ -16,7 +16,7 @@ Tổng quan toàn bộ tính năng hiện có (v28.19):
 - 6 Công cụ tính toán thực chiến (Quái Mệnh Lập Xuân, Thước Lỗ Ban 52.2/42.9/38.8 cm, Tinh Bàn 24 Sơn + Thế Quái + Lưu Niên 2025–2035, Áp Mặt Bằng, Trạch Nhật 2025–2030, Khảo sát Loan Đầu 39 mục (13 mục × 3 loại nhà, đủ 3 mức chi phí)) + Trợ lý 5 Bước + Bảng Tra Nhanh 1 Trang + 3 Sơ đồ Trực quan Nhập môn + Lộ trình 30 Ngày.
 
 Hướng dẫn mở nhanh:
-- Mở trực tiếp tệp index.html trên trình duyệt, hoặc triển khai thư mục kham-du-v28.19 lên máy chủ tĩnh/HTTPS và chọn "Thêm vào Màn hình chính" (Add to Home Screen) trên iPhone/iPad để dùng như ứng dụng offline 100%.
+- Mở trực tiếp tệp index.html trên trình duyệt, hoặc triển khai thư mục kham-du-v28.20 lên máy chủ tĩnh/HTTPS và chọn "Thêm vào Màn hình chính" (Add to Home Screen) trên iPhone/iPad để dùng như ứng dụng offline 100%.
 
 
 === v27.4 (Hoàn thiện Gói 1 + Gói 2 + Gói 3) ===
@@ -98,7 +98,7 @@ Cập nhật v28.18 (Gói 2E — An toàn cháy, pháp lý, nồm ẩm):
 - Bổ sung mục chuyên sâu về An toàn cháy, chung cư mini, pháp lý giao dịch và kiểm soát nồm ẩm tại Chương 15, Chương 16 (kèm bảng giếng trời theo chiều sâu nhà).
 - Nâng cấp Chương 20 từ 5 lên 7 lỗi 'Đèn Đỏ' (bổ sung Đèn Đỏ #6: chỉ có 1 lối thoát nạn/bịt lồng sắt và Đèn Đỏ #7: không rõ giấy tờ pháp lý/vướng quy hoạch).
 - Mở rộng Khảo sát Loan Đầu thêm 3 mục/loại nhà (10 → 13 mục × 3 loại = 39 mục, giữ chuẩn thang 100/100 điểm và đủ 3 mức chi phí cho 39/39 mục).
-- Toàn bộ điều khoản pháp luật (Luật PCCC và CNCH 55/2024/QH15, Sửa đổi 1:2023 QCVN 06:2022/BXD, Luật Nhà ở 27/2023/QH15, Luật Đất đai 31/2024/QH15) đã đối chiếu văn bản gốc.
+- Toàn bộ điều khoản pháp luật (Luật PCCC và CNCH 55/2024/QH15, Sửa đổi 1:2023 QCVN 06:2022/BXD, Luật Nhà ở 27/2023/QH15, Luật Đất đai 31/2024/QH15) đã đối chiếu văn bản gốc. (Hiệu đính v28.20: hai chỗ khi đó ghi sai — Điều 57 Luật Nhà ở và mức lối đi 90 cm gán cho QCVN 06 — nay đã sửa.)
 
 Cập nhật v28.18 (Gói 2F — Nhà hướng Nam trong Vận 9 · Hoàn tất 100% Ưu tiên 2):
 - Bổ sung mục riêng '4. Nhà hướng Nam trong Vận 9: Không xấu — và cách bố trí đúng' kèm sơ đồ SVG (có mũi tên Bắc, phân biệt Ngọ 180°/Đinh 195° Hội Tọa và Bính 165° Hội Hướng, lộ trình 3 mức chi phí) tại Chương 10.
@@ -107,7 +107,7 @@ Cập nhật v28.18 (Gói 2F — Nhà hướng Nam trong Vận 9 · Hoàn tất 
 
 Cập nhật v28.18 (Gói 3A — Tối ưu Quiz F-01 đến F-06):
 - F-01: Đảo ngẫu nhiên thứ tự phương án (Fisher-Yates) khi hiển thị và đảo lại khi bấm Làm lại chương, vẫn giữ nguyên tương thích đáp án đã lưu.
-- F-02: Cân bằng độ dài phương án ở 21+ câu (đáp án đúng dài nhất giảm xuống ≤ 24/64 câu, loại bỏ hoàn toàn các câu dài gấp ≥ 1,6 lần).
+- F-02: Cân bằng độ dài phương án ở 21+ câu (đáp án đúng dài nhất giảm xuống ≤ 24/64 câu, so với phương án nhiễu dài nhất thì không câu nào dài gấp ≥ 1,6 lần; v28.20 cân thêm các câu có một phương án nhiễu quá ngắn).
 - F-03: Thay thế 2 câu hỏi kiến thức chưa dạy (Quiz 2 Q2 & Quiz 5 Q2) bằng câu tình huống đúng nội dung chương.
 - F-04, F-05, F-06: Sửa phương án nhiễu trùng nghĩa (Quiz 18 Q1), bổ sung lưu ý Vận 9 không có Vượng Sơn Vượng Hướng (Quiz 10 Q2) và tách lỗi Đèn Đỏ đơn lẻ (Quiz 20 Q1); bảo đảm 21/21 chương đều có ít nhất 1 câu tình huống.
 
@@ -133,3 +133,13 @@ Cập nhật v28.19 (Vá 5 điểm tồn dư sau kiểm định độc lập):
 - Đồng bộ chân trang giao diện sang số đếm động từ dữ liệu thực tế (21 Chương · 64 Quiz · 212 Thuật ngữ · 47 Flashcards) và phiên bản v28.19.
 - Hiệu đính tổ hợp Song Tinh 1–3 ("sao 1 là sinh khí" thay cho "vượng") và đổi màu tổ hợp 8–8 từ "good" sang "warn" (trung bình) cho khớp trạng thái Thoái Khí (mục 3.5).
 - Đồng bộ thông số tổng quan trong README.txt và bổ sung kiểm tra chống hồi quy các điểm trên vào self-test.mjs.
+
+Cập nhật v28.20 (Vá các điểm còn lại sau lần kiểm v28.19):
+- La Kinh: Tinh Bàn lập theo Bắc từ, tức đúng số đọc trên la bàn. Độ từ thiên chỉ dùng để quy đổi sang góc trên bản đồ, không cộng vào số chốt nữa; mở lại la bàn không còn bị cộng lần hai.
+- Nhà hướng 0° (chính Bắc) không còn bị đổi thành 180° khi mở từ án lệ, la bàn, hồ sơ nhà hoặc báo cáo. Mở Tinh Bàn từ án lệ tự đặt lại Lưu Niên, Lưu Nguyệt và chế độ quẻ.
+- Pháp luật: sửa Điều 57 Luật Nhà ở 27/2023/QH15 (có căn hộ để bán hoặc cho thuê mua thì phải theo dự án dù ít căn; mốc 20 căn chỉ áp cho nhà chỉ để cho thuê). Bỏ mức lối đi 90 cm gán nhầm cho QCVN 06, đổi thành khuyến nghị từ 1 m. Luật Nhà ở sửa đổi có hiệu lực từ 01/7/2027, cần đối chiếu lại khi đó.
+- Huyền Không: viết lại điều kiện Thành Môn (Vận Tinh phải bay nghịch), sửa sơn Thiên Nguyên của quẻ Tốn (Tốn, không phải Thìn), sửa Tam Sát tọa Tý (Dần, Ngọ, Tuất) và thêm Đông Bắc (Tuế Phá 2027).
+- Vẽ lại sơ đồ 4 án lệ (Án lệ 02, 04, 05 và Đô thị VN 06) cho đúng phương vị; xoay đúng mũi tên Bắc ở Đô thị VN 02, 04, 05.
+- Sửa số bài, số trang và tên sách ở các mục Giao Kiếm, Hồi Lộc, Nhị Ngũ, Tứ Nhất, Bát Cửu, Mộc Hỏa, Kim Lâu, Hoang Ốc, Thước Lỗ Ban, Phong Thủy; gộp hai mục Nhật Phá về một mục chính.
+- An toàn bếp: ưu tiên khoảng đệm mặt đá hoặc inox khô; đồ gỗ và cây xanh cách mép bếp ít nhất 30–40 cm.
+- self-test.mjs có thêm mục 9 để bắt lại các lỗi trên nếu tái diễn.

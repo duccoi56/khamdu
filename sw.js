@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kham-du-v28-19-offline';
+const CACHE_NAME = 'kham-du-v28-20-offline';
 const ASSETS = [
   './',
   './index.html',

@@ -1022,7 +1022,7 @@
     <div class="px-5 pt-1 pb-3 flex items-center justify-between border-b" style="border-color: var(--border-hairline);">
       <div>
         <h2 id="cheat-sheet-title" class="text-[18px] font-bold tracking-tight">Bảng Tra Nhanh 1 Trang</h2>
-        <div class="text-[11.5px]" style="color: var(--text-tertiary);">4 bảng nền tảng gói gọn · Tra cứu trong 3 giây</div>
+        <div class="text-[11.5px]" style="color: var(--text-tertiary);">6 bảng nền tảng gói gọn · Tra cứu trong 3 giây</div>
       </div>
       <button type="button" class="sheet-close-btn w-8 h-8 rounded-full flex items-center justify-center active:opacity-60" style="background: var(--bg-subtle); color: var(--text-secondary);" aria-label="Đóng">
         <i data-lucide="x" class="w-4 h-4"></i>
@@ -1089,7 +1089,7 @@
     <div id="remedy-guide-body" class="px-5 py-4 overflow-y-auto space-y-4" style="max-height: 78vh;"></div>
   </div>
 
-  <!-- iOS Bottom Sheet: 20-Question Final Exam (Day 30 — v28.19) -->
+  <!-- iOS Bottom Sheet: 20-Question Final Exam (Day 30 — v28.20) -->
   <div id="final-exam-sheet" class="ios-sheet" role="dialog" aria-modal="true" aria-labelledby="final-exam-title">
     <div class="sheet-grabber"></div>
     <div class="px-5 pt-1 pb-3 flex items-center justify-between border-b" style="border-color: var(--border-hairline);">
@@ -1218,8 +1218,8 @@
           <!-- Center Readout Overlay -->
           <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
             <div id="compass-live-deg" class="text-[26px] font-extrabold leading-none" style="color: var(--accent);">180.0°</div>
-            <div id="compass-live-mt" class="text-[11.5px] font-bold mt-1" style="color: var(--text-primary);">Tọa Tý · Hướng Ngọ</div>
-            <div id="compass-live-kiem" class="text-[10.5px] font-semibold mt-0.5" style="color: var(--good);">Chính hướng</div>
+            <div id="compass-live-mt" class="text-[11.5px] font-bold mt-1 leading-tight" style="color: var(--text-primary); max-width: 92px; white-space: pre-line;">Tọa Tý&#10;Hướng Ngọ</div>
+            <div id="compass-live-kiem" class="text-[10.5px] font-semibold mt-0.5 leading-tight" style="color: var(--good); max-width: 92px;">Chính hướng</div>
           </div>
         </div>
       </div>
@@ -1247,17 +1247,18 @@
         </div>
         <div>
           <div class="flex items-center justify-between text-[12px] font-semibold mb-1">
-            <span style="color: var(--text-secondary);">Hiệu chỉnh độ lệch từ trường (Declination)</span>
+            <span style="color: var(--text-secondary);">Độ từ thiên (quy đổi La Kinh ↔ bản đồ)</span>
             <span id="compass-decl-val" style="color: var(--gold);">0.0°</span>
           </div>
-          <input id="compass-decl-slider" type="range" min="-5" max="5" step="0.1" value="0" class="ios-slider" aria-label="Hiệu chỉnh độ lệch từ trường" />
+          <input id="compass-decl-slider" type="range" min="-5" max="5" step="0.1" value="0" class="ios-slider" aria-label="Độ từ thiên để quy đổi sang bản đồ" />
           <div class="flex flex-wrap gap-1.5 mt-2">
             <button type="button" class="compass-decl-preset px-2 py-1 rounded-lg text-[11px] font-semibold" data-decl="-1.7" style="background: var(--bg-card); color: var(--text-secondary); border: 1px solid var(--border-subtle);">Hà Nội (−1.7°)</button>
             <button type="button" class="compass-decl-preset px-2 py-1 rounded-lg text-[11px] font-semibold" data-decl="-1.4" style="background: var(--bg-card); color: var(--text-secondary); border: 1px solid var(--border-subtle);">Đà Nẵng (−1.4°)</button>
             <button type="button" class="compass-decl-preset px-2 py-1 rounded-lg text-[11px] font-semibold" data-decl="-0.6" style="background: var(--bg-card); color: var(--text-secondary); border: 1px solid var(--border-subtle);">TP.HCM (−0.6°)</button>
-            <button type="button" class="compass-decl-preset px-2 py-1 rounded-lg text-[11px] font-semibold" data-decl="0" style="background: var(--bg-card); color: var(--text-secondary); border: 1px solid var(--border-subtle);">Bắc từ gốc (0°)</button>
+            <button type="button" class="compass-decl-preset px-2 py-1 rounded-lg text-[11px] font-semibold" data-decl="0" style="background: var(--bg-card); color: var(--text-secondary); border: 1px solid var(--border-subtle);">Không quy đổi (0°)</button>
           </div>
-          <p class="text-[10.5px] mt-1.5 leading-snug" style="color: var(--text-tertiary);">Độ từ thiên (WMM 2026) dùng khi đối chiếu Bắc từ của La Kinh với Bắc thật trên bản đồ vệ tinh; tại Hà Nội (−1,7°) đủ ảnh hưởng ngưỡng 3° Thế Quái.</p>
+          <div id="compass-map-deg" class="text-[12px] font-semibold mt-2" style="color: var(--gold);"></div>
+          <p class="text-[11px] mt-1 leading-snug" style="color: var(--text-tertiary);">Tinh Bàn dùng số La Kinh (Bắc từ), nên số chốt không đổi khi bạn chọn thành phố. Nếu chỉ có góc đo trên bản đồ thì cộng thêm: Hà Nội 1,7°, Đà Nẵng 1,4°, TP.HCM 0,6° (WMM 2026).</p>
         </div>
       </div>
 
@@ -1464,7 +1465,7 @@
     "example": "Nhà phố có khoảng sân lùi thoáng sáng phía trước và không bị gió lùa xuyên thẳng từ cửa chính ra cửa hậu là biểu hiện thực tiễn của Phong Thủy tốt.",
     "citation": {
       "classic": "Táng Thư (Quách Phác, đời Tấn) — Nội Thiên, câu 9–11: 'Khí thừa phong tắc tán, giới thủy tắc chỉ'.",
-      "drive": "Tuyển tập Phong Thủy chọn lọc số 9 · Bài 18 (tr. 36–37) & Bài 14 (tr. 68)."
+      "drive": "Tuyển tập Phong Thủy chọn lọc số 9 · Bài 18 (tr. 87–91) & Bài 14 (tr. 68)."
     },
     "related": [
       "sinh-khi",
@@ -2067,11 +2068,11 @@
     "category": "Bát Trạch",
     "short": "Quẻ Bát Quái gắn với năm sinh (tính theo tiết Lập Xuân) và giới tính của mỗi người trong Bát Trạch.",
     "detail": "Quái Mệnh KHÁC hoàn toàn với Ngũ Hành Nạp Âm (ví dụ cùng sinh năm 1993 Kiếm Phong Kim nhưng Nam là Đoài Kim, Nữ là Cấn Thổ). Công thức chuẩn: lấy tổng rút gọn s = ((năm − 1) mod 9) + 1; Nam = ((11 − s − 1) mod 9) + 1 (5 quy Khôn 2); Nữ = ((s + 4 − 1) mod 9) + 1 (5 quy Cấn 8).",
-    "example": "Nam sinh 1993 có s = 4 → 11 − 4 = 7 (Đoài, Tây Tứ Mệnh). Nữ sinh 1993 có 4 + 4 = 8 (Cấn, Tây Tứ Mệnh). Lưu ý người sinh trước tiết Lập Xuân (~4/2) tính theo năm trước.",
+    "example": "Nam sinh 1993 có s = 4 → 11 − 4 = 7 (Đoài, Tây Tứ Mệnh). Nữ sinh 1993 có 4 + 4 = 8 (Cấn, Tây Tứ Mệnh). Lưu ý người sinh trước tiết Lập Xuân (3–5/2, tùy năm) tính theo năm trước.",
     "citation": {
       "classic": "Bát Trạch Minh Cảnh (Nhược Quan Đạo Nhân) — Niên Mệnh phối Quái.",
       "drive": "Tuyển tập số 21 · Bài 42 (tr. 120–121).",
-      "revision": "Hiệu đính lỗi in tại Tập 21 tr. 120: đoạn văn mở đầu viết nhầm Nam 1993 là Ly, trong khi công thức và bảng tra chuẩn ngay bên dưới xác nhận là Đoài (7)."
+      "revision": "Hiệu đính lỗi in tại Tập 21 tr. 119–120: bài viết Nam 1993 là Ly, nhưng tính theo chính công thức trong bài (100 − 93 = 7) thì ra Đoài (7)."
     },
     "related": [
       "dong-tay-tu-trach",
@@ -2418,7 +2419,7 @@
     "etymology": "Sao số 5 hành Thổ, vốn ngự Trung Cung — đại hung tinh khi thất vận",
     "category": "Huyền Không",
     "short": "Hung tinh mạnh nhất trong Huyền Không khi thất vận, đại kỵ động thổ, khoan đục, tiếng ồn lớn và lửa mạnh.",
-    "detail": "Cổ quyết dạy Ngũ Hoàng 'nghi tĩnh bất nghi động' (chỉ nên giữ yên, tuyệt đối không kích động). Gặp Hỏa (màu đỏ, bếp, đèn sáng gắt) sẽ làm Hỏa sinh Thổ tăng hung tính. Phép hóa giải chuẩn theo Ngũ Hành là dùng hành Kim tĩnh (vật kim loại đặc tròn, đồng tiền cổ, gam trắng/xám, giữ yên lặng — tránh vật động phát âm thanh như chuông gió hay đồng hồ quả lắc) để tiết khí Thổ.",
+    "detail": "Cổ quyết dạy Ngũ Hoàng 'nghi tĩnh bất nghi động' (chỉ nên giữ yên, tuyệt đối không kích động). Gặp Hỏa (màu đỏ, bếp, đèn sáng gắt) sẽ làm Hỏa sinh Thổ tăng hung tính. Phép hóa giải chuẩn theo Ngũ Hành là dùng hành Kim tĩnh (vật kim loại đặc tròn, gam trắng/xám, giữ yên lặng — tránh vật động phát âm thanh như chuông gió hay đồng hồ quả lắc) để tiết khí Thổ.",
     "example": "Mỗi năm cần xem phương vị Ngũ Hoàng Lưu Niên bay tới cung nào của nhà để tránh sửa chữa, đục tường tại góc đó trong suốt năm.",
     "citation": {
       "classic": "Thẩm Thị Huyền Không Học — Ngũ Hoàng hội lực.",
@@ -3003,8 +3004,8 @@
     "etymology": "Xuyên (đâm thẳng qua) · Tâm (trung tâm ngôi nhà)",
     "category": "Sát Khí & Hóa Giải",
     "short": "Thế có dầm xà, hành lang hoặc đường hầm đâm xuyên qua tâm nhà (trường hợp cửa trước thông thẳng cửa sau gọi chuẩn là Xuyên Đường Sát; nhiều sách gọi tương đương là Xuyên Tâm Sát).",
-    "detail": "Khi cửa trước và cửa sau thẳng hàng, luồng khí đi vào lập tức thoát thẳng ra ngoài mà không kịp lưu chuyển nuôi dưỡng các phòng — dân gian gọi là 'tiền vào cửa trước, ra cửa sau'. Trường hợp dưới nền có hầm chui hoặc đường ống lớn chạy ngang cũng gây bất ổn nền khí.",
-    "example": "Đặt bình phong, kệ trang trí lệch trục hoặc thiết kế sảnh đệm (huyền quan) ngay sau cửa chính để bẻ cong luồng khí đi chậm lại.",
+    "detail": "Dầm lớn hoặc hành lang dài chạy qua đúng tâm nhà sẽ cắt mặt bằng làm hai nửa: chỗ ngồi, chỗ nằm dưới dầm thấy nặng đầu, còn hành lang kéo gió và tiếng ồn chạy suốt nhà. Dưới nền có hầm chui hoặc đường ống lớn chạy ngang tâm nhà cũng được xếp vào thế này. Riêng cửa trước nhìn thẳng cửa sau là Xuyên Đường Sát, xem mục đó.",
+    "example": "Nhà có dầm chính chạy giữa phòng khách ra tận bếp: đóng trần phẳng che dầm, dời sofa và bàn ăn khỏi mặt dưới dầm. Hành lang xuyên giữa nhà thì đặt kệ thấp hoặc cửa ngăn ở giữa đường để chặn bớt gió và tiếng ồn.",
     "citation": {
       "classic": "Dương Trạch Tam Yếu; Táng Thư (Tàng Phong Tụ Khí).",
       "drive": "Tuyển tập số 12 · Bài 94; Tuyển tập số 22 · Bài 2."
@@ -3954,7 +3955,7 @@
     "detail": "Càn Kim (6) và Đoài Kim (7) cùng hành Kim nhưng khác tính dương–âm nên dễ sinh tương chiến khi thất vận. Hóa giải chuẩn bằng hành Thủy (màu xanh dương dịu, nước tĩnh sạch nếu hợp vị trí) để Kim sinh Thủy tiết sát.",
     "citation": {
       "classic": "Huyền Không Bí Chỉ; Thẩm Thị Huyền Không Học.",
-      "drive": "Tuyển tập số 19 · Bài 84 (tr. 462–466: Bưu cục Giao Kiếm Sát)."
+      "drive": "Tuyển tập số 26 · Bài 3 (tr. 20–21); Tuyển tập số 19 · Bài 75 (tr. 411, 413)."
     },
     "example": "Tại cung có cặp sao 6–7 (Lục Bạch gặp Thất Xích) trong Vận 9: giữ khu vực gọn gàng, tránh đặt vật sắc nhọn hoặc máy móc va đập, ưu tiên gam màu xanh dương dịu (Thủy tiết Kim).",
     "related": [
@@ -3971,7 +3972,7 @@
     "short": "Sát cục nặng khi Nhị Hắc Bệnh Phù gặp Ngũ Hoàng Đại Sát cùng một cung.",
     "detail": "Kinh điển ghi 'Nhị Ngũ giao gia, tất tổn chủ'. Cung có 2–5 đại kỵ động thổ, khoan đục, đặt bếp lửa hay cửa chính; hóa giải chủ lực bằng giữ yên tĩnh tuyệt đối và dùng hành Kim mạnh (trắng, bạc, kim loại tĩnh) để tiết Thổ khí.",
     "citation": {
-      "classic": "Phi Tinh Phú; Thẩm Thị Huyền Không Học.",
+      "classic": "Tử Bạch Quyết; Thẩm Thị Huyền Không Học.",
       "drive": "Tuyển tập số 24 · Bài 20 & Bài 40 (tr. 215–217)."
     },
     "example": "Cung có cặp 2–5 (Nhị Hắc gặp Ngũ Hoàng): giữ yên tĩnh tuyệt đối, không khoan đục sửa chữa và tránh đèn đỏ/bếp lửa (Hỏa sinh Thổ); chỉ dùng hành Kim tĩnh (vật kim loại đặc, gam trắng/xám) để tiết khí Thổ.",
@@ -3990,7 +3991,7 @@
     "detail": "Đặc biệt cần lưu ý trong Vận 9 khi Hỏa khí cực vượng. Hóa giải bằng hành Thổ thông quan (màu be/vàng đất, gốm sứ) và kiểm tra kỹ an toàn dây điện, ổ cắm, bếp nhiệt tại cung này.",
     "citation": {
       "classic": "Huyền Không Bí Chỉ.",
-      "drive": "Tuyển tập số 19 · Bài 85 (tr. 467–470)."
+      "drive": "Tuyển tập số 19 · Bài 63 (tr. 345); Tuyển tập số 24 · Bài 29 (tr. 160–161: cặp 7–9 và nguy cơ cháy)."
     },
     "example": "Góc nhà có cặp 9–7 (Cửu Tử Hỏa khắc Thất Xích Kim) đặt bếp hoặc ổ điện quá tải: cần rà soát an toàn điện, lắp thiết bị báo khói và tiết chế màu đỏ gắt bằng vật liệu Thổ trung hòa (gốm, đá màu be).",
     "related": [
@@ -4007,7 +4008,7 @@
     "short": "Cách cục Văn Xương bậc nhất trong Huyền Không, chủ trí tuệ, thi cử, sáng tác và thanh danh.",
     "detail": "Thủy sinh Mộc hữu tình giúp tư duy mạch lạc, rất hợp bố trí phòng học, phòng làm việc hoặc thư phòng. Chỉ cần giữ sáng sạch, thoáng khí để phát huy cát tính. [Xem mục chính: Nhất Tứ Đồng Cung].",
     "citation": {
-      "classic": "Phi Tinh Phú; Thẩm Thị Huyền Không Học.",
+      "classic": "Tử Bạch Quyết; Thẩm Thị Huyền Không Học.",
       "drive": "Tuyển tập số 26 · Bài 89 ('Thẩm Trúc Nhưng Giải Thích: Hợp Nhất Tứ Đồng Cung')."
     },
     "example": "Phòng học hoặc góc làm việc rơi vào cung có cặp sao 1–4: giữ bàn sạch sáng, đặt 1–2 chậu cây thủy sinh nhỏ khỏe mạnh để hỗ trợ sự tập trung và sáng tạo.",
@@ -4027,7 +4028,7 @@
     "detail": "Sao 9 đương vận sinh trợ sao 8 cát tinh tạo trường khí ấm áp, thuận lợi đặt phòng khách, cửa chính hoặc phòng ngủ vợ chồng. Trong Vận 9 (2024–2043), dù sao 8 đã chuyển sang Thoái Khí, việc được sao 9 đương vận sinh trợ vẫn giữ cho cung này rất ấm áp và cát lợi.",
     "citation": {
       "classic": "Thẩm Thị Huyền Không Học.",
-      "drive": "Tuyển tập số 24 · Bài 16 & Bài 41."
+      "drive": "Tuyển tập số 24 · Bài 25 (tr. 138: tổ hợp Bát Cửu)."
     },
     "example": "Trong Vận 9, cung có cặp sao 8–9 (Hỏa sinh Thổ, cát tinh tương phùng) rất hợp bố trí phòng khách, phòng sinh hoạt chung hoặc khu vực tiếp khách sáng ấm.",
     "related": [
@@ -4063,7 +4064,7 @@
     "detail": "Trong Vận 9 (2024–2043), cặp 4–9 và 3–9 phát huy rất mạnh cho ngành công nghệ, giáo dục, sáng tạo nội dung và kinh doanh hiện đại.",
     "citation": {
       "classic": "Thẩm Thị Huyền Không Học.",
-      "drive": "Tuyển tập số 24 · Bài 16 & Bài 23."
+      "drive": "Tuyển tập số 21 · Bài 2 (tr. 9) & Bài 25 (tr. 73): Mộc sinh Hỏa theo cung bếp, cửa. Phần áp cho cặp sao 3–9, 4–9 là tổng hợp hiện đại."
     },
     "example": "Cung có cặp sao 4–9 (Tốn Mộc sinh Ly Hỏa — đương vận Vận 9): rất lợi cho người làm nghề sáng tạo, giảng dạy hoặc truyền thông khi bố trí bàn làm việc sáng gọn tại cung này.",
     "related": [
@@ -4391,18 +4392,19 @@
     "etymology": "Nhật (ngày) · Phá (xung vỡ) — giờ có Địa Chi xung thẳng với Địa Chi của ngày.",
     "category": "Dịch Lý & Tiết Khí",
     "short": "Giờ xung với Chi của ngày. Dùng khi chọn giờ, không phải khi chọn ngày.",
-    "detail": "Hiệp Kỷ xếp Nhật Phá vào nhóm thần sát của giờ, tính từ Chi ngày: ngày Thân thì giờ Dần (3–5h) là Nhật Phá, ngày Tý thì giờ Ngọ (11–13h). Đừng nhầm với Nguyệt Phá là ngày xung Chi tháng, hay Tuế Phá là ngày hoặc phương xung Chi năm. Công cụ Trạch Nhật mới chấm tới ngày, nên giờ Nhật Phá bạn tự tránh. [Xem mục chính: Tuế Phá · Nguyệt Phá].",
+    "detail": "Hiệp Kỷ xếp Nhật Phá vào nhóm thần sát của giờ, tính từ Chi ngày: ngày Thân thì giờ Dần (3–5h) là Nhật Phá, ngày Tý thì giờ Ngọ (11–13h). Đừng nhầm với Nguyệt Phá là ngày xung Chi tháng, hay Tuế Phá là ngày hoặc phương xung Chi năm. Công cụ Trạch Nhật mới chấm tới ngày, nên giờ Nhật Phá bạn tự tránh. [Xem mục chính: Giờ Nhật Phá].",
     "citation": {
       "classic": "Hiệp Kỷ Biện Phương Thư: quyển 7 và quyển 9 (thần sát của giờ khởi từ Chi ngày).",
       "drive": "Tuyển tập số 21 · Bài 15 (tr. 44–46); Tuyển tập số 26 · Bài 37."
     },
     "example": "Chọn ngày Đinh Hợi (09/03/2027) để nhập trạch thì phải tránh khung giờ Tỵ (09:00–11:00) vì Tỵ xung Hợi (giờ Nhật Phá), ưu tiên giờ Mão (05–07h) hoặc giờ Thìn (07–09h).",
     "related": [
+      "gio-nhat-pha",
       "luc-xung",
       "tue-pha-nguyet-pha",
       "trach-nhat"
     ],
-    "primaryKey": "tue-pha-nguyet-pha"
+    "primaryKey": "gio-nhat-pha"
   },
   "hoang-dao-hac-dao": {
     "term": "Ngày Hoàng Đạo · Hắc Đạo",
@@ -4983,7 +4985,7 @@
     "etymology": "Mộc sinh Hỏa · Hỏa sinh Thổ · Thổ sinh Kim · Kim sinh Thủy · Thủy sinh Mộc.",
     "category": "Dịch Lý & Tiết Khí",
     "short": "Vòng tuần hoàn nuôi dưỡng và thúc đẩy lẫn nhau giữa 5 trạng thái vận động của khí.",
-    "detail": "Ứng dụng trực tiếp trong phối màu sắc, chất liệu nội thất và làm cầu nối Thông Quan hóa giải các cặp sao hoặc khu vực xung khắc. Ví dụ phổ biến nhất trong nhà ở: bếp (Hỏa) gần chậu rửa (Thủy) dùng thớt gỗ hoặc cây xanh (Mộc) ở giữa để chuyển Thủy khắc Hỏa thành Thủy–Mộc–Hỏa tương sinh.",
+    "detail": "Ứng dụng trực tiếp trong phối màu sắc, chất liệu nội thất và làm cầu nối Thông Quan hóa giải các cặp sao hoặc khu vực xung khắc. Ví dụ phổ biến nhất trong nhà ở: bếp (Hỏa) gần chậu rửa (Thủy) thì trước hết chừa khoảng mặt đá hoặc inox khô từ 60 cm ở giữa. Muốn thêm hành Mộc để thành Thủy–Mộc–Hỏa tương sinh thì dùng tông xanh lá hoặc một chậu cây nhỏ, đặt cách mép bếp ít nhất 30–40 cm; không để đồ gỗ sát lửa.",
     "citation": {
       "classic": "Ngũ Hành Đại Nghĩa; Chu Dịch.",
       "drive": "Tuyển tập số 1 · Bài 43 (tr. 205–207); Tuyển tập số 5 · Bài 37."
@@ -5183,11 +5185,11 @@
     "etymology": "Góc lệch giữa Bắc từ (kim nam châm) và Bắc thật (kinh tuyến địa lý / bản đồ vệ tinh)",
     "category": "Nền tảng",
     "short": "Góc chênh lệch giữa phương Bắc từ của La Kinh với phương Bắc thật trên bản đồ vệ tinh, thay đổi theo vị trí địa lý và thời gian.",
-    "detail": "Theo mô hình từ trường thế giới WMM cuối năm 2026, Bắc từ tại Việt Nam lệch so với Bắc thật khoảng −1,7° ở Hà Nội, −1,4° ở Đà Nẵng và −0,6° ở TP.HCM. Khi đối chiếu số đo La Kinh thực địa với góc chụp bản đồ vệ tinh, cần hiệu chỉnh độ từ thiên — riêng tại Hà Nội mức lệch 1,7° đã đủ làm đổi ngưỡng 3° giữa Hạ Quái và Thế Quái.",
-    "example": "Đo trục nhà ở Hà Nội trên bản đồ vệ tinh (Bắc thật) được 180°, cần hiệu chỉnh độ từ thiên −1,7° trong công cụ La Kinh để đối chiếu sát với kim Bắc từ thực địa.",
+    "detail": "Theo mô hình từ trường thế giới WMM cuối năm 2026, Bắc từ tại Việt Nam lệch so với Bắc thật khoảng −1,7° ở Hà Nội, −1,4° ở Đà Nẵng và −0,6° ở TP.HCM. Kham Dư lập Tinh Bàn theo Bắc từ, tức dùng thẳng số đọc trên La Kinh. Chỉ khi so với bản đồ mới quy đổi: từ La Kinh sang bản đồ thì trừ 1,7° (Hà Nội), từ bản đồ sang La Kinh thì cộng 1,7°. Mức lệch này đủ làm đổi ngưỡng 3° giữa Hạ Quái và Thế Quái.",
+    "example": "Trục nhà ở Hà Nội đo trên bản đồ vệ tinh (Bắc thật) được 180° thì kim La Kinh tại chỗ chỉ khoảng 181,7°. Nhập 181,7° vào Tinh Bàn, không nhập 180°.",
     "citation": {
       "classic": "Tổng hợp hiện đại (Địa vật lý — Mô hình từ trường thế giới WMM 2025–2030).",
-      "drive": "Tổng hợp hiện đại (không có bài riêng trong 12 tập đã đối chiếu)."
+      "drive": "Tuyển tập số 31 · Bài 61 (tr. 354: Bắc từ và Bắc thật lệch nhau); Tuyển tập số 12 · Bài 31 (tr. 150). Số độ lệch từng thành phố lấy theo mô hình WMM."
     },
     "related": [
       "la-kinh",
@@ -5222,7 +5224,7 @@
     "detail": "Quy trình Trạch Nhật chuẩn lọc tuần tự 4 tầng: Năm → Tháng → Ngày → Giờ. Sau khi chọn được ngày sạch, phải tránh khung giờ có Địa Chi xung với ngày (giờ Nhật Phá), đồng thời tránh thêm giờ xung Tọa Sơn và giờ xung tuổi gia chủ. Ví dụ ngày Đinh Hợi thì giờ Tỵ (09:00–11:00) là giờ Nhật Phá.",
     "example": "Làm lễ nhập trạch ngày Đinh Hợi (09/03/2027) cho nhà Tọa Tý, gia chủ 1990 (Ngọ): tránh giờ Tỵ (Nhật Phá), giờ Ngọ (xung Tọa) và giờ Tý (xung tuổi) → chọn giờ Mão (05–07h) hoặc giờ Thìn (07–09h).",
     "citation": {
-      "classic": "Khâm Định Hiệp Kỷ Biện Phương Thư (Quyển 4 & Quyển 10).",
+      "classic": "Hiệp Kỷ Biện Phương Thư: quyển 7 và quyển 9 (thần sát của giờ khởi từ Chi ngày).",
       "drive": "Tuyển tập số 21 · Bài 15 (tr. 44–46); Tuyển tập số 26 · Bài 37."
     },
     "related": [
@@ -5241,7 +5243,7 @@
     "example": "Gia chủ sinh năm 1990 dự định sửa nhà năm 2027 (38 tuổi mụ, 38 chia 9 dư 2 — không phạm Kim Lâu); tuy nhiên vẫn cần kiểm tra tầng Năm đối với Tọa nhà trong công cụ Trạch Nhật trước khi động thổ.",
     "citation": {
       "classic": "Tập tục dân gian (Hiệp Kỷ Biện Phương Thư không dùng để cấm xây nhà).",
-      "drive": "Tuyển tập số 31 · Bài 80 (tr. 449–454: phân biệt tập tục và học thuật)."
+      "drive": "Tuyển tập số 36 · Bài 64 (tr. 353–358: Kim Lâu, Hoang Ốc, Tam Tai)."
     },
     "related": [
       "hoang-oc",
@@ -5259,7 +5261,7 @@
     "example": "Khi mua căn hộ đã hoàn thiện để dọn vào ở, không cần kiêng Hoang Ốc hay làm lễ mượn tuổi — chỉ cần chọn ngày giờ nhập trạch sạch theo Tọa nhà và tổ chức dọn vào gọn gàng.",
     "citation": {
       "classic": "Tập tục dân gian (không có trong Hiệp Kỷ Biện Phương Thư).",
-      "drive": "Tuyển tập số 31 · Bài 80 (tr. 449–454)."
+      "drive": "Tuyển tập số 36 · Bài 64 (tr. 353–358)."
     },
     "related": [
       "kim-lau",
@@ -5270,10 +5272,10 @@
   "khau-quyet-che-hoa": {
     "term": "Khẩu Quyết Chế Hóa Bát Trạch",
     "han": "制化口訣",
-    "etymology": "Nguyên tắc dùng 3 sao Cát khắc chế 3 sao Hung tương ứng trong Bát Trạch",
+    "etymology": "Nguyên tắc dùng 3 sao Cát chế hóa 3 sao Hung tương ứng trong Bát Trạch",
     "category": "Bát Trạch",
     "short": "Ba cặp chế hóa kinh điển khi nhà phạm hướng xấu: Sinh Khí giáng Ngũ Quỷ, Thiên Y chế Tuyệt Mệnh, Diên Niên yểm Lục Sát.",
-    "detail": "Khi Mệnh và Trạch khác nhóm khiến cửa chính rơi vào cung Hung, Bát Trạch Minh Cảnh dùng phương hướng bếp (Táo Vị) hoặc hướng giường/cửa phụ quay về đúng sao Cát khắc chế để giảm đáng kể bất lợi. Trong đó, Thiên Y (Thổ) chế Tuyệt Mệnh (Kim/Âm Kim), Sinh Khí (Mộc) giáng Ngũ Quỷ (Hỏa), và Diên Niên (Kim) yểm Lục Sát (Thủy).",
+    "detail": "Khi Mệnh và Trạch khác nhóm khiến cửa chính rơi vào cung Hung, Bát Trạch Minh Cảnh dùng phương hướng bếp (Táo Vị) hoặc hướng giường/cửa phụ quay về đúng sao Cát chế hóa để giảm bất lợi. Trong đó, Thiên Y (Thổ) chế Tuyệt Mệnh (Kim/Âm Kim), Sinh Khí (Mộc) giáng Ngũ Quỷ (Hỏa), và Diên Niên (Kim) yểm Lục Sát (Thủy). Đây là chế hóa, không phải tương khắc: cả ba cặp đều tương sinh theo Ngũ Hành (Thổ sinh Kim, Mộc sinh Hỏa, Kim sinh Thủy).",
     "example": "Chồng cung Khảm (Đông Tứ) ở căn hộ cửa Tây Nam (phạm Tuyệt Mệnh): ưu tiên xoay hướng bếp về chính Đông (cung Thiên Y của Khảm) theo đúng câu 'Thiên Y chế Tuyệt Mệnh'.",
     "citation": {
       "classic": "Bát Trạch Minh Cảnh (Nhược Quan Đạo Nhân, 1790).",
@@ -5401,14 +5403,14 @@
     "level": "Nhập môn",
     "readMinutes": 8,
     "title": "Loan Đầu Hình Thế: Long – Huyệt – Sa – Thủy & Tứ Linh Hộ Vệ",
-    "subtitle": "Tỷ lệ vàng 'Hình là Thể, Lý là Dụng' của Phái Giang Tây (Dương Quân Tùng) và cách đọc địa hình bằng mắt thường.",
+    "subtitle": "Nguyên tắc 'Hình là Thể, Lý là Dụng' của Phái Giang Tây (Dương Quân Tùng) và cách đọc địa hình bằng mắt thường.",
     "summary": "Nắm vững 5 trục Long – Huyệt – Sa – Thủy – Hướng, 4 dạng huyệt Oa–Kiềm–Nhũ–Đột và chuẩn mực Tứ Linh hộ vệ không bị nhầm phương vị.",
     "sections": [
       {
         "heading": "1. Vì sao phải xem Loan Đầu trước khi cầm La Kinh?",
         "paragraphs": [
           "Phong thủy cổ điển chia thành hai nhánh lớn bổ trợ nhau: {{loan-dau}} (Phái Giang Tây, do tổ sư Dương Quân Tùng cuối đời Đường khởi lập) và {{ly-khi}} (Phái Phúc Kiến & Huyền Không). Câu truyền tụng phổ biến trong giới thực hành gắn với {{duong-cong-co-phai}} (chưa rõ xuất xứ cổ thư) là <em>“Hình pháp bất chân, lý khí vô dụng”</em>.",
-          "Điều này có nghĩa: nếu địa hình thực tế quanh nhà đã phạm lỗi nặng ({{co-doc-phong}} gió xoáy, nắng gắt, ngã ba đâm thẳng, nền trũng ngập nước), thì dù xoay cửa lệch vài độ theo La Kinh hay bày biện vật phẩm vẫn không thể bù đắp. Loan Đầu tạo ra khoảng 70% nền tảng tụ khí, còn Lý Khí đóng vai trò tinh chỉnh 30% về phương vị và thời vận."
+          "Điều này có nghĩa: nếu địa hình thực tế quanh nhà đã phạm lỗi nặng ({{co-doc-phong}} gió xoáy, nắng gắt, ngã ba đâm thẳng, nền trũng ngập nước), thì dù xoay cửa lệch vài độ theo La Kinh hay bày biện vật phẩm vẫn không thể bù đắp. Để dễ nhớ thứ tự ưu tiên, Kham Dư quy ước 70% cho Loan Đầu và 30% cho Lý Khí; đây là quy ước của ứng dụng, không phải con số trong cổ thư."
         ],
         "citation": {
           "classic": "Hám Long Kinh & Nghi Long Kinh (Dương Quân Tùng, cuối Đường).",
@@ -5504,7 +5506,7 @@
     "readMinutes": 8,
     "title": "Ngoại Lục Sự & Nhận diện – Hóa giải Hình Sát Đô thị",
     "subtitle": "Khung kiểm tra 6 yếu tố ngoại cảnh và cách xử lý thực tế các thế sát phổ biến bằng kiến trúc, không mê tín.",
-    "summary": "Hệ thống Ngoại Lục Sự, 6 loại hình sát đô thị thường gặp nhất (Thiên Trảm, Lộ Xung, Phản Cung, Cát Cước, Quang/Thanh Sát) và nguyên tắc hóa giải kiến trúc.",
+    "summary": "Hệ thống Ngoại Lục Sự, 7 loại hình sát đô thị thường gặp nhất (Thiên Trảm, Lộ Xung, Phản Cung, Cát Cước, Quang Sát, Thanh Sát, Thám Đầu) và nguyên tắc hóa giải kiến trúc.",
     "sections": [
       {
         "heading": "1. Khung khảo sát Ngoại Lục Sự trước khi chọn mua nhà đất",
@@ -5786,7 +5788,7 @@
           "Để xác định chính xác {{huong-nha-toa-son}} từ {{thai-cuc-diem}}, người thực hành dùng {{la-kinh}} ({{la-kinh-tam-hop-tam-nguyen}}) đo độ số và áp dụng quy tắc {{phan-kim}} của Thẩm Trúc Nhưng: lấy điểm chính giữa của mỗi sơn 15° làm tâm chuẩn (ví dụ tâm Ngọ là 180°).",
           "Nếu độ số nhà lệch trong phạm vi <strong>±3° quanh tâm sơn</strong> (177°–183°), ngôi nhà thuộc <strong>Chính Hướng</strong> (dùng phép Hạ Quái thông thường). Nếu lệch <strong>trên 3° đến dưới 6°</strong> sang sơn lân cận trong cùng một quẻ, ngôi nhà thuộc <strong>Kiêm Hướng</strong> (phải tra bảng Thế Quái để khởi tinh thay thế). Lệch <strong>từ 6° trở lên</strong> là Tiểu Không Vong, còn sát vạch ranh giữa hai quẻ (±1,5°) là Đại Không Vong: phải đo lại, không luận nhà theo bàn đó. Ngưỡng này là chỗ các sách khác nhau: cách phổ biến lấy mốc 3°, có sách chỉ dùng Thế Quái khi lệch 4–6°; Kham Dư theo mốc 3°.",
           "Áp dụng quy tắc <strong>{{ha-quai-the-quai}}</strong> vào số đo: ví dụ đo hướng cửa chính được <strong>180° (chính Ngọ)</strong>, độ lệch so với tâm Sơn là <code>0° ≤ 3°</code> nên lập <strong>Hạ Quái</strong>; nhưng nếu đo được <strong>183.5° (Ngọ kiêm Đinh)</strong>, độ lệch là <code>3.5° > 3°</code> nên phải áp dụng bảng <strong>Thế Quái</strong> (lưu ý sao 5 không có sao thế riêng, vẫn mượn âm/dương theo sơn thực và tránh tuyệt đối vùng {{tieu-khong-vong}}, {{dai-khong-vong}}).",
-          "<strong>Ví dụ tính tay 4 — Lập trọn vẹn Tinh Bàn 6 bước cho nhà Vận 9 hướng Ngọ 180° (trùng 100% công cụ Tinh Bàn):</strong> <strong>Bước 1 (Vận Bàn):</strong> Cho sao <strong>9</strong> nhập Trung Cung, bay thuận Lạc Thư → Tây Bắc 1, Tây 2, Đông Bắc 3, Nam 4, Bắc 5, Tây Nam 6, Đông 7, Đông Nam 8. <strong>Bước 2 (Tìm sao Tọa–Hướng):</strong> Tọa <strong>Tý (Bắc)</strong> có Vận tinh <strong>5</strong>; Hướng <strong>Ngọ (Nam)</strong> có Vận tinh <strong>4</strong>. <strong>Bước 3 (Xét thuận/nghịch Sơn Tinh 5):</strong> Sao 5 không có quẻ gốc nên mượn âm/dương của chính sơn thực <strong>Tý</strong> (Thiên Nguyên Long, <strong>Âm</strong>) → bay <strong>nghịch</strong>: Trung Cung 5, Tây Bắc 4, Tây 3, Đông Bắc 2, Nam 1, Bắc 9, Tây Nam 8, Đông 7, Đông Nam 6. <strong>Bước 4 (Xét thuận/nghịch Hướng Tinh 4):</strong> Sao 4 ứng quẻ <strong>Tốn</strong>; Tý–Ngọ thuộc Thiên Nguyên Long nên lấy sơn Thiên Nguyên của Tốn là <strong>Thìn (Dương)</strong> → bay <strong>thuận</strong>: Trung Cung 4, Tây Bắc 5, Tây 6, Đông Bắc 7, Nam 8, Bắc 9, Tây Nam 1, Đông 2, Đông Nam 3. <strong>Bước 5 (Đọc 9 cung):</strong> Bắc (Khảm) đạt cặp <strong>9–9</strong> (Sơn 9, Hướng 9, Vận 5); Nam (Ly) là <strong>1–8</strong> (Vận 4); Trung Cung là <strong>5–4</strong> (Vận 9); Tây Nam là <strong>8–1</strong> (Vận 6). <strong>Bước 6 (Kết luận cách cục):</strong> Cả Sơn tinh 9 lẫn Hướng tinh 9 đều tụ về phương Tọa (Bắc) → cách cục <strong>Song Tinh Hội Tọa</strong> (đồng thời Sơn Bàn bị Phản Ngâm vì đối xung với Nguyên Đán Bàn)."
+          "<strong>Ví dụ tính tay 4 — Lập trọn vẹn Tinh Bàn 6 bước cho nhà Vận 9 hướng Ngọ 180° (trùng 100% công cụ Tinh Bàn):</strong> <strong>Bước 1 (Vận Bàn):</strong> Cho sao <strong>9</strong> nhập Trung Cung, bay thuận Lạc Thư → Tây Bắc 1, Tây 2, Đông Bắc 3, Nam 4, Bắc 5, Tây Nam 6, Đông 7, Đông Nam 8. <strong>Bước 2 (Tìm sao Tọa–Hướng):</strong> Tọa <strong>Tý (Bắc)</strong> có Vận tinh <strong>5</strong>; Hướng <strong>Ngọ (Nam)</strong> có Vận tinh <strong>4</strong>. <strong>Bước 3 (Xét thuận/nghịch Sơn Tinh 5):</strong> Sao 5 không có quẻ gốc nên mượn âm/dương của chính sơn thực <strong>Tý</strong> (Thiên Nguyên Long, <strong>Âm</strong>) → bay <strong>nghịch</strong>: Trung Cung 5, Tây Bắc 4, Tây 3, Đông Bắc 2, Nam 1, Bắc 9, Tây Nam 8, Đông 7, Đông Nam 6. <strong>Bước 4 (Xét thuận/nghịch Hướng Tinh 4):</strong> Sao 4 ứng quẻ <strong>Tốn</strong>; Tý–Ngọ thuộc Thiên Nguyên Long nên lấy sơn Thiên Nguyên của quẻ Tốn là sơn <strong>Tốn (Dương)</strong> → bay <strong>thuận</strong>: Trung Cung 4, Tây Bắc 5, Tây 6, Đông Bắc 7, Nam 8, Bắc 9, Tây Nam 1, Đông 2, Đông Nam 3. <strong>Bước 5 (Đọc 9 cung):</strong> Bắc (Khảm) đạt cặp <strong>9–9</strong> (Sơn 9, Hướng 9, Vận 5); Nam (Ly) là <strong>1–8</strong> (Vận 4); Trung Cung là <strong>5–4</strong> (Vận 9); Tây Nam là <strong>8–1</strong> (Vận 6). <strong>Bước 6 (Kết luận cách cục):</strong> Cả Sơn tinh 9 lẫn Hướng tinh 9 đều tụ về phương Tọa (Bắc) → cách cục <strong>Song Tinh Hội Tọa</strong> (đồng thời Sơn Bàn bị Phản Ngâm vì đối xung với Nguyên Đán Bàn)."
         ],
         "citation": {
           "classic": "Thẩm Thị Huyền Không Học — Phép Hạ Quái và Khởi Thế Quái.",
@@ -5799,12 +5801,12 @@
         "heading": "3. Cảnh giác tuyến Xuất Quái & Đại Không Vong khi đo thực địa",
         "paragraphs": [
           "Vùng nguy hiểm nhất trên La Kinh là các vạch ranh giới giữa hai quẻ lớn 45° (22.5°, 67.5°, 112.5°, 157.5°, 202.5°, 247.5°, 292.5°, 337.5° trong biên độ ±1.5°), gọi là {{xuat-quai-khong-vong}}. Nhà rơi vào tuyến này bị tạp khí giữa hai quẻ khác hành, rất dễ sinh bất ổn kéo dài.",
-          "Khi đo bằng La Kinh hoặc điện thoại, tuyệt đối không đứng sát cửa sắt, khung nhôm hay ô tô đang đỗ (kim có thể lệch vài độ đến hàng chục độ tùy vật và khoảng cách, dẫn đến lập sai hoàn toàn Tinh Bàn). Hãy đứng cách vật kim loại tối thiểu 2 m, tốt nhất 3 m (kiểm tra bằng cách lùi thêm 1 m mà số độ không đổi là đạt) rồi đối chiếu chéo với trục nhà trên bản đồ vệ tinh. <strong>Lưu ý {{do-tu-thien}}:</strong> bản đồ vệ tinh đo theo Bắc thật (True North), còn La Kinh kim nam châm đo theo Bắc từ (Magnetic North). Theo mô hình WMM cuối năm 2026, Bắc từ lệch so với Bắc thật khoảng <strong>−1,7° tại Hà Nội</strong>, <strong>−1,4° tại Đà Nẵng</strong> và <strong>−0,6° tại TP.HCM</strong> — riêng tại Hà Nội mức lệch này đã đủ làm sai ngưỡng 3° của Thế Quái nếu quên hiệu chỉnh trong công cụ La Kinh."
+          "Khi đo bằng La Kinh hoặc điện thoại, tuyệt đối không đứng sát cửa sắt, khung nhôm hay ô tô đang đỗ (kim có thể lệch vài độ đến hàng chục độ tùy vật và khoảng cách, dẫn đến lập sai hoàn toàn Tinh Bàn). Hãy đứng cách vật kim loại tối thiểu 2 m, tốt nhất 3 m (kiểm tra bằng cách lùi thêm 1 m mà số độ không đổi là đạt) rồi đối chiếu chéo với trục nhà trên bản đồ vệ tinh. <strong>Lưu ý {{do-tu-thien}}:</strong> bản đồ vệ tinh đo theo Bắc thật (True North), còn La Kinh kim nam châm đo theo Bắc từ (Magnetic North). Theo mô hình WMM cuối năm 2026, Bắc từ lệch so với Bắc thật khoảng <strong>−1,7° tại Hà Nội</strong>, <strong>−1,4° tại Đà Nẵng</strong> và <strong>−0,6° tại TP.HCM</strong> — riêng tại Hà Nội mức lệch này đã đủ làm sai ngưỡng 3° của Thế Quái. Kham Dư lập bàn theo <strong>Bắc từ</strong>, tức dùng thẳng số đọc trên La Kinh. Nếu bạn chỉ có góc đo trên bản đồ thì phải <strong>cộng</strong> phần lệch: 180° trên bản đồ ở Hà Nội là 181,7° trên La Kinh."
         ],
         "citation": {
           "classic": "Thẩm Thị Huyền Không Học; La Kinh Thấu Giải.",
-          "drive": "Tuyển tập số 9 · Bài 61; Tuyển tập số 31 · Bài 86 ('Tương Kiêm Xuất Quái và Cách Hóa Giải').",
-          "revision": "Thống nhất khoảng cách đứng đo La Kinh tối thiểu 2 m, tốt nhất 3 m (lùi thêm 1 m số không đổi là đạt)."
+          "drive": "Tuyển tập số 9 · Bài 61; Tuyển tập số 31 · Bài 86 ('Tương Kiêm Xuất Quái và Cách Hóa Giải') & Bài 61 (tr. 354: Bắc từ và Bắc thật); Tuyển tập số 12 · Bài 31 (tr. 150).",
+          "revision": "Thống nhất khoảng cách đứng đo La Kinh tối thiểu 2 m, tốt nhất 3 m (lùi thêm 1 m số không đổi là đạt). v28.20: lập bàn theo Bắc từ, không cộng độ từ thiên vào số chốt."
         }
       }
     ]
@@ -5891,14 +5893,14 @@
       {
         "heading": "1. Thành Môn Quyết & Thất Tinh Đả Kiếp — Dùng đúng mới linh",
         "paragraphs": [
-          "Khi hướng chính không thuận lợi hoặc nhà cần mở thêm khí khẩu kích tài, Thẩm Trúc Nhưng truyền lại {{thanh-mon-quyet}} (khác hẳn các quảng cáo thương mại hóa {{ngu-quy-van-tai}} rủi ro cao): khảo sát hai cung kề hai bên cung Hướng. Cung kề hợp số {{ha-do}} với cung Hướng (1–6, 2–7, 3–8, 4–9) là <strong>Chính Thành Môn</strong>, cung kề kia là <strong>Phụ Thành Môn</strong>. Ví dụ nhà hướng Nam (số 9): Chính là Đông Nam (4), Phụ là Tây Nam (2). Cung nào cũng chỉ dùng được khi có đủ hai điều: Vận Tinh ở đó nhập Trung Cung bay thuận/nghịch theo nguyên long và đưa sao đương vận (Vận 9 là sao 9 hoặc sinh khí 1) về đúng cung ấy (đồng nguyên long); và ngoài thực địa có cửa, ngã tư hoặc khoảng thoáng.",
-          "<strong>Ví dụ tính tay 5 — Đối chiếu 2 ca Thành Môn Quyết Vận 9 (trùng công cụ Tinh Bàn):</strong> <strong>(a) Ca ĐỦ điều kiện — Nhà Vận 9 Tọa Dậu Hướng Mão (90°):</strong> Cung Hướng ở Đông (số 3), hai cung kề là <strong>Đông Bắc (8 — Chính Thành Môn, hợp Hà Đồ 3–8)</strong> và Đông Nam (4 — Phụ Thành Môn). Kiểm tra bằng công cụ: Chính Thành Môn <strong>Đông Bắc</strong> đạt chuẩn đồng nguyên long (<code>usable: true</code>), nếu mặt bằng có cửa phụ hoặc khoảng thoáng phía Đông Bắc thì dùng kích tài được; ngược lại Phụ Thành Môn Đông Nam không đủ điều kiện. <strong>(b) Ca KHÔNG ĐỦ điều kiện — Nhà Vận 9 Tọa Tý Hướng Ngọ (180°):</strong> Cung Hướng ở Nam (9), hai cung kề là Đông Nam (4 — Chính) và Tây Nam (2 — Phụ), nhưng kiểm tra công cụ cả hai đều không đạt điều kiện đồng nguyên long (<code>usable: false</code>) — vì vậy không mở Thành Môn mà ưu tiên tận dụng <strong>Song Tinh 9–9</strong> ở phía Bắc.",
+          "Khi hướng chính không thuận lợi hoặc nhà cần mở thêm khí khẩu kích tài, Thẩm Trúc Nhưng truyền lại {{thanh-mon-quyet}} (khác hẳn các quảng cáo thương mại hóa {{ngu-quy-van-tai}} rủi ro cao): khảo sát hai cung kề hai bên cung Hướng. Cung kề hợp số {{ha-do}} với cung Hướng (1–6, 2–7, 3–8, 4–9) là <strong>Chính Thành Môn</strong>, cung kề kia là <strong>Phụ Thành Môn</strong>. Ví dụ nhà hướng Nam (số 9): Chính là Đông Nam (4), Phụ là Tây Nam (2). Cung nào cũng chỉ dùng được khi có đủ hai điều: Vận Tinh ở đó nhập Trung Cung phải bay <strong>nghịch</strong> (xét âm dương của sơn cùng nguyên long với hướng nhà), vì chỉ bay nghịch mới đưa đúng sao đương vận, tức sao 9 trong Vận 9, về lại cung ấy; và ngoài thực địa có cửa, ngã tư hoặc khoảng thoáng.",
+          "<strong>Ví dụ tính tay 5 — Đối chiếu 2 ca Thành Môn Quyết Vận 9 (trùng công cụ Tinh Bàn):</strong> <strong>(a) Ca ĐỦ điều kiện — Nhà Vận 9 Tọa Dậu Hướng Mão (90°):</strong> Cung Hướng ở Đông (số 3), hai cung kề là <strong>Đông Bắc (8 — Chính Thành Môn, hợp Hà Đồ 3–8)</strong> và Đông Nam (4 — Phụ Thành Môn). <strong>Đông Bắc</strong> có Vận Tinh 3 (quẻ Chấn). Hướng Mão thuộc Thiên Nguyên nên lấy sơn Mão, là Âm: sao 3 bay nghịch, đưa sao 9 về đúng Đông Bắc, <strong>dùng được</strong> nếu phía đó có cửa phụ hoặc khoảng thoáng. Đông Nam có Vận Tinh 8 (quẻ Cấn), sơn Cấn là Dương: bay thuận, đưa sao 7 về Đông Nam, <strong>không dùng được</strong>. <strong>(b) Ca KHÔNG ĐỦ điều kiện — Nhà Vận 9 Tọa Tý Hướng Ngọ (180°):</strong> Cung Hướng ở Nam (9), hai cung kề là Đông Nam (4 — Chính) và Tây Nam (2 — Phụ), nhưng Vận Tinh 8 ở Đông Nam (sơn Cấn) và Vận Tinh 6 ở Tây Nam (sơn Càn) đều thuộc Dương nên bay thuận, không đưa sao 9 về cung. Vì vậy không mở Thành Môn mà ưu tiên tận dụng <strong>Song Tinh 9–9</strong> ở phía Bắc.",
           "Ở tầng cao hơn là {{that-tinh-da-kiep}}, chỉ xét với nhà Song Tinh Hội Hướng. Các bộ 1–4–7, 2–5–8, 3–6–9 ({{phu-mau-tam-ban-quai}}) ở đây là <strong>số Hướng Tinh</strong>, không phải tên cung: ba Hướng Tinh nằm tại Ly, Chấn, Càn (hoặc tại Khảm, Tốn, Đoài) phải hợp thành một bộ như vậy. Nhà hướng về Ly, Chấn hay Càn là <strong>Ly Cung Đả Kiếp</strong>, sách gọi là chân; hướng về Khảm, Tốn hay Đoài là <strong>Khảm Cung Đả Kiếp</strong>, sách gọi là giả, không có hiệu quả thật. Cả Thành Môn lẫn Đả Kiếp đều đòi đo độ chuẩn xác và mặt bằng thông thoáng; đặt đồ trang trí không kích hoạt được."
         ],
         "citation": {
           "classic": "Thiên Ngọc Kinh; Thẩm Thị Huyền Không Học — Thành Môn & Đả Kiếp.",
           "drive": "Tuyển tập số 19 · Bài 8 (tr. 42); Tuyển tập số 26 · Bài 77 & Bài 88; Tuyển tập số 36 · Bài 8 (tr. 47, 49).",
-          "revision": "Chuẩn hóa điều kiện Thành Môn Quyết (chỉ nhận Chính Thành Môn đồng nguyên long) và đủ 48 cục Thất Tinh Đả Kiếp."
+          "revision": "v28.20: viết lại điều kiện Thành Môn (Vận Tinh phải bay nghịch để đưa sao đương vận về cung; xét cả Chính lẫn Phụ Thành Môn). Đủ 48 cục Thất Tinh Đả Kiếp."
         }
       },
       {
@@ -6060,7 +6062,7 @@
         "heading": "2. Lịch 24 Tiết Khí — Thước đo thời gian chuẩn của Phong Thủy",
         "paragraphs": [
           "Khác với lịch sinh hoạt tính theo mùng 1 Âm lịch (dựa vào tuần trăng), mọi phép tính phong thủy — từ đổi năm tính Quái Mệnh, chuyển Vận, đến tính Lưu Nguyệt Phi Tinh và {{trach-nhat}} — đều dùng {{lap-xuan}} và hệ thống <strong>24 Tiết Khí</strong> (dựa trên vị trí thực của Trái Đất quanh Mặt Trời).",
-          "Mỗi tháng phong thủy bắt đầu từ một Tiết lệnh (ví dụ tháng Dần bắt đầu từ Lập Xuân ~04/02, tháng Mão từ Kinh Trập ~05/03, tháng Thìn từ Thanh Minh ~04/04...). Nhờ đó không bị rối bởi năm nhuận Âm lịch, với 4 mốc thiên văn trụ cột là {{xuan-phan-thu-phan}} và {{dong-chi-ha-chi}}."
+          "Mỗi tháng phong thủy bắt đầu từ một Tiết lệnh (ví dụ tháng Dần bắt đầu từ Lập Xuân 3–5/2, tháng Mão từ Kinh Trập ~05/03, tháng Thìn từ Thanh Minh ~04/04...). Nhờ đó không bị rối bởi năm nhuận Âm lịch, với 4 mốc thiên văn trụ cột là {{xuan-phan-thu-phan}} và {{dong-chi-ha-chi}}."
         ],
         "citation": {
           "classic": "Hiệp Kỷ Biện Phương Thư (đời Thanh).",
@@ -6138,14 +6140,14 @@
         "heading": "4. An toàn cháy, Chung cư mini & Kiểm soát nồm ẩm căn hộ",
         "paragraphs": [
           "Trước khi tính bất kỳ yếu tố Lý Khí nào cho căn hộ, hãy kiểm tra <strong>an toàn cháy nổ và lối thoát nạn</strong>: tòa nhà có tối thiểu hai cầu thang bộ thoát nạn tách biệt với cửa chống cháy tự đóng hay không; hành lang chung có bị để xe, tủ giày hay vật dễ cháy cản lối không; ban công/lô gia có bị hàn kín lồng sắt không có cửa thoát hiểm hay không. Theo <strong>Điều 14 và Điều 20 Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ số 55/2024/QH15</strong> (hiệu lực từ 01/7/2025), pháp luật nghiêm cấm hành vi cản trở hoặc làm mất tác dụng của lối thoát nạn, đường thoát nạn, giải pháp ngăn cháy lan; đồng thời yêu cầu nhà ở phải bảo đảm an toàn lắp đặt, sử dụng thiết bị điện và bố trí lối thoát nạn.",
-          "Với <strong>chung cư mini (nhà ở nhiều tầng, nhiều căn hộ của cá nhân) và studio một mặt thoáng</strong>: theo <strong>Điều 57 Luật Nhà ở số 27/2023/QH15</strong> (hiệu lực từ 01/8/2024), công trình từ 2 tầng trở lên, quy mô từ 20 căn hộ trở lên để bán/cho thuê mua/cho thuê phải lập dự án đầu tư; trường hợp dưới 20 căn chỉ để cho thuê vẫn bắt buộc đáp ứng yêu cầu xây dựng, điều kiện PCCC và đường cho xe chữa cháy. Theo <strong>Sửa đổi 1:2023 QCVN 06:2022/BXD</strong>, không được để xe cơ giới hay kho chất dễ cháy tại tầng có lối thoát nạn ra ngoài nhà trừ khi được ngăn cách chống cháy theo quy chuẩn, và ban công/sân thượng thoát nạn khẩn cấp phải để thoáng hoặc mở thoát dễ dàng. Với studio một mặt thoáng, luôn trang bị đầu báo khói độc lập, mặt nạ lọc khói và mở cửa thoát nhanh nếu có khung bảo vệ.",
+          "Với <strong>chung cư mini (nhà ở nhiều tầng, nhiều căn hộ của cá nhân) và studio một mặt thoáng</strong>: theo <strong>Điều 57 Luật Nhà ở số 27/2023/QH15</strong> (hiệu lực từ 01/8/2024), nhà từ 2 tầng trở lên có căn hộ <strong>để bán hoặc cho thuê mua</strong> thì chủ đất phải đủ điều kiện làm chủ đầu tư và làm theo dự án, bất kể bao nhiêu căn; nếu <strong>chỉ để cho thuê</strong> thì từ 20 căn trở lên mới phải theo dự án. Dưới 20 căn cho thuê vẫn phải đáp ứng yêu cầu xây dựng, PCCC và đường cho xe chữa cháy. <em>(Đối chiếu tháng 12/2026. Luật Nhà ở sửa đổi đã được thông qua ngày 21/11/2026, hiệu lực từ 01/7/2027: hãy xem lại quy định mới trước khi mua.)</em> Về lối thoát, <strong>QCVN 06:2022/BXD (Sửa đổi 1:2023), mục 3.2.6.2</strong> cho một số nhà dịch vụ, công cộng nhỏ chỉ có một lối thoát nạn khi đủ điều kiện, trong đó có điều kiện không để xe cơ giới hay kho hàng dễ cháy ở tầng có lối thoát ra ngoài, trừ khi đã ngăn cháy. Xem chung cư mini, bạn nên hỏi tầng 1 theo đúng điều kiện này, và thử xem ban công, sân thượng có mở ra được không. Với studio một mặt thoáng, luôn trang bị đầu báo khói độc lập, mặt nạ lọc khói và mở cửa thoát nhanh nếu có khung bảo vệ.",
           "Về <strong>kiểm soát nồm ẩm</strong> (đặc biệt tại miền Bắc tháng 2–4 khi gió Đông Nam ẩm gặp nền tường lạnh): khi độ ẩm ngoài trời cao hơn trong nhà (>85%), tuyệt đối không mở toang cửa ban công vì sẽ kéo thêm hơi nước ngưng tụ lên sàn và đồ gỗ; hãy đóng kín cửa kính có gioăng kín, bật <strong>máy hút ẩm</strong> hoặc điều hòa chế độ Dry kết hợp quạt đảo gió. Không dùng đèn đỏ hay đốt nến/trầm (hành Hỏa) thay cho máy hút ẩm."
         ],
         "callout": "Thứ tự ưu tiên khi chọn căn hộ hoặc chung cư mini: (1) Đủ lối thoát nạn & nghiệm thu PCCC → (2) Pháp lý rõ ràng → (3) Thông thoáng, không thấm nồm → (4) Hướng ban công và Tinh Bàn Vận 9.",
         "citation": {
           "classic": "Tổng hợp hiện đại về kiến trúc, PCCC và vi khí hậu đô thị Việt Nam.",
-          "drive": "Đối chiếu văn bản gốc: Luật PCCC và CNCH 55/2024/QH15 (Điều 14, 20); Luật Nhà ở 27/2023/QH15 (Điều 57); Sửa đổi 1:2023 QCVN 06:2022/BXD.",
-          "revision": "Bổ sung quy định PCCC, chung cư mini và kiểm soát nồm ẩm miền Bắc cho căn hộ đô thị."
+          "drive": "Đối chiếu văn bản gốc: Luật PCCC và CNCH 55/2024/QH15 (Điều 14, 20); Luật Nhà ở 27/2023/QH15 (Điều 57 khoản 1 và 3); QCVN 06:2022/BXD sửa đổi 1:2023 (mục 3.2.6.2).",
+          "revision": "v28.20: sửa Điều 57 (mốc 20 căn chỉ áp cho nhà chỉ để cho thuê; có căn để bán hoặc cho thuê mua thì phải theo dự án dù ít căn) và ghi đúng phạm vi của QCVN 06."
         }
       }
     ]
@@ -6205,15 +6207,15 @@
       {
         "heading": "4. An toàn cháy tầng 1, Mùa nồm ẩm & Bố trí giếng trời theo chiều sâu",
         "paragraphs": [
-          "<strong>An toàn cháy cho nhà ống & nhà ở kết hợp kinh doanh:</strong> Phần lớn sự cố cháy nghiêm trọng ở nhà phố Việt Nam xuất phát từ tầng 1 để kín xe máy/xe điện hoặc hàng hóa sát lối thoát, khói theo cầu thang và giếng trời bốc thẳng lên tầng ngủ. Theo <strong>Điều 20 và Điều 21 Luật PCCC và CNCH số 55/2024/QH15</strong> (hiệu lực từ 01/7/2025), hộ gia đình và nhà ở kết hợp sản xuất, kinh doanh bắt buộc bảo đảm an toàn hệ thống điện, bố trí và duy trì lối thoát nạn/lối ra khẩn cấp, và có giải pháp ngăn cách hoặc ngăn cháy giữa khu kinh doanh/chứa hàng dễ cháy với khu ở. Kết hợp với <strong>Sửa đổi 1:2023 QCVN 06:2022/BXD</strong>: luôn chừa lối đi tối thiểu 90 cm ở tầng 1, rút sạc xe điện qua đêm, lắp đầu báo khói liên động các tầng, có bình chữa cháy tại chỗ và giữ {{loi-thoat-nan-thu-hai}} thoáng mở qua ban công hoặc sân thượng (không hàn kín 'chuồng cọp').",
+          "<strong>An toàn cháy cho nhà ống & nhà ở kết hợp kinh doanh:</strong> Phần lớn sự cố cháy nghiêm trọng ở nhà phố Việt Nam xuất phát từ tầng 1 để kín xe máy/xe điện hoặc hàng hóa sát lối thoát, khói theo cầu thang và giếng trời bốc thẳng lên tầng ngủ. Theo <strong>Điều 20 và Điều 21 Luật PCCC và CNCH số 55/2024/QH15</strong> (hiệu lực từ 01/7/2025), hộ gia đình và nhà ở kết hợp sản xuất, kinh doanh bắt buộc bảo đảm an toàn hệ thống điện, bố trí và duy trì lối thoát nạn/lối ra khẩn cấp, và có giải pháp ngăn cách hoặc ngăn cháy giữa khu kinh doanh/chứa hàng dễ cháy với khu ở. <strong>QCVN 06:2022/BXD</strong> chỉ áp cho nhà ở riêng lẻ từ 7 tầng, cao từ 25 m, khối tích từ 5.000 m³ hoặc có hơn 1 tầng hầm (mục 1.1.2), nên nhà phố thông thường không bị buộc theo; dù vậy nên lấy mốc đường thoát nạn rộng <strong>từ 1 m</strong> của quy chuẩn (mục 3.3.6) làm chuẩn an toàn. Khuyến nghị: chừa lối đi từ 1 m ở tầng 1, không để xe chắn lối ra, không sạc xe điện qua đêm, lắp đầu báo khói liên động các tầng, có bình chữa cháy tại chỗ và giữ {{loi-thoat-nan-thu-hai}} thoáng mở qua ban công hoặc sân thượng (không hàn kín 'chuồng cọp').",
           "<strong>Bố trí giếng trời thực tế theo chiều sâu nhà phố:</strong> (1) <em>Nhà sâu dưới 12 m:</em> thường đủ 1 ô giếng trời khoảng 1,5–2 m² ở cuối nhà hoặc kết hợp sân sau để kéo gió chéo; (2) <em>Nhà sâu 12–18 m:</em> nên có 1 ô giếng trời giữa nhà (gắn thang lệch bên, rộng tối thiểu 2–4 m²) kèm 1 khe thoáng/sân sau 1–1,5 m; (3) <em>Nhà sâu trên 18 m:</em> cần 2 khoảng thông tầng (giữa nhà và cuối nhà) kết hợp quạt hút mái chủ động, đồng thời lắp cửa ngăn khói ở lối vào các phòng ngủ tầng trên.",
           "<strong>Xử lý mùa nồm ẩm miền Bắc cho nhà mặt đất:</strong> Nồm ẩm xảy ra khi không khí ẩm nóng từ biển tràn vào gặp nền gạch tầng 1 còn lạnh dưới điểm sương, khiến hơi nước đọng ướt sàn. Cách xử lý đúng là đóng kín cửa sổ và cửa chính trong ngày ẩm cao, lau khô bằng giẻ khô, chạy máy hút ẩm hoặc điều hòa chế độ Dry; khi cải tạo nên nâng cốt nền cao hơn mặt đường, làm lớp chống ẩm dưới sàn hoặc dùng sàn gỗ kỹ thuật chống ẩm. Tuyệt đối không đốt lửa/bật đèn đỏ để 'hóa giải ẩm'."
         ],
         "callout": "Giếng trời giúp nhà ống hết bí gió nhưng không bao giờ được đánh đổi an toàn khói cháy; mùa nồm miền Bắc cần đóng kín cửa + máy hút ẩm thay vì mở cửa hay dùng mẹo Ngũ Hành.",
         "citation": {
           "classic": "Tổng hợp hiện đại về kiến trúc nhà phố, PCCC và vi khí hậu Việt Nam.",
-          "drive": "Đối chiếu văn bản gốc: Luật PCCC và CNCH 55/2024/QH15 (Điều 14, 20, 21); Sửa đổi 1:2023 QCVN 06:2022/BXD.",
-          "revision": "Bổ sung tiêu chuẩn PCCC tầng 1, bảng bố trí giếng trời theo chiều sâu và quy trình chống nồm ẩm."
+          "drive": "Đối chiếu văn bản gốc: Luật PCCC và CNCH 55/2024/QH15 (Điều 14, 20, 21); QCVN 06:2022/BXD sửa đổi 1:2023 (mục 1.1.2, 3.3.6).",
+          "revision": "v28.20: bỏ mức 90 cm từng gán nhầm cho QCVN 06; đổi thành khuyến nghị lối đi từ 1 m và ghi rõ quy chuẩn áp cho nhà nào."
         }
       }
     ]
@@ -6302,7 +6304,7 @@
           "Sai lầm phổ biến ngoài thị trường là chọn ngày xây nhà hay nhập trạch chỉ bằng cách tra {{hoang-dao-hac-dao}} chung chung (hay chỉ bám vào {{thien-duc-nguyet-duc}} mà bỏ quên ngày Nguyệt Phá) hoặc chỉ xem tuổi gia chủ mà bỏ quên <strong>Tọa Sơn của chính ngôi nhà</strong>. Trong Trạch Nhật chính tông ('Dĩ Sơn vi Chủ'), ngôi nhà là đối tượng trực tiếp chịu tác động của lễ {{dong-tho-nhap-trach}}.",
           "Bốn tầng lọc bắt buộc theo thứ tự ưu tiên gồm: (1) <strong>Không xung Tọa Sơn</strong> — Địa Chi ngày không được {{luc-xung}} với Địa Chi của Tọa nhà (ví dụ nhà Tọa Tý Hướng Ngọ kỵ ngày Ngọ; sơn không phải Địa Chi thì quy theo {{song-son}}, như Cấn tính theo Dần, Càn tính theo Hợi); (2) <strong>Không phạm {{tue-pha-nguyet-pha}}</strong> — tránh ngày xung Thái Tuế năm và xung Địa Chi tháng Tiết Khí; (3) <strong>Tránh {{tam-sat}}</strong> đối với Tọa nhà khi động thổ; (4) <strong>Không xung tuổi gia chủ</strong> (người đứng tên chủ trì lễ).",
           "Trước cả bốn tầng trên là <strong>tầng năm</strong>: nếu Tọa nhà phạm Tuế Phá, Thái Tuế, Tam Sát hoặc Ngũ Hoàng của năm thì không động thổ, dù ngày có đẹp. Ví dụ nhà Tọa Tý trong năm Bính Ngọ (từ 04/02/2026) phạm cả Tuế Phá lẫn Tam Sát. Bạn kiểm tra được cả năm tầng trong tab <strong>Công cụ → Trạch Nhật</strong>: ứng dụng tự lấy Tọa Sơn và tuổi gia chủ đang khảo sát để chấm từng ngày. Chọn xong ngày thì chọn giờ: tránh {{gio-nhat-pha}} ({{nhat-pha}} xung Chi ngày; đồng thời rà thêm {{tho-on-tho-phu}} khi đào móng và có thể tham khảo ngày {{luc-hop}} sau khi qua các tầng lọc chính), giờ xung Tọa sơn và giờ xung tuổi gia chủ (ví dụ ngày Tý tránh giờ Ngọ 11–13h).",
-          "<strong>Ví dụ tính tay 6 — Chọn ngày Trạch Nhật cho nhà Tọa Tý năm 2027 (gia chủ 1990 Canh Ngọ, trùng 100% công cụ Trạch Nhật):</strong> <strong>(1) Lọc tầng Năm:</strong> Sau Lập Xuân <code>04/02/2027 lúc 08:43</code> là năm <strong>Đinh Mùi</strong> — Tọa Tý (Bắc) không còn phạm Tuế Phá/Tam Sát như năm 2026, nhưng gặp <strong>Lưu Niên Ngũ Hoàng đóng Chính Bắc</strong>. Do đó, <em>Nhập trạch</em> (không đào xới tọa) vẫn tiến hành bình thường, còn <em>Động thổ</em> sẽ bị công cụ báo <strong>Cân nhắc (năm phạm Ngũ Hoàng tọa Bắc)</strong>. <strong>(2) Lọc tầng Tháng &amp; Ngày:</strong> Xét ngày <strong>09/03/2027 (Đinh Hợi, tháng Mão, Trực Thành)</strong> — Trực Thành thuộc nhóm <em>Nên</em> cho cả nhập trạch lẫn động thổ; ngày Hợi không xung Tọa Tý (Ngọ), không Tuế Phá (Sửu), không Nguyệt Phá (Dậu), không Tam Sát tọa Tý (Tỵ–Ngọ–Mùi) và không xung tuổi Ngọ (Tý) → cấp ngày đạt <strong>Cát</strong> (<code>Nhập trạch = Cát</code>; <code>Động thổ = Cân nhắc</code> do tầng năm). <strong>(3) Chọn Giờ:</strong> Ngày Đinh Hợi tránh giờ Tỵ (09–11h, Nhật Phá), giờ Ngọ (11–13h, xung tọa) và giờ Tý (23–01h, xung tuổi) → chọn <strong>giờ Mão (05–07h)</strong> hoặc <strong>giờ Thìn (07–09h)</strong>. <strong>(4) Nhánh buộc phải động thổ trong năm phạm:</strong> Nếu tiến độ không thể chờ sang năm sau, chọn ngày sạch như trên và <strong>cuốc nhát khởi công đầu tiên ở phương vị không phạm sát</strong> (tránh đào trước tại Bắc/Tây Nam/Tây), sau đó mới thi công vào trục chính."
+          "<strong>Ví dụ tính tay 6 — Chọn ngày Trạch Nhật cho nhà Tọa Tý năm 2027 (gia chủ 1990 Canh Ngọ, trùng 100% công cụ Trạch Nhật):</strong> <strong>(1) Lọc tầng Năm:</strong> Sau Lập Xuân <code>04/02/2027 lúc 08:43</code> là năm <strong>Đinh Mùi</strong> — Tọa Tý (Bắc) không còn phạm Tuế Phá/Tam Sát như năm 2026, nhưng gặp <strong>Lưu Niên Ngũ Hoàng đóng Chính Bắc</strong>. Do đó, <em>Nhập trạch</em> (không đào xới tọa) vẫn tiến hành bình thường, còn <em>Động thổ</em> sẽ bị công cụ báo <strong>Cân nhắc (năm phạm Ngũ Hoàng tọa Bắc)</strong>. <strong>(2) Lọc tầng Tháng &amp; Ngày:</strong> Xét ngày <strong>09/03/2027 (Đinh Hợi, tháng Mão, Trực Thành)</strong> — Trực Thành thuộc nhóm <em>Nên</em> cho cả nhập trạch lẫn động thổ; ngày Hợi không xung Tọa Tý (Ngọ), không Tuế Phá (Sửu), không Nguyệt Phá (Dậu), không phải ngày Tam Sát của tọa Tý (các ngày Dần, Ngọ, Tuất) và không xung tuổi Ngọ (Tý) → cấp ngày đạt <strong>Cát</strong> (<code>Nhập trạch = Cát</code>; <code>Động thổ = Cân nhắc</code> do tầng năm). <strong>(3) Chọn Giờ:</strong> Ngày Đinh Hợi tránh giờ Tỵ (09–11h, Nhật Phá), giờ Ngọ (11–13h, xung tọa) và giờ Tý (23–01h, xung tuổi) → chọn <strong>giờ Mão (05–07h)</strong> hoặc <strong>giờ Thìn (07–09h)</strong>. <strong>(4) Nhánh buộc phải động thổ trong năm phạm:</strong> Nếu tiến độ không thể chờ sang năm sau, chọn ngày sạch như trên và <strong>cuốc nhát khởi công đầu tiên ở phương vị không phạm sát</strong> (năm 2027 tránh đào trước ở Bắc vì Ngũ Hoàng, Đông Bắc vì Tuế Phá, Tây Nam vì Thái Tuế, Tây vì Tam Sát), sau đó mới thi công vào trục chính."
         ],
         "citation": {
           "classic": "Hiệp Kỷ Biện Phương Thư; Thẩm Thị Huyền Không Học (Luận về Trạch Nhật phối Tọa Sơn).",
@@ -6356,7 +6358,9 @@
         "paragraphs": [
           "<strong>(1) Vị trí Chỉ huy (Command Position — nguyên tắc phong thủy nội thất hiện đại phương Tây):</strong> Khi nằm trên giường hoặc ngồi tại bàn làm việc, mắt bạn nên bao quát được cửa ra vào một cách tự nhiên, nhưng không nằm hoặc ngồi thẳng trực diện với trục cửa xông vào. Lưng giường và lưng ghế luôn cần một bức tường đặc vững chắc làm {{huyen-vu}}.",
           "<strong>(2) Tránh {{ap-dinh-sat}} và luồng gió điều hòa thổi thẳng mặt:</strong> Không kê đầu giường ngay dưới dầm bê tông lộ thiên, kệ sách nặng treo trên đầu hoặc luồng gió lạnh trực tiếp từ máy điều hòa. Nếu dầm nằm sát tường đầu giường và bề rộng dầm hẹp hơn 40 cm, có thể kê thêm tủ đầu giường sâu 35–40 cm để đẩy đầu người nằm ra khỏi mép dầm; ngược lại nếu dầm chạy vắt ngang giữa thân giường thì giải pháp này không đủ — cần xoay vị trí giường hoặc đóng trần thạch cao phẳng che dầm.",
-          "<strong>(3) Kiểm soát gương và thiết bị điện tử:</strong> Tránh để gương lớn soi trực tiếp vào giường (dễ gây giật mình lúc nửa đêm và phản xạ ánh sáng làm giảm độ sâu giấc ngủ). Với bàn làm việc, ưu tiên đặt gần khu vực có ánh sáng tự nhiên (lý tưởng là ánh sáng chiếu từ bên trái với người thuận tay phải) và kích hoạt {{van-xuong-vi}} bằng không gian gọn sạch."
+          "<strong>(3) Kiểm soát gương và thiết bị điện tử:</strong> Tránh để gương lớn soi trực tiếp vào giường (dễ gây giật mình lúc nửa đêm và phản xạ ánh sáng làm giảm độ sâu giấc ngủ), và để điện thoại, màn hình xa đầu giường.",
+          "<strong>(4) Ánh sáng cho bàn làm việc:</strong> Ưu tiên đặt bàn gần nơi có ánh sáng tự nhiên, lý tưởng là ánh sáng chiếu từ bên trái với người thuận tay phải để tay không che bóng lên trang giấy.",
+          "<strong>(5) Giữ gọn và yên:</strong> Dọn sạch gầm giường và mặt bàn. Nếu bàn học nằm ở {{van-xuong-vi}} thì chỉ cần giữ góc đó gọn, sáng và yên tĩnh, không cần bày vật phẩm."
         ],
         "citation": {
           "classic": "Tổng hợp hiện đại (Command Position là thuật ngữ hiện đại phương Tây; tham chiếu thêm nguyên tắc tĩnh – kín của Dương Trạch Tam Yếu).",
@@ -6395,7 +6399,7 @@
           "Khi đi xem nhà mua hoặc thuê dài hạn, sai lầm đắt giá nhất là ham giá rẻ hoặc ham 'hợp hướng tuổi' mà bỏ qua các lỗi cố định rất khó hoặc không thể khắc phục. Bảy tín hiệu Đèn Đỏ dưới đây chia làm bốn nhóm — <strong>ngoại cảnh</strong> (1–3), <strong>kết cấu / hình khối</strong> (4–5), <strong>an toàn cháy</strong> (6) và <strong>pháp lý / quy hoạch</strong> (7):",
           "<strong>(1) Ngoại sát nặng trực diện:</strong> Đường lớn tốc độ cao đâm thẳng mặt tiền, khe hẹp {{thien-tram-sat}} giữa hai cao ốc thổi gió rít vào ban công, hoặc trạm biến áp lớn/cột điện cao thế áp sát cửa sổ phòng ngủ. <strong>(2) Mất hoàn toàn {{ngoai-minh-duong}}:</strong> Căn hộ hoặc nhà phố bị tường cao ốc sát vách che kín ánh sáng tự nhiên cả ngày, không khí tù đọng và ẩm mốc kinh niên.",
           "<strong>(3) Ngập úng, mùi cống & ô nhiễm tiếng ồn liên tục:</strong> Nền nhà thấp hơn mặt đường dễ ngập mưa, gần bãi tập kết rác, khu xả thải hoặc nút giao thông ồn gắt xuyên đêm. <strong>(4) Thấm dột hộp kỹ thuật & nứt kết cấu:</strong> Mùi ẩm mốc nồng ở góc tường WC, trần loang ố nặng. <strong>(5) Mặt bằng quá dị dạng ({{khuyet-goc}} sâu trên 1/3 diện tích)</strong> khiến không thể bố trí phòng ngủ vuông vức.",
-          "<strong>(6) Chỉ có một lối thoát nạn, cửa sổ/ban công bịt kín lồng sắt ('chuồng cọp'):</strong> Nhà ống sâu hoặc chung cư mini một thang bộ mà tầng 1 để kín xe máy/xe điện, không có cửa ngăn khói và không có {{loi-thoat-nan-thu-hai}} ra ban công/mái là rủi ro tính mạng hàng đầu — trái yêu cầu bảo đảm lối thoát nạn tại <strong>Điều 14, Điều 20 Luật PCCC và CNCH số 55/2024/QH15</strong> và <strong>Sửa đổi 1:2023 QCVN 06:2022/BXD</strong>.",
+          "<strong>(6) Chỉ có một lối thoát nạn, cửa sổ/ban công bịt kín lồng sắt ('chuồng cọp'):</strong> Nhà ống sâu hoặc chung cư mini một thang bộ mà tầng 1 để kín xe máy/xe điện, không có cửa ngăn khói và không có {{loi-thoat-nan-thu-hai}} ra ban công/mái là rủi ro tính mạng hàng đầu — trái yêu cầu bảo đảm lối thoát nạn tại <strong>Điều 14, Điều 20 Luật PCCC và CNCH số 55/2024/QH15</strong>; nhà thuộc phạm vi <strong>QCVN 06:2022/BXD (Sửa đổi 1:2023)</strong>, như chung cư, còn phải theo cả quy chuẩn này.",
           "<strong>(7) Không có giấy tờ pháp lý rõ ràng hoặc vướng quy hoạch / lộ giới / tranh chấp:</strong> Nhà đất mua bán giấy tay không công chứng, chưa có Giấy chứng nhận (sổ đỏ/sổ hồng), đang tranh chấp/bị kê biên/vướng quy hoạch giải tỏa, hoặc chung cư mini xây phép riêng lẻ tự chia căn không đủ điều kiện cấp sổ. Trước khi đặt cọc, bắt buộc kiểm tra đủ 5 điều kiện chuyển nhượng tại <strong>khoản 1 Điều 45 Luật Đất đai 31/2024/QH15</strong> (có Giấy chứng nhận, không tranh chấp, không bị kê biên, còn thời hạn sử dụng, không bị áp dụng biện pháp khẩn cấp tạm thời), cùng điều kiện giao dịch và công chứng nhà ở tại <strong>Điều 57, Điều 160 và Điều 164 Luật Nhà ở 27/2023/QH15</strong>."
         ],
         "callout": "Nguyên tắc vàng khi xuống tiền: Bảy lỗi Đèn Đỏ (ngoại cảnh, kết cấu, thiếu lối thoát cháy, vướng pháp lý/quy hoạch) là tiêu chí loại trực tiếp — tuyệt đối không bỏ qua chỉ vì 'hợp hướng tuổi' hay giá rẻ.",
@@ -6422,7 +6426,7 @@
         "heading": "3. Quy trình 15 phút kiểm tra thực địa bằng điện thoại",
         "paragraphs": [
           "<strong>Phút 1–4 (Vòng ngoài):</strong> Đi bộ 50m quanh khu vực xem độ dốc thoát nước, hàng xóm xung quanh, tiếng ồn giờ cao điểm và hướng nắng chiếu lúc chiều. Nếu có thể, hãy ghé xem nhà ở hai khung giờ khác nhau (sáng và chiều muộn).",
-          "<strong>Phút 5–9 (Bên trong & Đo hướng):</strong> Tắt hết đèn điện để kiểm tra độ sáng tự nhiên thật sự; mở cửa sổ kiểm tra gió có đối lưu hay đứng yên; xả thử vòi nước và kiểm tra mùi khu WC. Sau đó đứng cách cửa sắt/thang máy tối thiểu 2 m, tốt nhất 3 m (lùi thêm 1 m số không đổi là đạt), đo hướng bằng La Kinh 3 lần lấy số trung bình; nếu đối chiếu với bản đồ vệ tinh cần cộng/trừ <strong>độ từ thiên</strong> theo khu vực (WMM 2026: Hà Nội −1,7°, Đà Nẵng −1,4°, TP.HCM −0,6°) — bạn có thể chọn nhanh thành phố ngay trong công cụ La Kinh của ứng dụng.",
+          "<strong>Phút 5–9 (Bên trong & Đo hướng):</strong> Tắt hết đèn điện để kiểm tra độ sáng tự nhiên thật sự; mở cửa sổ kiểm tra gió có đối lưu hay đứng yên; xả thử vòi nước và kiểm tra mùi khu WC. Sau đó đứng cách cửa sắt/thang máy tối thiểu 2 m, tốt nhất 3 m (lùi thêm 1 m số không đổi là đạt), đo hướng bằng La Kinh 3 lần lấy số trung bình; dùng thẳng số La Kinh này để lập Tinh Bàn. Muốn so với bản đồ vệ tinh thì trừ <strong>độ từ thiên</strong> (WMM 2026: Hà Nội 1,7°, Đà Nẵng 1,4°, TP.HCM 0,6°); chọn thành phố trong công cụ La Kinh, ứng dụng sẽ hiện sẵn góc trên bản đồ.",
           "<strong>Phút 10–15 (Kiểm tra PCCC, Pháp lý & Chấm điểm):</strong> Dành 2 phút kiểm tra lối thoát nạn thứ 2 (ban công/mái có bị hàn kín không, tầng 1 để xe có tách khói không), dấu hiệu nồm/thấm mốc và yêu cầu xem bản gốc Giấy chứng nhận + tra cứu quy hoạch/lộ giới. Sau đó mở ngay công cụ <strong>Khảo sát Loan Đầu (13 tiêu chí)</strong> hoặc <strong>5 Bước Tự Khảo sát Nhà mình</strong> trong Kham Dư để chấm điểm thang 100 và lưu vào <strong>Hồ sơ Nhà</strong> so sánh trước khi đặt cọc."
         ],
         "citation": {
@@ -6463,7 +6467,7 @@
         "paragraphs": [
           "<strong>Ngộ nhận 5 — 'Treo gương Bát Quái lồi ngoài cửa để đẩy sát sang nhà đối diện':</strong> Phản tác dụng. Gương chiếu thẳng sang cửa nhà hàng xóm tạo xung đột tâm lý và mất hòa khí khu phố; cách hóa giải chuẩn mực luôn là dựng vùng đệm mềm (cây xanh, {{huyen-quan}}, rèm) ở phía nhà mình.",
           "<strong>Ngộ nhận 6 — 'Mua Tỳ Hưu, Cóc ngậm tiền hay Tháp Văn Xương đặt là tự giàu/học giỏi':</strong> Sai. Vật phẩm trang trí không thể thay thế một căn nhà thông thoáng, một góc làm việc đủ ánh sáng và kỷ luật sinh hoạt. Cổ thư nhấn mạnh {{tran-trach}} tốt nhất là nền móng vững, không gian sạch sáng và bố cục đúng công năng.",
-          "<strong>Ngộ nhận 7 — 'Đặt hồ cá cảnh càng to trong nhà càng nhiều tiền':</strong> Nguy hiểm nếu đặt sai cung. Trong Huyền Không, đặt nước động vào cung có Sơn Tinh đương vận sẽ phạm 'Sơn Tinh Hạ Thủy' (hại sức khỏe), còn đặt trong phòng ngủ gây ẩm mốc và tiếng ồn máy bơm.",
+          "<strong>Ngộ nhận 7 — 'Đặt hồ cá cảnh càng to trong nhà càng nhiều tiền':</strong> Nguy hiểm nếu đặt sai cung. Trong Huyền Không, nước hợp ở cung có Hướng Tinh 9 hoặc 1, hoặc ở phương Linh Thần (Vận 9 là phương Bắc); đặt nước động vào cung có Sơn Tinh đương vận sẽ phạm 'Sơn Tinh Hạ Thủy' (hại sức khỏe), còn đặt trong phòng ngủ gây ẩm mốc và tiếng ồn máy bơm.",
           "<strong>Ngộ nhận 8 — 'Phong thủy chỉ cần hóa giải bằng vật phẩm mà không cần dọn dẹp':</strong> Sai. Nhà bừa bộn, cửa chính chất đầy giày dép và rác cũ làm tắc nghẽn ngay {{noi-minh-duong}} — dọn sạch và mở sáng luôn là bước hóa giải 0 đồng hiệu quả nhất."
         ],
         "citation": {
@@ -6571,10 +6575,10 @@
       "exp": "Cao nhất thốn vi Sơn, đê nhất thốn vi Thủy — đường đi và khoảng thoáng đóng vai trò Thủy."
     },
     {
-      "q": "Khi khảo sát nhà phố hoặc chung cư, thứ tự ưu tiên đúng chuẩn cổ thư là gì?",
+      "q": "Khi khảo sát nhà phố hoặc chung cư, thứ tự ưu tiên đúng là gì?",
       "opts": [
         "Tính Quái Mệnh theo tuổi gia chủ trước, nếu hợp hướng thì bỏ qua nắng Tây và ồn đường",
-        "Chỉ cần mua vật phẩm hóa giải là đủ",
+        "Mua vật phẩm hóa giải trước, còn hình thế và Tinh Bàn thì xem sau cũng được",
         "Loan Đầu (hình thế, nắng gió, đường xá) trước, Lý Khí (Tinh Bàn, Bát Trạch) phối hợp sau"
       ],
       "ans": 2,
@@ -6872,7 +6876,7 @@
       "q": "Minh Tài Vị (góc tụ khí phòng khách) thường nằm ở vị trí nào và cần tránh điều gì?",
       "opts": [
         "Góc chéo của cửa chính; tránh để cửa sau xuyên thủng hoặc chất rác bừa bộn",
-        "Ngay trong nhà vệ sinh",
+        "Ngay trong nhà vệ sinh; tránh mở cửa sổ vì tài khí sẽ thoát ra ngoài",
         "Ngay gầm cầu thang kín gió hoặc góc đặt thùng rác gần cửa phụ"
       ],
       "ans": 0,
@@ -7000,7 +7004,7 @@
       "q": "Khi lô đất nhà phố bị thóp hậu (mặt tiền rộng, phía sau hẹp vát xéo), cách xử lý kiến trúc chuẩn là gì?",
       "opts": [
         "Xây tường phòng ngủ chéo theo đúng ranh đất vát để không lãng phí mét vuông sàn",
-        "Bỏ trống toàn bộ tầng 1",
+        "Giữ nguyên phòng vát xéo rồi treo gương lớn vào góc nhọn để bù phần đất thiếu",
         "Cắt vuông không gian phòng chính, đẩy phần vát xéo làm tủ âm tường, kho hoặc giếng trời"
       ],
       "ans": 2,
@@ -7043,7 +7047,7 @@
       "opts": [
         "Thắp nhiều hương vòng liên tục và đốt vàng mã ngay tại ban công chung cư mỗi tuần",
         "Lắp tấm chống ám khói, vách CNC tạo ranh giới tĩnh và dùng đèn LED vàng ấm an toàn PCCC",
-        "Treo ngay dưới máy điều hòa"
+        "Treo ban thờ ngay dưới máy điều hòa để khói hương được hút đi nhanh hơn"
       ],
       "ans": 1,
       "exp": "Vừa giữ sự trang nghiêm tĩnh tại, vừa đảm bảo thông thoáng và an toàn phòng cháy chữa cháy."
@@ -7095,7 +7099,7 @@
     {
       "q": "Vị trí Chỉ huy (Command Position) chuẩn khi kê giường ngủ hoặc bàn làm việc là gì?",
       "opts": [
-        "Quay lưng thẳng ra cửa ra vào",
+        "Quay lưng thẳng ra cửa ra vào để khỏi nhìn thấy luồng khí đi vào phòng",
         "Lưng tựa tường đặc vững chắc, mắt bao quát được cửa nhưng không nằm thẳng trục cửa xông vào",
         "Kê đầu giường ngay sát cửa sổ mở rộng không rèm để đón tối đa gió lùa ban đêm"
       ],
@@ -7107,7 +7111,7 @@
       "opts": [
         "Dùng kệ sách thấp/bình phong mềm phân vùng Động–Tĩnh và dùng đèn ánh sáng vàng ấm buổi tối",
         "Đặt gương soi toàn thân đối diện thẳng giường ngủ để tạo cảm giác phòng rộng gấp đôi",
-        "Bật đèn tuýp trắng công suất lớn cả đêm"
+        "Bật đèn tuýp trắng công suất lớn cả đêm để giữ dương khí cho cả căn phòng"
       ],
       "ans": 0,
       "exp": "Phân vùng Âm–Dương nhẹ nhàng bằng nội thất di động giúp giấc ngủ không bị ảnh hưởng bởi khu cửa và bếp."
@@ -7127,7 +7131,7 @@
     {
       "q": "Khi đi xem nhà thấy căn hộ có Loan Đầu đẹp nhưng cửa chính nhìn thẳng ban công (Xuyên Đường Sát), bạn nên xử lý thế nào?",
       "opts": [
-        "Bỏ qua ngay không bao giờ mua",
+        "Xếp ngay vào Đèn Đỏ và loại căn này, vì Xuyên Đường Sát không có cách xử lý",
         "Xây tường gạch bít kín toàn bộ cửa ban công để chặn tuyệt đối gió thông phòng",
         "Xem là Đèn Vàng — có thể mua và hóa giải dễ dàng bằng dựng tủ đệm/vách lam Huyền Quan"
       ],
@@ -7171,7 +7175,7 @@
       "opts": [
         "Có, toàn bộ nhà cũ tự động chuyển sang Tinh Bàn Vận 9 ngay thời điểm giao thừa Tết Giáp Thìn 2024",
         "Không — Tinh Bàn gốc vẫn theo Vận 8 lúc xây/nhập trạch, chỉ có sao 9 trở thành Đương Vận Lệnh Tinh trên nền bàn đó",
-        "Phải đập đi xây lại mới ở được"
+        "Không, và sao 9 cũng không có tác dụng gì với nhà này cho tới khi đập đi xây lại"
       ],
       "ans": 1,
       "exp": "Tinh Bàn gốc gắn với thời điểm xây dựng/nhập trạch (trừ khi đại tu thay mái); thời vận mới thay đổi sức mạnh của từng con sao trên bàn đó."
@@ -7573,7 +7577,7 @@
             "day": 30,
             "weekId": "w4",
             "title": "Bài kiểm tra tổng hợp 20 câu",
-            "task": "Hoàn thành bài kiểm tra 20 câu phủ khắp 21 chương để chốt năng lực tự khảo sát.",
+            "task": "Hoàn thành bài kiểm tra 20 câu, mỗi câu lấy từ một chương (chưa có câu của Chương 19), để chốt năng lực tự khảo sát.",
             "kind": "exam",
             "target": "",
             "isReview": false,
@@ -7606,7 +7610,7 @@
     "driveRefs": {
       "classic": "Đối chiếu 4 trụ cột: Táng Thư, Hám Long Kinh, Dương Trạch Tam Yếu (1786), Bát Trạch Minh Cảnh (1790), Thẩm Thị Huyền Không Học.",
       "drive": "Khảo sát 36 tập PDF trong thư mục Drive 'Phong thuỷ' (~244 MB); kiểm định trực tiếp 12 tập đại diện (6.184 trang): Tập 1, 5, 9, 12, 15, 19, 21, 22, 24, 26, 31, 36.",
-      "revision": "Đã hiệu đính lỗi tính Quái Mệnh Nam 1993 tại Tập 21 tr. 120 và chuyển toàn bộ trục Huyền Không từ Vận 8 sang Vận 9 (2024–2043)."
+      "revision": "Đã hiệu đính lỗi tính Quái Mệnh Nam 1993 tại Tập 21 tr. 119–120 và chuyển toàn bộ trục Huyền Không từ Vận 8 sang Vận 9 (2024–2043)."
     },
     "actionType": "read",
     "actionTarget": "ch-01",
@@ -7647,7 +7651,7 @@
     ],
     "driveRefs": {
       "classic": "Thẩm Thị Huyền Không Học — phần Dương Trạch & Âm Trạch Án Lệ; Dương Trạch Tam Yếu; Bát Trạch Minh Cảnh.",
-      "drive": "Tuyển tập số 19 · Bài 82–90 (tr. 455–520); Tuyển tập số 22 · Bài 56; Tuyển tập số 26 · Bài 1, Bài 3 & tr. 17."
+      "drive": "Tuyển tập số 19 · Bài 82–90 (tr. 447–496); Tuyển tập số 22 · Bài 56; Tuyển tập số 26 · Bài 1, Bài 3 & tr. 17."
     },
     "actionType": "cases",
     "actionTarget": "",
@@ -7689,7 +7693,7 @@
       },
       {
         "name": "Nhóm Bát Trạch, Nội thất & Đo đạc (Tập 9, 12, 21, 22, 36)",
-        "detail": "Đông/Tây Tứ Trạch, 8 sao Du Niên (đã hiệu đính lỗi Tập 21 tr. 120), Thước Lỗ Ban 52.2/42.9/38.8 cm, Cửa chính, Tài vị, Bếp, Giường, Gương, Hồ cá."
+        "detail": "Đông/Tây Tứ Trạch, 8 sao Du Niên (đã hiệu đính lỗi Tập 21 tr. 119–120), Thước Lỗ Ban 52.2/42.9/38.8 cm, Cửa chính, Tài vị, Bếp, Giường, Gương, Hồ cá."
       },
       {
         "name": "Bộ lọc loại bỏ bài nhiễu đã áp dụng (v2.0)",
@@ -7782,7 +7786,7 @@
       },
       {
         id: "38.8",
-        name: "Thước 38.8 cm — Nội Thất & Âm Phần",
+        name: "Thước 38.8 cm — Bàn Thờ, Tủ Thờ & Âm Phần",
         usage: "Đo kích thước phủ bì Âm phần & đồ thờ (bàn thờ, tủ thờ, khung ảnh thờ, mộ phần)",
         cycle: 388,
         cungs: [
@@ -7834,11 +7838,11 @@
           { id: "np4", group: "Cửa chính & Lưu thông Khí", weight: 9, text: "Cửa chính không thông thẳng một trục ra cửa hậu/sân sau (tránh Xuyên Đường Sát); kích thước lọt lòng hợp Thước Lỗ Ban 52.2 cm.", fix: "Dựng vách lam gỗ thoáng tạo Huyền Quan (tiền sảnh đệm) lệch trục ngay sau cửa chính.", tiers: { free: "Khép bớt một cánh cửa hậu/cửa thông gió khi mở cửa chính, xoay bàn ghế tránh gió lùa thẳng trục.", low: "Đặt tủ giày thấp, kệ hở hoặc chậu cây lệch trục ngay sau cửa để làm chậm luồng gió.", reno: "Dựng vách lam gỗ thoáng tạo Huyền Quan lệch trục hoặc chỉnh lại vị trí cửa thông hậu." } },
           { id: "np5", group: "Cửa chính & Lưu thông Khí", weight: 7, text: "Cầu thang không nằm ngay giữa Trung Cung và không đổ bậc lao thẳng ra cửa chính.", fix: "Xoay chiều bước cuối cầu thang sang ngang hoặc đặt vách ngăn gỗ/tủ thấp che chắn chân cầu thang.", tiers: { free: "Giữ chân cầu thang sáng, gọn, không chất đồ bừa; đi chậm và giữ lối thoát thoáng.", low: "Đặt tủ thấp, bình phong hoặc chậu cây gọn che bớt tầm nhìn từ cửa thẳng vào bậc thang.", reno: "Xoay chiều 2–3 bậc cuối cầu thang sang ngang hoặc dựng vách lam ngăn vùng đệm." } },
           { id: "np6", group: "Phòng khách & Ánh sáng", weight: 7, text: "Ghế sofa tựa tường đặc vững chắc (Huyền Vũ), không kê bể cá sau lưng sofa; góc Minh Tài Vị 45° sáng gọn.", fix: "Dời sofa áp tường kín, bổ sung đèn ánh sáng ấm tại góc Tài Vị và dọn sạch vật rung ồn.", tiers: { free: "Dời sofa áp sát tường đặc vững chắc, dọn sạch đồ bừa và tắt vật rung ồn ở góc Minh Tài Vị 45°.", low: "Bổ sung đèn cây ánh sáng ấm ở góc Tài Vị và đặt tủ thấp làm điểm tựa nếu chưa kê sát tường được.", reno: "Xây vách tựa đặc sau sofa hoặc chuyển vị trí bể cá/tiểu cảnh nước sang cung phù hợp." } },
-          { id: "np7", group: "Bếp (Táo) & Vệ sinh (Xí)", weight: 8, text: "Bếp nấu không đối diện cửa chính hay cửa nhà vệ sinh, cách chậu rửa tối thiểu 60 cm (tránh Thủy Hỏa tương xung).", fix: "Thêm bàn sơ chế bằng gỗ (hành Mộc thông quan) giữa bếp và chậu rửa; luôn đóng cửa nhà vệ sinh.", tiers: { free: "Luôn đóng cửa WC, giữ khoảng mặt đá khô giữa bếp và chậu rửa, không đặt khăn/giấy sát bếp.", low: "Lắp tay co tự đóng cho cửa WC, tăng quạt hút mùi và đặt rèm/vách chắn dầu mỡ gọn.", reno: "Đổi chiều mở cửa WC, chuyển bếp chữ L hoặc nới rộng khoảng đệm bếp – chậu rửa ≥ 60 cm." } },
+          { id: "np7", group: "Bếp (Táo) & Vệ sinh (Xí)", weight: 8, text: "Bếp nấu không đối diện cửa chính hay cửa nhà vệ sinh, cách chậu rửa tối thiểu 60 cm (tránh Thủy Hỏa tương xung).", fix: "Chừa mặt đá hoặc inox khô từ 60 cm giữa bếp và chậu rửa; luôn đóng cửa nhà vệ sinh. Đồ gỗ, cây xanh nếu có thì đặt cách mép bếp ít nhất 30–40 cm.", tiers: { free: "Luôn đóng cửa WC, giữ khoảng mặt đá khô giữa bếp và chậu rửa, không đặt khăn/giấy sát bếp.", low: "Lắp tay co tự đóng cho cửa WC, tăng quạt hút mùi và đặt rèm/vách chắn dầu mỡ gọn.", reno: "Đổi chiều mở cửa WC, chuyển bếp chữ L hoặc nới rộng khoảng đệm bếp – chậu rửa ≥ 60 cm." } },
           { id: "np8", group: "Bếp (Táo) & Vệ sinh (Xí)", weight: 7, text: "Nhà vệ sinh không đặt ở Trung Cung và bồn cầu tầng trên không đè trực tiếp lên bếp hoặc bàn thờ tầng dưới.", fix: "Cải thiện quạt hút mùi, giữ nền khô ráo, cân nhắc dịch chuyển vị trí bếp/bàn thờ tránh trục ống xả.", tiers: { free: "Luôn đậy nắp bồn cầu, đóng cửa WC, lau sàn khô và bật quạt hút sau mỗi lần dùng.", low: "Thay quạt hút mùi công suất lớn hơn, lắp van ngăn mùi sàn và chống thấm khe gạch.", reno: "Dịch chuyển vị trí bếp/bàn thờ tránh trục ống xả tầng trên hoặc cải tạo lại hộp kỹ thuật." } },
           { id: "np9", group: "Phòng ngủ & Giếng trời", weight: 8, text: "Đầu giường tựa tường kín, không nằm dưới dầm xà ngang, không bị gương chiếu thẳng; nhà có giếng trời/thông gió tự nhiên.", fix: "Kê lại giường thoát vùng dầm, bỏ hoặc che gương chiếu giường, tăng cường quạt đối lưu giếng trời.", tiers: { free: "Kê lại đầu giường tựa tường kín thoát trục dầm, phủ khăn/xoay gương và mở cửa thông gió 2 lần/ngày.", low: "Lắp quạt hút đối lưu, rèm che gương ban đêm hoặc chuyển gương vào mặt trong cánh tủ áo.", reno: "Đóng trần thạch cao phẳng che dầm (nếu đủ cao) và cải tạo giếng trời có mái che, cửa ngăn khói." } },
           { id: "np10", group: "Thời vận Vận 9 (2024–2043)", weight: 6, text: "Phương Chính Nam (Chính Thần Vận 9) khô ráo vững chãi; phương Chính Bắc (Linh Thần) sạch thoáng, tránh động thổ góc Ngũ Hoàng/Thái Tuế năm hiện hành.", fix: "Giữ yên tĩnh các phương phạm Lưu Niên sát, tránh đặt hồ nước lớn tại Chính Nam trong Vận 9.", tiers: { free: "Giữ yên tĩnh các cung phạm Lưu Niên sát (không khoan đục), mở thoáng phía Chính Bắc và dọn gọn phía Nam.", low: "Bổ sung đèn sáng và cây thấp gọn ở sân sau/phía Bắc; dời bể nước di động khỏi Chính Nam.", reno: "Mở thêm cửa sổ hoặc ô thoáng phía Bắc (nếu là nhà hướng Nam Vận 9) và bỏ hồ nước lớn phía Nam." } },
-          { id: "np11", group: "An toàn cháy, Pháp lý & Nồm ẩm", weight: 9, text: "Tầng 1 để xe máy/xe điện tách khói với cầu thang, chừa lối đi ≥ 90 cm, có báo khói/bình chữa cháy và có lối thoát nạn thứ hai qua ban công hoặc mái không hàn kín 'chuồng cọp' (Điều 20 Luật PCCC 55/2024/QH15; Sửa đổi 1:2023 QCVN 06:2022/BXD).", fix: "Rút sạc xe điện ban đêm, chừa lối đi 90 cm, lắp đầu báo khói + bình chữa cháy và làm vách ngăn cháy/cửa thoát hiểm ban công.", tiers: { free: "Rút sạc xe điện ban đêm, dọn gọn lối đi tầng 1 tối thiểu 90 cm và để chìa khóa cửa thoát ở vị trí cố định.", low: "Trang bị đầu báo khói liên động, bình chữa cháy, ổ cắm có ngắt quá tải và thang dây/mặt nạ lọc khói.", reno: "Làm vách/cửa ngăn cháy tách khu để xe tầng 1 với cầu thang và mở khóa thoát nhanh trên lồng sắt ban công/mái." } },
+          { id: "np11", group: "An toàn cháy, Pháp lý & Nồm ẩm", weight: 9, text: "Tầng 1 để xe máy/xe điện tách khói với cầu thang, chừa lối đi ≥ 1 m, có báo khói/bình chữa cháy và có lối thoát nạn thứ hai qua ban công hoặc mái không hàn kín 'chuồng cọp' (Điều 20 Luật PCCC 55/2024/QH15; mức 1 m là khuyến nghị an toàn).", fix: "Rút sạc xe điện ban đêm, chừa lối đi từ 1 m, lắp đầu báo khói + bình chữa cháy và làm vách ngăn cháy/cửa thoát hiểm ban công.", tiers: { free: "Rút sạc xe điện ban đêm, dọn gọn lối đi tầng 1 rộng từ 1 m và để chìa khóa cửa thoát ở vị trí cố định.", low: "Trang bị đầu báo khói liên động, bình chữa cháy, ổ cắm có ngắt quá tải và thang dây/mặt nạ lọc khói.", reno: "Làm vách/cửa ngăn cháy tách khu để xe tầng 1 với cầu thang và mở khóa thoát nhanh trên lồng sắt ban công/mái." } },
           { id: "np12", group: "An toàn cháy, Pháp lý & Nồm ẩm", weight: 8, text: "Nền tầng 1 cao ráo thoát nước tốt, không thấm dột hộp kỹ thuật/mái và có phương án kiểm soát nồm ẩm mùa gió Đông Nam miền Bắc.", fix: "Đóng kín cửa khi trời nồm ẩm cao, dùng máy hút ẩm/điều hòa chế độ Dry và chống thấm nền tường khi cải tạo.", tiers: { free: "Đóng kín cửa khi trời nồm (độ ẩm ngoài trời >85%), lau sàn bằng giẻ khô và dọn thông miệng cống sân trước.", low: "Dùng máy hút ẩm hoặc điều hòa chế độ Dry, trải thảm chùi chân thấm nước và lắp van một chiều ngăn nước ngược.", reno: "Nâng cốt nền chống ngập, xử lý chống thấm hộp kỹ thuật/mái và lát sàn gỗ hoặc lớp chống ẩm nền." } },
           { id: "np13", group: "An toàn cháy, Pháp lý & Nồm ẩm", weight: 8, text: "Có Giấy chứng nhận (sổ đỏ/sổ hồng) hợp pháp, không tranh chấp/kê biên, đã kiểm tra quy hoạch lộ giới và giấy phép xây dựng trước khi giao dịch (Điều 45 Luật Đất đai 31/2024/QH15; Điều 160 Luật Nhà ở 27/2023/QH15).", fix: "Đối chiếu bản gốc Giấy chứng nhận, kiểm tra quy hoạch/lộ giới tại cơ quan chức năng và chỉ ký hợp đồng công chứng khi đủ điều kiện.", tiers: { free: "Yêu cầu xem bản gốc Giấy chứng nhận, đối chiếu hiện trạng xây dựng và tra cứu thông tin quy hoạch/lộ giới công khai.", low: "Xin trích lục quy hoạch chính thức tại Văn phòng đăng ký đất đai/UBND và nhờ công chứng viên kiểm tra tình trạng ngăn chặn.", reno: "Hoàn tất thủ tục hoàn công, tách/hợp thửa hoặc giải chấp hợp pháp trước khi sửa chữa lớn hay chuyển nhượng." } }
         ]
@@ -8137,7 +8141,7 @@
     "steps": [
       {
         "label": "1. Hiện trạng thực địa",
-        "text": "Hiệu chụp ảnh trên đường Kiến Thiết mới khai trương đầu tháng 8/1989 (Kỷ Tỵ), chưa kịp ổn định thì đến đúng <strong>ngày 14/8/1989</strong> xảy ra hỏa hoạn gây thiệt hại nặng (nguồn không ghi là kinh doanh phát đạt nhiều năm)."
+        "text": "Hiệu chụp ảnh trên đường Kiến Thiết mới khai trương đầu tháng 8/1989 (Kỷ Tỵ), chưa kịp ổn định thì đến đúng <strong>ngày 14/8/1989</strong> xảy ra hỏa hoạn gây thiệt hại nặng."
       },
       {
         "label": "2. Phân tích Loan Đầu",
@@ -8176,7 +8180,7 @@
     "steps": [
       {
         "label": "1. Hiện trạng thực địa",
-        "text": "Nhà ông Hồ là nhà nhiều tầng, nhập trạch năm 1925. Không lâu sau khi dọn vào, gia đạo gặp biến cố nặng: <strong>ông Hồ qua đời vào cuối năm 1926</strong> (mức độ nghiêm trọng hơn nhiều so với kiểu mệt mỏi hay tốn chi phí thông thường)."
+        "text": "Nhà ông Hồ là nhà nhiều tầng, nhập trạch năm 1925. Không lâu sau khi dọn vào, gia đạo gặp biến cố nặng: <strong>ông Hồ qua đời vào cuối năm 1926</strong>."
       },
       {
         "label": "2. Phân tích Loan Đầu",
@@ -8292,7 +8296,7 @@
     "steps": [
       {
         "label": "1. Hiện trạng theo nguồn (hai ca riêng biệt)",
-        "text": "<strong>Cửa hàng Mỹ Trân (Dương Trạch, T19.B90):</strong> nhà tọa Tốn hướng Càn (315°), có giai đoạn buôn bán thuận lợi nhờ hình thể liên hoàn tương sinh, nhưng phần sau bài nguồn (tr. 496) ghi nhận về sau vẫn gặp trắc trở. <strong>Mộ tổ họ Tôn (Âm Trạch, T22.B56):</strong> tọa Quý hướng Đinh, Vận 6; tài đinh có vượng nhưng con cháu lại hay bị chóng mặt (nguồn không hề có chuyện 'nhiều đời khoa bảng')."
+        "text": "<strong>Cửa hàng Mỹ Trân (Dương Trạch, T19.B90):</strong> nhà tọa Tốn hướng Càn (315°), có giai đoạn buôn bán thuận lợi nhờ hình thể liên hoàn tương sinh, nhưng phần sau bài nguồn (tr. 496) ghi nhận về sau vẫn gặp trắc trở. <strong>Mộ tổ họ Tôn (Âm Trạch, T22.B56):</strong> tọa Quý hướng Đinh, Vận 6; tài đinh có vượng nhưng con cháu lại hay bị chóng mặt."
       },
       {
         "label": "2. Phân tích Loan Đầu & đa góc nhìn",
@@ -8501,6 +8505,7 @@
     "sourceTag": "Ca minh họa tổng hợp (không phải hồ sơ thật) · 81 Song Tinh",
     "presetPeriod": 9,
     "presetDeg": 225,
+    "presetAnnual": 2026,
     "diagramType": "office-23",
     "summary": "Văn phòng minh họa (Cấn Sơn Khôn Hướng 225°, Lưu Niên 2026) để khu họp ở phương Tây (Vận 2 gặp Lưu Niên 3 dễ sinh tranh cãi) trong khi cung Đông Bắc có Song Cửu 9–9 lại dùng làm kho giấy; dọn kho Đông Bắc làm khu tiếp khách/giám đốc và giữ yên Trung Cung (3–6).",
     "steps": [
@@ -8785,7 +8790,7 @@
       compareHomeA: "home-sample-1",
       compareHomeB: "home-sample-2",
       ttsRate: 1.0,           // v9.0: Tốc độ nghe đọc TTS (0.85 | 1.0 | 1.15 | 1.3)
-      compassDeclination: 0,  // v9.0: Hiệu chỉnh độ lệch từ trường (-5..+5)
+      compassDeclination: 0,  // Độ từ thiên (-5..+5), chỉ để quy đổi La Kinh ↔ bản đồ (v28.20)
       hideReadTip: false,     // v10.1: Ẩn hộp mẹo đọc bài sau khi người dùng đóng
       quizAnswers: {},        // v15.0: Lưu đáp án Mini-Quiz theo bài đọc {"ch-01:0": 1}
       quizSchemaVer: 2,       // v21.0: Phiên bản bộ đáp án Mini-Quiz đã cân bằng 21/21/21
@@ -9113,7 +9118,7 @@
       `;
     }
 
-    // Exact Universal Bát Trạch Quái Mệnh Formula with Tiết Lập Xuân (~04/02) adjustment
+    // Exact Universal Bát Trạch Quái Mệnh Formula with Tiết Lập Xuân (3–5/2) adjustment
     // Astronomical Li Chun (Lập Xuân, solar longitude 315°) in Vietnam UTC+7 (Jean Meeus)
     function getLapXuanVN(year) {
       function sunLon(jd) {
@@ -9240,7 +9245,7 @@
         tone: "good",
         elem: "Thủy – Hỏa ký tế",
         meaning: "Trong Vận 9, sao 9 là Đương Vận và sao 1 là Sinh Khí kế tiếp: đây là cặp sao rực rỡ bậc nhất giai đoạn 2024–2043, chủ danh tài song toàn, sáng tạo, hỷ sự và cơ hội đột phá. Cần cân bằng sáng–mát để tránh Thủy Hỏa xung trực diện (mắt, tim mạch).",
-        remedy: "Dùng hành Mộc trung hòa (cây xanh khỏe mạnh, nội thất gỗ ấm) để Thủy sinh Mộc, Mộc sinh Hỏa — kích hoạt tài lộc và sức khỏe cực mạnh trong Vận 9."
+        remedy: "Dùng hành Mộc trung hòa (cây xanh khỏe mạnh, nội thất gỗ ấm) để Thủy sinh Mộc, Mộc sinh Hỏa, nối hai sao cát 1 và 9 lại với nhau."
       },
       "2-2": {
         name: "Song Nhị Hắc Hội Tụ · Tỷ Hòa Trì Trệ",
@@ -9271,7 +9276,7 @@
         han: "二五交加",
         tone: "bad",
         elem: "Thổ – Thổ trùng sát",
-        meaning: "Một trong những sát cục nặng nhất của Huyền Không ('Nhị Ngũ giao gia, tất tổn chủ'): nếu cung này có cửa lớn, bếp, giường ngủ hoặc bị khoan đục dễ gây bệnh nặng, tai nạn, hao tổn tài sản.",
+        meaning: "Một trong những sát cục nặng nhất của Huyền Không (Tử Bạch Quyết: 'Nhị Ngũ giao gia, tất tổn chủ'): nếu cung này có cửa lớn, bếp, giường ngủ hoặc bị khoan đục dễ gây bệnh nặng, tai nạn, hao tổn tài sản.",
         remedy: "Giữ yên tĩnh tuyệt đối, không động thổ/sửa chữa, tránh dùng màu đỏ/nến/bếp kích Hỏa sinh Thổ. Hóa giải chủ lực bằng hành Kim mạnh (tông trắng–bạc, vật dụng kim loại khối nặng, thông gió sạch)."
       },
       "2-6": {
@@ -9590,6 +9595,7 @@
     // =========================================================================
     function renderCaseDiagramSVG(type) {
       if (!type) return "";
+      // northDeg: góc xoay mũi tên Bắc. Nhà vẽ mặt tiền ở cạnh dưới, hướng F độ thì northDeg = 180 − F.
       const frame = (title, isAfter, inner, northDeg = 0) => {
         const stroke = isAfter ? "var(--good)" : "var(--bad)";
         const badgeBg = isAfter ? "var(--good-soft)" : "var(--bad-soft)";
@@ -9604,7 +9610,7 @@
               <g transform="rotate(${northDeg})">
                 <path d="M0 -7 L-3 1.5 L0 -0.5 L3 1.5 Z" fill="var(--accent)" />
               </g>
-              <text x="0" y="7" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--accent)">B</text>
+              <text x="${(-5 * Math.sin(northDeg * Math.PI / 180)).toFixed(1)}" y="${(5 * Math.cos(northDeg * Math.PI / 180) + 2).toFixed(1)}" text-anchor="middle" font-size="5.5" font-weight="700" fill="var(--accent)">B</text>
             </g>
             ${inner}
           </g>
@@ -9632,59 +9638,75 @@
         },
         "classic-loxung": {
           before: `
-            <rect x="20" y="38" width="96" height="86" rx="4" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.2"/>
-            <text x="68" y="76" text-anchor="middle" font-size="7.2" fill="var(--text-secondary)">Nhà Giáp→Canh</text>
-            <text x="68" y="88" text-anchor="middle" font-size="6.5" fill="var(--text-tertiary)">Mặt tiền hướng Tây</text>
-            <line x1="20" y1="68" x2="20" y2="94" stroke="var(--accent)" stroke-width="2.5"/>
-            <text x="11" y="83" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--accent)" transform="rotate(-90 11 83)">Cửa Tây</text>
-            <rect x="118" y="72" width="42" height="18" fill="var(--bad-soft)"/>
-            <path d="M158 81 L120 81" stroke="var(--bad)" stroke-width="2" stroke-dasharray="3 2"/>
-            <polygon points="116,81 123,77 123,85" fill="var(--bad)"/>
-            <text x="138" y="64" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--bad)">Đường đâm hông</text>
-            <text x="138" y="102" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--bad)">Phương Ly (Nam)</text>
+            <rect x="20" y="30" width="116" height="66" rx="4" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.2"/>
+            <text x="78" y="56" text-anchor="middle" font-size="7.2" fill="var(--text-secondary)">Nhà Giáp→Canh</text>
+            <text x="78" y="68" text-anchor="middle" font-size="6.5" fill="var(--text-tertiary)">Mặt tiền hướng Tây</text>
+            <line x1="20" y1="48" x2="20" y2="78" stroke="var(--accent)" stroke-width="2.5"/>
+            <text x="12" y="63" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--accent)" transform="rotate(-90 12 63)">Cửa Tây</text>
+            <rect x="69" y="98" width="18" height="46" fill="var(--bad-soft)"/>
+            <path d="M78 143 L78 106" stroke="var(--bad)" stroke-width="2" stroke-dasharray="3 2"/>
+            <polygon points="78,99 74,107 82,107" fill="var(--bad)"/>
+            <text x="126" y="116" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--bad)">Đường đâm hông</text>
+            <text x="126" y="128" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--bad)">Phương Ly (Nam)</text>
           `,
           after: `
-            <rect x="20" y="38" width="96" height="86" rx="4" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.2"/>
-            <text x="68" y="76" text-anchor="middle" font-size="7.2" fill="var(--text-secondary)">Nhà Giáp→Canh</text>
-            <text x="68" y="88" text-anchor="middle" font-size="6.5" fill="var(--good)">Hông Ly kín &amp; đệm</text>
-            <line x1="116" y1="60" x2="116" y2="102" stroke="var(--good)" stroke-width="3"/>
-            <circle cx="126" cy="70" r="5" fill="var(--good)"/>
-            <circle cx="126" cy="92" r="5" fill="var(--good)"/>
-            <text x="143" y="62" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--good)">Tường chắn</text>
-            <text x="143" y="106" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--good)">+ Cây đệm</text>
+            <rect x="20" y="30" width="116" height="66" rx="4" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.2"/>
+            <text x="78" y="56" text-anchor="middle" font-size="7.2" fill="var(--text-secondary)">Nhà Giáp→Canh</text>
+            <text x="78" y="68" text-anchor="middle" font-size="6.5" fill="var(--good)">Hông Ly kín &amp; đệm</text>
+            <line x1="20" y1="48" x2="20" y2="78" stroke="var(--accent)" stroke-width="2.5"/>
+            <text x="12" y="63" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--accent)" transform="rotate(-90 12 63)">Cửa Tây</text>
+            <line x1="52" y1="96" x2="104" y2="96" stroke="var(--good)" stroke-width="3"/>
+            <circle cx="62" cy="107" r="5" fill="var(--good)"/>
+            <circle cx="78" cy="107" r="5" fill="var(--good)"/>
+            <circle cx="94" cy="107" r="5" fill="var(--good)"/>
+            <rect x="69" y="116" width="18" height="28" fill="var(--bg-muted)"/>
+            <text x="130" y="110" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--good)">Tường chắn</text>
+            <text x="130" y="121" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--good)">+ Cây đệm</text>
           `
         },
         "classic-ongkhoi": {
           before: `
-            <rect x="16" y="32" width="138" height="104" rx="4" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.2"/>
-            <rect x="22" y="38" width="54" height="44" rx="3" fill="var(--bad-soft)" stroke="var(--bad)"/>
-            <text x="49" y="56" text-anchor="middle" font-size="7" font-weight="700" fill="var(--bad)">Tốn (3–7, V5)</text>
-            <text x="49" y="68" text-anchor="middle" font-size="6.5" fill="var(--bad)">Ống khói nhà sau</text>
-            <text x="114" y="96" text-anchor="middle" font-size="7" fill="var(--bad)">Cháy 14/8/1989</text>
+            <rect x="22" y="32" width="132" height="104" rx="4" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.2"/>
+            <line x1="22" y1="68" x2="22" y2="98" stroke="var(--accent)" stroke-width="2.5"/>
+            <text x="14" y="83" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--accent)" transform="rotate(-90 14 83)">Hướng Tây</text>
+            <text x="66" y="68" text-anchor="middle" font-size="7" fill="var(--bad)">Cháy 14/8/1989</text>
+            <rect x="82" y="88" width="68" height="44" rx="3" fill="var(--bad-soft)" stroke="var(--bad)"/>
+            <text x="116" y="107" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--bad)">Đông Nam (3–7, V5)</text>
+            <text x="116" y="119" text-anchor="middle" font-size="6.5" fill="var(--bad)">Ống khói nhà sau</text>
           `,
           after: `
-            <rect x="16" y="32" width="138" height="104" rx="4" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.2"/>
-            <rect x="22" y="38" width="54" height="44" rx="3" fill="var(--good-soft)" stroke="var(--good)"/>
-            <text x="49" y="55" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--good)">Cách nhiệt vách</text>
-            <text x="49" y="67" text-anchor="middle" font-size="6.5" fill="var(--good)">Thỏa thuận xả</text>
-            <text x="114" y="96" text-anchor="middle" font-size="7" font-weight="700" fill="var(--good)">An toàn PCCC</text>
+            <rect x="22" y="32" width="132" height="104" rx="4" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.2"/>
+            <line x1="22" y1="68" x2="22" y2="98" stroke="var(--accent)" stroke-width="2.5"/>
+            <text x="14" y="83" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--accent)" transform="rotate(-90 14 83)">Hướng Tây</text>
+            <text x="66" y="68" text-anchor="middle" font-size="7" font-weight="700" fill="var(--good)">An toàn PCCC</text>
+            <rect x="82" y="88" width="68" height="44" rx="3" fill="var(--good-soft)" stroke="var(--good)"/>
+            <text x="116" y="107" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--good)">Cách nhiệt vách</text>
+            <text x="116" y="119" text-anchor="middle" font-size="6.5" fill="var(--good)">Thỏa thuận xả khói</text>
           `
         },
         "classic-cauthang-dan": {
           before: `
-            <rect x="16" y="30" width="138" height="106" rx="4" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.2"/>
-            <rect x="66" y="42" width="38" height="58" rx="2" fill="var(--bad-soft)" stroke="var(--bad)"/>
-            <text x="85" y="72" text-anchor="middle" font-size="7" font-weight="700" fill="var(--bad)">Thang đâm cửa</text>
-            <path d="M85 100 L85 134" stroke="var(--bad)" stroke-width="2" stroke-dasharray="3 2"/>
-            <polygon points="85,137 81,130 89,130" fill="var(--bad)"/>
-            <text x="128" y="128" text-anchor="middle" font-size="6.8" fill="var(--bad)">Lộ xung ngoài</text>
+            <rect x="16" y="30" width="138" height="78" rx="4" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.2"/>
+            <rect x="98" y="34" width="52" height="34" rx="2" fill="var(--bad-soft)" stroke="var(--bad)"/>
+            <text x="124" y="49" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--bad)">Cầu thang</text>
+            <text x="124" y="60" text-anchor="middle" font-size="6.4" fill="var(--bad)">phương Dần</text>
+            <line x1="70" y1="108" x2="100" y2="108" stroke="var(--accent)" stroke-width="3"/>
+            <text x="85" y="101" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--accent)">Cửa cung Ly (Nam)</text>
+            <path d="M85 144 L85 120" stroke="var(--bad)" stroke-width="2" stroke-dasharray="3 2"/>
+            <polygon points="85,112 81,120 89,120" fill="var(--bad)"/>
+            <text x="128" y="130" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--bad)">Đường đâm thẳng</text>
           `,
           after: `
-            <rect x="16" y="30" width="138" height="106" rx="4" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.2"/>
-            <rect x="22" y="42" width="34" height="58" rx="2" fill="var(--good-soft)" stroke="var(--good)"/>
-            <text x="39" y="72" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--good)">Thang áp vách</text>
-            <rect x="64" y="108" width="44" height="8" rx="2" fill="var(--good)"/>
-            <text x="108" y="96" text-anchor="middle" font-size="7" font-weight="700" fill="var(--good)">Đệm Huyền Quan</text>
+            <rect x="16" y="30" width="138" height="78" rx="4" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.2"/>
+            <rect x="98" y="34" width="52" height="34" rx="2" fill="var(--good-soft)" stroke="var(--good)"/>
+            <text x="124" y="49" text-anchor="middle" font-size="6.6" font-weight="700" fill="var(--good)">Đổi 3 bậc cuối</text>
+            <text x="124" y="60" text-anchor="middle" font-size="6.4" fill="var(--good)">không đổ ra cửa</text>
+            <rect x="62" y="82" width="46" height="7" rx="2" fill="var(--good)"/>
+            <text x="50" y="76" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--good)">Đệm Huyền Quan</text>
+            <line x1="70" y1="108" x2="100" y2="108" stroke="var(--accent)" stroke-width="3"/>
+            <text x="85" y="101" text-anchor="middle" font-size="6.8" fill="var(--accent)">Cửa cung Ly</text>
+            <circle cx="66" cy="120" r="5" fill="var(--good)"/><circle cx="104" cy="120" r="5" fill="var(--good)"/>
+            <text x="136" y="124" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--good)">Cây đệm</text>
           `
         },
         "apt-xuyenduong": {
@@ -9711,6 +9733,7 @@
           `
         },
         "tube-stair": {
+          northDeg: 45,
           before: `
             <rect x="34" y="28" width="102" height="110" rx="4" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.2"/>
             <rect x="68" y="62" width="34" height="36" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1"/>
@@ -9752,6 +9775,7 @@
           `
         },
         "phancung": {
+          northDeg: 90,
           before: `
             <path d="M12 132 Q85 88 158 132" fill="none" stroke="var(--bad)" stroke-width="12" opacity="0.25"/>
             <path d="M12 132 Q85 88 158 132" fill="none" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="4 3"/>
@@ -9770,6 +9794,7 @@
           `
         },
         "thophau": {
+          northDeg: 180,
           before: `
             <polygon points="36,34 114,34 140,132 36,132" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.2"/>
             <text x="82" y="78" text-anchor="middle" font-size="8" font-weight="700" fill="var(--bad)">Phòng méo góc</text>
@@ -9785,23 +9810,24 @@
           `
         },
         "office-23": {
+          northDeg: 0,
           before: `
             <rect x="16" y="32" width="138" height="102" rx="4" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.2"/>
-            <rect x="22" y="38" width="60" height="44" rx="4" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1"/>
-            <text x="52" y="57" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--bad)">Phòng họp (Tây)</text>
-            <text x="52" y="69" text-anchor="middle" font-size="6.8" fill="var(--bad)">V2–LN3 năm 2026</text>
-            <rect x="88" y="86" width="60" height="42" rx="4" fill="var(--bg-muted)"/>
-            <text x="118" y="105" text-anchor="middle" font-size="7.2" fill="var(--text-tertiary)">Kho giấy</text>
-            <text x="118" y="116" text-anchor="middle" font-size="6.8" fill="var(--text-tertiary)">Đ.Bắc (9–9)</text>
+            <rect x="20" y="62" width="60" height="42" rx="4" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1"/>
+            <text x="50" y="81" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--bad)">Phòng họp (Tây)</text>
+            <text x="50" y="93" text-anchor="middle" font-size="6.8" fill="var(--bad)">V2–LN3 năm 2026</text>
+            <rect x="92" y="36" width="58" height="42" rx="4" fill="var(--bg-muted)"/>
+            <text x="121" y="55" text-anchor="middle" font-size="7.2" fill="var(--text-tertiary)">Kho giấy</text>
+            <text x="121" y="67" text-anchor="middle" font-size="6.8" fill="var(--text-tertiary)">Đ.Bắc (9–9)</text>
           `,
           after: `
             <rect x="16" y="32" width="138" height="102" rx="4" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.2"/>
-            <rect x="22" y="38" width="60" height="44" rx="4" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1"/>
-            <text x="52" y="57" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--warn)">Khu tĩnh (Tây)</text>
-            <text x="52" y="69" text-anchor="middle" font-size="6.8" fill="var(--warn)">Đèn ấm 3000K</text>
-            <rect x="88" y="86" width="60" height="42" rx="4" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.4"/>
-            <text x="118" y="104" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--good)">Giám đốc / Khách</text>
-            <text x="118" y="116" text-anchor="middle" font-size="6.8" fill="var(--good)">Đ.Bắc (9–9)</text>
+            <rect x="20" y="62" width="60" height="42" rx="4" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1"/>
+            <text x="50" y="81" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--warn)">Khu tĩnh (Tây)</text>
+            <text x="50" y="93" text-anchor="middle" font-size="6.8" fill="var(--warn)">Đèn ấm 3000K</text>
+            <rect x="90" y="36" width="60" height="42" rx="4" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.4"/>
+            <text x="120" y="55" text-anchor="middle" font-size="6.4" font-weight="700" fill="var(--good)">Giám đốc / Khách</text>
+            <text x="120" y="67" text-anchor="middle" font-size="6.8" fill="var(--good)">Đ.Bắc (9–9)</text>
           `
         },
         "altar-wc": {
@@ -9876,7 +9902,7 @@
             <text x="52" y="66" text-anchor="middle" font-size="6.4" fill="var(--good)">Cung Càn (6–1)</text>
             <rect x="86" y="88" width="64" height="42" rx="3" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1"/>
             <text x="118" y="105" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--bad)">Tầng 1 · Đông Nam</text>
-            <text x="118" y="118" text-anchor="middle" font-size="6.3" fill="var(--bad)">131.5° Kiêm · 1933 hung</text>
+            <text x="118" y="118" text-anchor="middle" font-size="6.3" fill="var(--bad)">Kiêm · 1933 hung</text>
           `,
           after: `
             <rect x="14" y="30" width="142" height="106" rx="4" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.2"/>
@@ -9938,7 +9964,7 @@
         <div class="p-2.5 rounded-xl space-y-1.5" style="background: var(--bg-subtle); border: 1px solid var(--border);">
           <div class="flex items-center justify-between gap-2">
             <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent);">Sơ đồ Mặt bằng Minh họa (Trước → Sau)</div>
-            <span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent);">↑ Mũi tên Bắc</span>
+            <span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent);">B = hướng Bắc</span>
           </div>
           <svg viewBox="0 0 360 156" class="w-full h-auto select-none" role="img" aria-label="Sơ đồ mặt bằng trước và sau cải tạo có mũi tên hướng Bắc">
             ${frame("TRƯỚC CẢI TẠO", false, t.before, nDeg)}
@@ -9975,7 +10001,7 @@
       }
       if (g.includes("bếp") || g.includes("vệ sinh")) {
         return {
-          lyKhi: "Ngũ Hành: Tách Thủy (bồn rửa/WC) và Hỏa (bếp) bằng khoảng đệm Mộc/Thổ (mặt đá/thớt gỗ), ưu tiên quạt hút mùi và giữ khô thoáng.",
+          lyKhi: "Ngũ Hành: Tách Thủy (bồn rửa/WC) và Hỏa (bếp) bằng khoảng đệm khô (mặt đá hoặc inox); đồ gỗ, cây xanh chỉ là phụ và cách mép bếp ít nhất 30–40 cm. Ưu tiên quạt hút mùi và giữ khô thoáng.",
           myth: "Tránh mê tín: Không chỉ dán bùa/treo hồ lô mà bỏ qua xử lý mùi ẩm và ống thoát nước."
         };
       }
@@ -10019,7 +10045,7 @@
       },
       {
         title: "6. Đặt hồ cá / thác nước lớn tùy tiện khắp nhà để 'chiêu tài'",
-        rebuttal: "Nước (Thủy) chỉ cát khi đặt đúng cung Hướng Tinh đương vận/sinh khí (Vận 9: sao 9, 1) và không gây ẩm mốc. Đặt nước lớn tại cung Sơn Tinh đương vận gây thế 'Hạ Thủy', bất lợi cho sức khỏe.",
+        rebuttal: "Nước (Thủy) chỉ cát khi ở cung có Hướng Tinh đương vận/sinh khí (Vận 9: sao 9, 1) hoặc ở phương Linh Thần (Vận 9 là phương Bắc), và không gây ẩm mốc. Tránh nước lớn ở phương Chính Thần (Vận 9 là phương Nam). Đặt nước lớn tại cung Sơn Tinh đương vận gây thế 'Hạ Thủy', bất lợi cho sức khỏe.",
         source: "Thẩm Thị Huyền Không Học · Kho tư liệu Phong Thủy chính tông"
       }
     ];
@@ -10078,7 +10104,7 @@
       {
             "id": "vn-tang-1-xe-dien",
             "title": "6. Tầng 1 để xe máy, xe điện",
-            "free": "Rút sạc ban đêm, chừa lối đi 90 cm.",
+            "free": "Rút sạc ban đêm, chừa lối đi từ 1 m, không để xe chắn lối ra.",
             "low": "Báo khói, bình chữa cháy, ổ cắm có ngắt.",
             "reno": "Vách ngăn cháy, lối thoát mái hoặc ban công.",
             "layer2": "Không cần."
@@ -10396,7 +10422,7 @@
 
     const SOLAR_MONTH_LABELS = [
       "Tắt",
-      "Th.1 · Dần (Lập Xuân ~04/02)",
+      "Th.1 · Dần (Lập Xuân 3–5/2)",
       "Th.2 · Mão (Kinh Trập ~05/03)",
       "Th.3 · Thìn (Thanh Minh ~05/04)",
       "Th.4 · Tỵ (Lập Hạ ~05/05)",
@@ -10772,7 +10798,7 @@
                     <div class="px-4 pb-4 pt-1 space-y-3 border-t" style="border-color: var(--border-hairline);">
                       <div class="flex items-center justify-between gap-2 flex-wrap">
                         <div class="text-[12px] font-semibold" style="color: var(--text-tertiary);">Bối cảnh: ${cs.period}</div>
-                        ${typeof cs.presetDeg === "number" ? `<button type="button" class="case-open-fs-btn px-2.5 py-1 rounded-lg text-[11.5px] font-semibold flex items-center gap-1 active:opacity-75" data-deg="${cs.presetDeg}" data-period="${cs.presetPeriod || 9}" style="background: var(--accent-soft); color: var(--accent);"><i data-lucide="compass" class="w-3.5 h-3.5"></i><span>Mở Tinh Bàn (${cs.presetDeg}°)</span></button>` : ""}
+                        ${typeof cs.presetDeg === "number" ? `<button type="button" class="case-open-fs-btn px-2.5 py-1 rounded-lg text-[11.5px] font-semibold flex items-center gap-1 active:opacity-75" data-deg="${cs.presetDeg}" data-period="${cs.presetPeriod || 9}" data-annual="${cs.presetAnnual || 0}" style="background: var(--accent-soft); color: var(--accent);"><i data-lucide="compass" class="w-3.5 h-3.5"></i><span>Mở Tinh Bàn (${cs.presetDeg}°)</span></button>` : ""}
                       </div>
                       ${cs.diagramType ? renderCaseDiagramSVG(cs.diagramType) : ""}
                       <div class="space-y-2.5">
@@ -11349,7 +11375,7 @@
               ${buildCitationHTML({
                 classic: "Bát Trạch Minh Cảnh (Nhược Quan Đạo Nhân, 1790); Hiệp Kỷ Biện Phương Thư (mốc tiết Lập Xuân).",
                 drive: "Tuyển tập số 21 · Bài 41–42 (tr. 117–121) & Bài 33; Tuyển tập số 36 · Bài 49.",
-                revision: "Đã tự động áp dụng mốc Tiết Lập Xuân (~04/02) và hiệu đính lỗi in Nam 1993 tại Tập 21 tr. 120."
+                revision: "Đã tự động tính theo ngày Lập Xuân của từng năm (3–5/2) và hiệu đính lỗi in Nam 1993 tại Tập 21 tr. 119–120."
               }, "tool-quai")}
             </div>
           </div>
@@ -11450,7 +11476,7 @@
             <div class="px-1">
               ${buildCitationHTML({
                 classic: "Ba thước theo quy ước đang dùng ở Việt Nam: Thông Thủy (52.2 cm), Phủ Bì Dương trạch (42.9 cm) và Đinh Lan xích (38.8 cm).",
-                drive: "Tuyển tập số 9 · Bài 35 & Bài 44 (tr. 166–168); Tuyển tập số 36 · Bài 47."
+                drive: "Tuyển tập số 9 · Bài 35 (tr. 166–168) & Bài 44 (tr. 210–214); Tuyển tập số 36 · Bài 47."
               }, "tool-loban")}
             </div>
           </div>
@@ -12581,7 +12607,7 @@
         name: "",
         houseType: state.ckHouseType || "nha-pho",
         period: state.fsPeriod || 9,
-        deg: state.fsDeg || 180,
+        deg: Number.isFinite(Number(state.fsDeg)) ? Number(state.fsDeg) : 180,
         moveInYear: 2026,
         ownerName: "Gia chủ",
         ownerYear: state.quaiYear || 1993,
@@ -13158,7 +13184,7 @@
                 ${state.confirmResetStep ? "Chạm thêm 1 lần nữa để xác nhận xóa toàn bộ" : "Đặt lại dữ liệu ứng dụng"}
               </button>
             </div>
-            <p class="text-center text-[11.5px] pt-1" style="color: var(--text-tertiary);">Kham Dư v28.19 · Kiểm định toàn diện (${ARTICLES.length} Chương · ${Object.values(CHAPTER_QUIZZES).reduce((s, q) => s + q.length, 0)} Quiz · ${Object.keys(GLOSSARY).length} Thuật ngữ · 47 Flashcards) · 100% Offline</p>
+            <p class="text-center text-[11.5px] pt-1" style="color: var(--text-tertiary);">Kham Dư v28.20 · Kiểm định toàn diện (${ARTICLES.length} Chương · ${Object.values(CHAPTER_QUIZZES).reduce((s, q) => s + q.length, 0)} Quiz · ${Object.keys(GLOSSARY).length} Thuật ngữ · 47 Flashcards) · 100% Offline</p>
           </div>
         `;
       }
@@ -13846,7 +13872,7 @@
       function buildBackupJSON() {
         return JSON.stringify({
           app: "Kham Du - Phong Thuy Chinh Tong",
-          version: "27.0",
+          version: "28.20",
           exportedAt: new Date().toISOString(),
           data: state
         }, null, 2);
@@ -14412,7 +14438,7 @@
               </div>
             </div>
             <div class="space-y-2">
-              <div class="text-[12px] font-bold uppercase tracking-wider" style="color: var(--accent);">2. Năm quy tắc Ngũ Hành Thông Quan chuẩn cổ thư</div>
+              <div class="text-[12px] font-bold uppercase tracking-wider" style="color: var(--accent);">2. Năm quy tắc Ngũ Hành Thông Quan</div>
               ${FIVE_ELEM_REMEDIES.map(r => `
                 <div class="p-3 rounded-xl space-y-1 border" style="background: var(--bg-subtle); border-color: var(--border);">
                   <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -14453,13 +14479,17 @@
       }
             const openFsCaseBtn = e.target.closest(".case-open-fs-btn");
       if (openFsCaseBtn) {
-        state.fsDeg = parseFloat(openFsCaseBtn.dataset.deg) || 180;
+        const caseDeg = parseFloat(openFsCaseBtn.dataset.deg);
+        state.fsDeg = Number.isFinite(caseDeg) ? caseDeg : 180; // 0° (chính Bắc) là giá trị hợp lệ
         state.fsPeriod = parseInt(openFsCaseBtn.dataset.period, 10) || 9;
+        state.fsMode = "auto";
+        state.fsAnnualYear = parseInt(openFsCaseBtn.dataset.annual, 10) || 0;
+        state.fsMonth = 0;
         state.tab = "tools";
         state.toolSubTab = "van9";
         saveState();
         render();
-        showToast(`Đã mở Tinh Bàn Vận ${state.fsPeriod} · ${state.fsDeg}°`, "compass");
+        showToast(`Đã mở Tinh Bàn Vận ${state.fsPeriod} · ${state.fsDeg}° · Lưu Niên ${state.fsAnnualYear || "tắt"}`, "compass");
       }
     });
 
@@ -15193,7 +15223,7 @@
       const houseLabels = { "nha-pho": "Nhà phố / Nhà ống", "chung-cu": "Chung cư cao tầng", "biet-thu": "Biệt thự sân vườn" };
       const houseType = (profile && profile.houseType) || state.ckHouseType || "nha-pho";
       const period = (profile && profile.period) || state.fsPeriod || 9;
-      const deg = (profile && typeof profile.deg === "number") ? profile.deg : (state.fsDeg || 180);
+      const deg = (profile && typeof profile.deg === "number") ? profile.deg : (Number.isFinite(Number(state.fsDeg)) ? Number(state.fsDeg) : 180);
       const ownerName = (profile && profile.ownerName) || "Gia chủ";
       const ownerYear = (profile && profile.ownerYear) || state.quaiYear || 1993;
       const ownerMonth = (profile && profile.ownerMonth) || state.quaiMonth || 6;
@@ -15448,7 +15478,7 @@
         const manifest = {
           name: "Kham Dư — Phong Thủy Chính Tông",
           short_name: "Kham Dư",
-          description: "Thư viện đọc, tra cứu thuật ngữ, Tinh Bàn 24 Sơn Thế Quái, Áp Mặt Bằng và Trạch Nhật chuẩn cổ thư.",
+          description: "Thư viện đọc, tra cứu thuật ngữ, Tinh Bàn 24 Sơn Thế Quái, Áp Mặt Bằng và Trạch Nhật.",
           display: "standalone",
           background_color: "#F7F6F2",
           theme_color: "#0F766E",
@@ -15478,14 +15508,19 @@
       eventName: null
     };
 
-    function getAdjustedCompassDeg() {
+    // v28.20: Tinh Bàn lập theo Bắc từ, tức đúng số đọc trên La Kinh.
+    // Độ từ thiên chỉ dùng để quy đổi sang góc trên bản đồ (Bắc thật), không cộng vào số chốt.
+    function getCompassDeg() {
+      return ((compassRuntime.rawHeading % 360) + 360) % 360;
+    }
+    function getMapDegFromCompass(deg) {
       const decl = Number(state.compassDeclination || 0);
-      return ((compassRuntime.rawHeading + decl) % 360 + 360) % 360;
+      return ((deg + decl) % 360 + 360) % 360;
     }
 
     function updateCompassUI() {
-      const deg = getAdjustedCompassDeg();
-      const rounded = Math.round(deg * 2) / 2;
+      const deg = getCompassDeg();
+      const rounded = (Math.round(deg * 2) / 2) % 360;
       const info = getMountainByDeg(rounded);
       const isKiem = Math.abs(info.delta) > KIEM_DEG;
 
@@ -15496,11 +15531,12 @@
       const simSlider = document.getElementById("compass-sim-slider");
       const simVal = document.getElementById("compass-sim-val");
       const declVal = document.getElementById("compass-decl-val");
+      const mapEl = document.getElementById("compass-map-deg");
       const accEl = document.getElementById("compass-accuracy-badge");
 
       if (dial) dial.style.transform = `rotate(${-deg}deg)`;
       if (degEl) degEl.textContent = `${rounded.toFixed(1)}°`;
-      if (mtEl) mtEl.textContent = `Tọa ${info.sitting.name} · Hướng ${info.facing.name}`;
+      if (mtEl) mtEl.textContent = `Tọa ${info.sitting.name}\nHướng ${info.facing.name}`;
       if (kiemEl) {
         kiemEl.textContent = info.khongVong
           ? `${info.khongVong === "dai" ? "Đại" : "Tiểu"} Không Vong: đo lại`
@@ -15512,6 +15548,12 @@
       if (simSlider && !compassRuntime.active) simSlider.value = String(rounded);
       if (simVal) simVal.textContent = `${rounded.toFixed(1)}°`;
       if (declVal) declVal.textContent = `${Number(state.compassDeclination || 0).toFixed(1)}°`;
+      if (mapEl) {
+        const decl = Number(state.compassDeclination || 0);
+        mapEl.textContent = decl
+          ? `Số La Kinh ${rounded.toFixed(1)}° = ${getMapDegFromCompass(rounded).toFixed(1)}° trên bản đồ (Bắc thật)`
+          : "Chọn thành phố để xem góc tương ứng trên bản đồ (Bắc thật)";
+      }
       if (accEl) {
         if (compassRuntime.accuracy !== null && !isNaN(compassRuntime.accuracy)) {
           const acc = Math.round(compassRuntime.accuracy);
@@ -15612,7 +15654,7 @@
     }
 
     function openLiveCompassSheet() {
-      compassRuntime.rawHeading = Number(state.fsDeg || 180);
+      compassRuntime.rawHeading = Number.isFinite(Number(state.fsDeg)) ? Number(state.fsDeg) : 180;
       compassRuntime.frozen = false;
       const declSlider = document.getElementById("compass-decl-slider");
       if (declSlider) declSlider.value = String(state.compassDeclination || 0);
@@ -15672,7 +15714,7 @@
       const lockFsBtn = document.getElementById("compass-lock-fs-btn");
       if (lockFsBtn) {
         lockFsBtn.addEventListener("click", () => {
-          const deg = Math.round(getAdjustedCompassDeg() * 2) / 2;
+          const deg = (Math.round(getCompassDeg() * 2) / 2) % 360;
           const info = getMountainByDeg(deg);
           state.fsDeg = deg;
           state.tab = "tools";
@@ -15688,7 +15730,7 @@
       const lockFpBtn = document.getElementById("compass-lock-fp-btn");
       if (lockFpBtn) {
         lockFpBtn.addEventListener("click", () => {
-          const deg = Math.round(getAdjustedCompassDeg() * 2) / 2;
+          const deg = (Math.round(getCompassDeg() * 2) / 2) % 360;
           state.fsDeg = deg;
           state.tab = "tools";
           state.toolSubTab = "floorplan";
@@ -16570,7 +16612,7 @@
             ${sum.quai ? `
               <div class="p-2.5 rounded-xl text-[12.5px] space-y-1" style="background: var(--accent-soft); color: var(--text-primary);">
                 <div><strong style="color: var(--accent);">Kết quả tức thì:</strong> Gia chủ thuộc cung <strong>${sum.quai.name} (${sum.quai.group})</strong> · Hành ${sum.quai.elem}.</div>
-                ${sum.quai.beforeLapXuan ? `<div class="text-[11.5px]" style="color: var(--warn);"><strong>Lưu ý Lập Xuân:</strong> Sinh ngày ${auditWiz.birthDay}/${auditWiz.birthMonth}/${auditWiz.birthYear} (trước tiết Lập Xuân ${sum.quai.lapXuan.day}/${sum.quai.lapXuan.month}) → tự động tính Quái Mệnh theo năm <strong>${sum.quai.effYear}</strong> chuẩn cổ thư.</div>` : ""}
+                ${sum.quai.beforeLapXuan ? `<div class="text-[11.5px]" style="color: var(--warn);"><strong>Lưu ý Lập Xuân:</strong> Sinh ngày ${auditWiz.birthDay}/${auditWiz.birthMonth}/${auditWiz.birthYear} (trước tiết Lập Xuân ${sum.quai.lapXuan.day}/${sum.quai.lapXuan.month}) → tự động tính Quái Mệnh theo năm <strong>${sum.quai.effYear}</strong>.</div>` : ""}
               </div>
             ` : ""}
           </div>
@@ -16787,7 +16829,7 @@
         shapes: "Hình chữ nhật đứng, cột cao, dáng vươn thẳng",
         dirSeason: "Đông & Đông Nam · Mùa Xuân",
         genBy: "thuy", genTo: "hoa", ctrlBy: "kim", ctrlTo: "tho",
-        bridgeTip: "Khi nhà có Thủy – Hỏa xung nhau (bếp gần chậu rửa), dùng hành Mộc (thớt gỗ, cây xanh, tông xanh lá dịu) làm cầu nối Thông Quan: Thủy sinh Mộc → Mộc sinh Hỏa."
+        bridgeTip: "Khi nhà có Thủy – Hỏa xung nhau (bếp gần chậu rửa), chừa khoảng mặt đá khô ở giữa trước, rồi mới dùng hành Mộc (tông xanh lá dịu, chậu cây nhỏ cách bếp ít nhất 30–40 cm) làm cầu nối Thông Quan: Thủy sinh Mộc → Mộc sinh Hỏa."
       },
       hoa: {
         id: "hoa", name: "Hỏa", han: "火", color: "#D64545", soft: "rgba(214,69,69,0.14)",

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Kham Dư — Bộ tự kiểm tra tự động trước phát hành (Gói 3E · v28.19)
+ * Kham Dư — Bộ tự kiểm tra tự động trước phát hành (Gói 3E · v28.20)
  * Cách chạy: node self-test.mjs
  * Tự động kiểm tra:
  *  1. Cú pháp JS (index.html & sw.js) và đồng bộ mã phiên bản / cache offline
@@ -10,6 +10,7 @@
  *  5. 16/16 sơ đồ án lệ có mũi tên Bắc
  *  6. Trích dẫn thiếu trang & chuỗi lỗi hồi quy (3–4/2, Nhược Quán, 覆皮, 孤獨風, 天關地戶...)
  *  7. Đối chiếu trực tiếp ví dụ tính tay với công cụ live (Quái Mệnh, Tinh Bàn 24 Sơn, Trạch Nhật)
+ *  8. Chống tái diễn các lỗi đã sửa ở v28.20 (góc 0°, La Kinh theo Bắc từ, Thành Môn, Điều 57, lối đi 1 m, mũi tên Bắc)
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -272,6 +273,48 @@ check("8. Ví dụ tính tay khớp 100% công cụ thực tế (Quái Mệnh ·
   const tn = sb.evalTrachNhatDay(2027, 3, 10, "Tý", 1990, "dong-tho");
   assert(tn && tn.canChi === "Mậu Tý" && tn.truc && tn.truc.name === "Thu" && tn.yearBlocked === true && tn.xungOwner === true, "evalTrachNhatDay sai kết quả kiểm chứng");
   return `Quái Mệnh OK · Tinh Bàn V9 (180°/165°/315°) OK · Trạch Nhật 2027 (${tn.canChi}, Trực ${tn.truc.name}, Ngũ Hoàng chặn năm + Xung tuổi Ngọ) OK`;
+});
+
+// 9. Chống tái diễn các lỗi đã sửa ở v28.20
+check("9. Các lỗi đã sửa ở v28.20 không tái diễn", () => {
+  const gone = [
+    "|| 180;\n        state.fsPeriod", "state.fsDeg || 180", "getAdjustedCompassDeg", "(Tỵ–Ngọ–Mùi)", "<strong>Thìn (Dương)</strong>",
+    "usable: true</code>", "quy mô từ 20 căn hộ trở lên để bán", "lối đi 90 cm", "≥ 90 cm, có báo khói", "tối thiểu 90 cm",
+    "~04/02", "~4/2", "chuẩn cổ thư", "tr. 455–520", "Bài 84 (tr. 462–466", "đồng tiền cổ, gam", "bàn sơ chế bằng gỗ"
+  ];
+  for (const g of gone) assert(!html.includes(g), `Lỗi cũ quay lại: ${g}`);
+
+  // Số chốt = số đọc La Kinh (Bắc từ); góc bản đồ = La Kinh + độ từ thiên
+  const cs = mainJs.indexOf("function getCompassDeg()");
+  const ce = mainJs.indexOf("function updateCompassUI()", cs);
+  assert(cs > 0 && ce > cs, "Không tìm thấy getCompassDeg()");
+  const sbC = { compassRuntime: { rawHeading: 180 }, state: { compassDeclination: -1.7 } };
+  vm.createContext(sbC);
+  vm.runInContext(mainJs.slice(cs, ce) + "\nthis.raw = getCompassDeg(); this.map = getMapDegFromCompass(this.raw);", sbC);
+  assert(sbC.raw === 180 && Math.abs(sbC.map - 178.3) < 1e-9, `La Kinh sai: ${sbC.raw} / ${sbC.map}`);
+
+  // Thành Môn Vận 9: hướng 90° chỉ Đông Bắc dùng được, hướng 180° không cung nào
+  const a = mainJs.indexOf("const QUAI_INFO ="), b = mainJs.indexOf("const NON_SUPERSTITION_MYTHS =", a);
+  const sbT = {};
+  vm.createContext(sbT);
+  const c = mainJs.indexOf("const TN_STEMS ="), d2 = mainJs.indexOf("function renderCasesView()", c);
+  vm.runInContext(mainJs.slice(a, b) + "\n" + mainJs.slice(c, d2) + "\nthis.f = calcFlyingStarChart;", sbT);
+  const tm = d => sbT.f(9, d, 0, "ha-quai", 0).thanhMon.map(x => x.name).join();
+  assert(tm(90) === "Đông Bắc" && tm(180) === "", `Thành Môn lệch: 90°=${tm(90)} · 180°=${tm(180)}`);
+
+  // Nhà vẽ mặt tiền ở cạnh dưới: góc mũi tên Bắc = 180 − hướng nhà
+  const r0 = mainJs.indexOf("function renderCaseDiagramSVG(type)"), r1 = mainJs.indexOf("\n    // ====", r0);
+  const sbD = {};
+  vm.createContext(sbD);
+  vm.runInContext(mainJs.slice(r0, r1) + "\nthis.R = renderCaseDiagramSVG;", sbD);
+  for (const [t, deg] of [["tube-stair", 45], ["phancung", 90], ["thophau", 180], ["office-23", 0], ["classic-loxung", 0]]) {
+    assert(sbD.R(t).includes(`rotate(${deg})">`), `Mũi tên Bắc của ${t} phải xoay ${deg}°`);
+  }
+
+  // Phiên bản tệp sao lưu khớp phiên bản ứng dụng
+  const vApp = (html.match(/Kham Dư v(28\.\d+) ·/) || [])[1], vBk = (mainJs.match(/version: "([\d.]+)",\s*exportedAt/) || [])[1];
+  assert(vApp && vApp === vBk, `Tệp sao lưu ghi ${vBk}, ứng dụng là ${vApp}`);
+  return `${gone.length} chuỗi lỗi cũ · La Kinh Bắc từ · Thành Môn 90°/180° · mũi tên Bắc · sao lưu v${vBk}`;
 });
 
 console.log(`\n=== KẾT QUẢ: ${passed}/${passed + failed} ĐẠT${failed ? ` · ${failed} LỖI` : " · SẴN SÀNG PHÁT HÀNH"} ===`);
