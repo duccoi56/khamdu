@@ -1,12 +1,20 @@
 {
+  "id": "./",
+  "lang": "vi",
   "name": "Kham Dư — Cẩm Nang Phong Thủy Chính Tông",
   "short_name": "Kham Dư",
-  "description": "Thư viện 21 chương chuẩn Apple Books kèm Nghe đọc TTS, La bàn Cảm biến iPhone, Tinh Bàn 24 Sơn, Áp Mặt Bằng, Trạch Nhật & So sánh 2 Nhà — 100% Offline.",
+  "description": "Thư viện 21 chương chuẩn Apple Books kèm 145 tranh mực-nước kiến trúc, Nghe đọc TTS, La bàn Cảm biến, Tinh Bàn 24 Sơn, Trợ lý Khám Nhà A4 & Ôn tập thông minh — 100% Offline.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#F6F3EC",
   "theme_color": "#0F6A56",
   "orientation": "portrait-primary",
+  "categories": [
+    "books",
+    "education",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "./icons/apple-touch-icon-180.png",
@@ -29,6 +37,60 @@
       "src": "./icons/icon-1024.png",
       "sizes": "1024x1024",
       "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Trợ lý Khám Nhà A4",
+      "short_name": "Khám Nhà",
+      "description": "Chấm điểm nhà 70/20/10 & xuất báo cáo PDF A4",
+      "url": "./index.html?shortcut=audit",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Tinh Bàn Huyền Không",
+      "short_name": "Tinh Bàn",
+      "description": "Lập Tinh Bàn 24 Sơn Vận 9 & Lưu Niên",
+      "url": "./index.html?shortcut=fs",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "La Kinh Cảm biến",
+      "short_name": "La Kinh",
+      "description": "Đo độ số hướng nhà ngoài trời",
+      "url": "./index.html?shortcut=compass",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Thư viện 145 Tranh",
+      "short_name": "145 Tranh",
+      "description": "Duyệt trọn bộ 145 bản vẽ mực-nước kiến trúc",
+      "url": "./index.html?shortcut=gallery",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
