@@ -4,7 +4,7 @@
   "description": "Thư viện 21 chương chuẩn Apple Books kèm Nghe đọc TTS, La bàn Cảm biến iPhone, Tinh Bàn 24 Sơn, Áp Mặt Bằng, Trạch Nhật & So sánh 2 Nhà — 100% Offline.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F6F4EE",
+  "background_color": "#F6F3EC",
   "theme_color": "#0F6A56",
   "orientation": "portrait-primary",
   "icons": [
