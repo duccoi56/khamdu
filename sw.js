@@ -1,16 +1,32 @@
-const CACHE_NAME = 'kham-du-v28-27-offline';
+// Kham Dư v31.1 — Service Worker 2 tầng cache độc lập (Shell + 145 Tranh bất biến)
+const SHELL_CACHE = 'kham-du-v31-1-offline';
+const MEDIA_CACHE = 'kham-du-plates-v2';
 
-// Tầng 1: Core Shell (~2 MB) — cài tức thì trong 1–2 giây, không lỗi trên mạng yếu
+// Tầng 1: Core Shell gọn nhẹ (bỏ icon-1024.png nặng 1.15 MB khỏi precache)
 const CORE_ASSETS = [
   './',
   './index.html',
+  './js/sanitize.js',
+  './js/storage-idb.js',
+  './js/search-vn.js',
+  './js/srs-sm2.js',
+  './js/a11y-enhancer.js',
+  './js/ui-v31.js',
+  './css/editorial-v31.css',
+  './data/glossary.js',
+  './data/articles.js',
+  './data/study-data.js',
+  './data/cases-and-compare.js',
   './manifest.webmanifest',
   './favicon.ico',
   './icons/favicon-32.png',
   './icons/apple-touch-icon-180.png',
   './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-1024.png',
+  './icons/icon-512.png'
+];
+
+// 5 tranh mở màn được lưu vào MEDIA_CACHE để không phải tải lại khi nâng cấp Shell
+const HERO_PLATES = [
   './assets/plate-m1.webp',
   './assets/plate-m2.webp',
   './assets/plate-m3.webp',
@@ -18,7 +34,7 @@ const CORE_ASSETS = [
   './assets/plate-m5.webp'
 ];
 
-// Tầng 2: 140 tranh minh họa High-Res — tự lưu Cache-First khi xem & hỗ trợ tải sẵn theo lô
+// Tầng 2: 140 tranh minh họa High-Res — lưu bền vững trong MEDIA_CACHE
 const IMAGE_ASSETS = [
   './assets/case-01.webp',
   './assets/case-02.webp',
@@ -162,20 +178,31 @@ const IMAGE_ASSETS = [
   './assets/vq-06.webp'
 ];
 
-const ALL_IMAGES = [...CORE_ASSETS.filter(a => a.endsWith('.webp')), ...IMAGE_ASSETS];
+const ALL_IMAGES = [...HERO_PLATES, ...IMAGE_ASSETS];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((c) => c.addAll(CORE_ASSETS))
-      .then(() => self.skipWaiting())
-  );
+  e.waitUntil((async () => {
+    const shellCache = await caches.open(SHELL_CACHE);
+    await shellCache.addAll(CORE_ASSETS);
+    const mediaCache = await caches.open(MEDIA_CACHE);
+    const missingHero = [];
+    for (const asset of HERO_PLATES) {
+      if (!(await mediaCache.match(asset))) missingHero.push(asset);
+    }
+    if (missingHero.length > 0) {
+      await mediaCache.addAll(missingHero);
+    }
+  })());
 });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(
+        keys
+          .filter((k) => k !== SHELL_CACHE && k !== MEDIA_CACHE)
+          .map((k) => caches.delete(k))
+      ))
       .then(() => self.clients.claim())
   );
 });
@@ -183,6 +210,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return;
+
   const isNav = e.request.mode === 'navigate' || url.pathname.endsWith('/index.html');
   if (isNav) {
     e.respondWith(
@@ -190,7 +219,7 @@ self.addEventListener('fetch', (e) => {
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
+            caches.open(SHELL_CACHE).then((c) => c.put(e.request, copy));
           }
           return res;
         })
@@ -198,20 +227,24 @@ self.addEventListener('fetch', (e) => {
     );
     return;
   }
-  // Cache-First kèm tự động lưu cache khi tải mới (Runtime Caching cho 140 ảnh tầng 2)
+
+  const isPlate = url.pathname.includes('/assets/') && url.pathname.endsWith('.webp');
+  const targetCacheName = isPlate ? MEDIA_CACHE : SHELL_CACHE;
+
   e.respondWith(
-    caches.match(e.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(e.request)
-        .then((res) => {
-          if (res && res.ok && url.origin === self.location.origin) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
-          }
-          return res;
-        })
-        .catch(() => new Response('', { status: 503, statusText: 'Offline' }));
-    })
+    caches.open(targetCacheName).then((cache) =>
+      cache.match(e.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(e.request)
+          .then((res) => {
+            if (res && res.ok) {
+              cache.put(e.request, res.clone());
+            }
+            return res;
+          })
+          .catch(() => new Response('', { status: 503, statusText: 'Offline' }));
+      })
+    )
   );
 });
 
@@ -235,13 +268,13 @@ self.addEventListener('message', (e) => {
   }
   if (data.type === 'PREFETCH_STATUS') {
     e.waitUntil((async () => {
-      const cache = await caches.open(CACHE_NAME);
+      const cache = await caches.open(MEDIA_CACHE);
       const cached = await countCachedImages(cache);
       reply({ type: 'PREFETCH_STATUS', cached, total: ALL_IMAGES.length });
     })());
   } else if (data.type === 'PREFETCH_ALL_IMAGES') {
     e.waitUntil((async () => {
-      const cache = await caches.open(CACHE_NAME);
+      const cache = await caches.open(MEDIA_CACHE);
       let done = 0;
       const missing = [];
       for (const asset of ALL_IMAGES) {

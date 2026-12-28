@@ -1,4 +1,4 @@
-KHAM DƯ — CẨM NANG & CÔNG CỤ PHONG THỦY CHÍNH TÔNG (v28.20 · HOÀN TẤT 100% GÓI 1A–3E · 100% OFFLINE)
+KHAM DƯ — CẨM NANG & CÔNG CỤ PHONG THỦY CHÍNH TÔNG (v31.1 · 145 TRANH KIẾN TRÚC · 100% OFFLINE)
 ======================================================================================================
 
 Điểm mới ở bản v27.0 (Gói Vá QA 1 & 2):
@@ -8,7 +8,7 @@ KHAM DƯ — CẨM NANG & CÔNG CỤ PHONG THỦY CHÍNH TÔNG (v28.20 · HOÀN 
 - Nâng cấp Service Worker (lọc riêng yêu cầu GET + fallback offline về ./index.html) và chống kéo cuộn nền trên iOS Safari (.ios-sheet overscroll-behavior: contain).
 - Đồng bộ phiên bản v27.0 trong tệp sao lưu JSON và tài liệu hướng dẫn.
 
-Tổng quan toàn bộ tính năng hiện có (v28.20):
+Tổng quan toàn bộ tính năng hiện có (v31.1):
 - 21 Chương học chuyên sâu (kèm hộp Ghi nhớ nhanh và trích dẫn ẩn 3 lớp Kinh điển · Drive · Hiệu đính).
 - 212 Thuật ngữ chuẩn chữ Hán phồn thể (212/212 thuật ngữ đủ trường & gắn thẻ chạm-giải-nghĩa trực tiếp trong bài; 0 mục mồ côi; đã đối chiếu trực tiếp 12/36 tập Drive).
 - 64 câu Mini-Quiz (đảo phương án ngẫu nhiên, cân bằng độ dài) + Bài kiểm tra cuối khóa 20 câu + 47 Thẻ Ghi Nhớ (Flashcards, 0 thẻ bị cắt, ≤ 160 ký tự) có bộ lọc "Chỉ ôn chưa thuộc".
@@ -16,7 +16,7 @@ Tổng quan toàn bộ tính năng hiện có (v28.20):
 - 6 Công cụ tính toán thực chiến (Quái Mệnh Lập Xuân, Thước Lỗ Ban 52.2/42.9/38.8 cm, Tinh Bàn 24 Sơn + Thế Quái + Lưu Niên 2025–2035, Áp Mặt Bằng, Trạch Nhật 2025–2030, Khảo sát Loan Đầu 39 mục (13 mục × 3 loại nhà, đủ 3 mức chi phí)) + Trợ lý 5 Bước + Bảng Tra Nhanh 1 Trang + 3 Sơ đồ Trực quan Nhập môn + Lộ trình 30 Ngày.
 
 Hướng dẫn mở nhanh:
-- Mở trực tiếp tệp index.html trên trình duyệt, hoặc triển khai thư mục kham-du-v28.20 lên máy chủ tĩnh/HTTPS và chọn "Thêm vào Màn hình chính" (Add to Home Screen) trên iPhone/iPad để dùng như ứng dụng offline 100%.
+- Mở trực tiếp tệp index.html trên trình duyệt, hoặc triển khai thư mục kham-du-v31.1 lên máy chủ tĩnh/HTTPS và chọn "Thêm vào Màn hình chính" (Add to Home Screen) trên iPhone/iPad để dùng như ứng dụng offline 100%.
 
 
 === v27.4 (Hoàn thiện Gói 1 + Gói 2 + Gói 3) ===
@@ -143,3 +143,53 @@ Cập nhật v28.20 (Vá các điểm còn lại sau lần kiểm v28.19):
 - Sửa số bài, số trang và tên sách ở các mục Giao Kiếm, Hồi Lộc, Nhị Ngũ, Tứ Nhất, Bát Cửu, Mộc Hỏa, Kim Lâu, Hoang Ốc, Thước Lỗ Ban, Phong Thủy; gộp hai mục Nhật Phá về một mục chính.
 - An toàn bếp: ưu tiên khoảng đệm mặt đá hoặc inox khô; đồ gỗ và cây xanh cách mép bếp ít nhất 30–40 cm.
 - self-test.mjs có thêm mục 9 để bắt lại các lỗi trên nếu tái diễn.
+
+Cập nhật v29.5 (Giai đoạn 1 — Tối ưu PWA 2 tầng cache, Đồng bộ phiên bản & Bảo mật):
+- Tách Service Worker (sw.js) thành 2 tầng cache độc lập: SHELL_CACHE (kham-du-v28-28-offline) và MEDIA_CACHE (kham-du-plates-v1) để khi nâng cấp mã nguồn không còn xóa 145 ảnh WebP (~22,15 MB) đã tải offline.
+- Gỡ icons/icon-1024.png (1,15 MB) khỏi CORE_ASSETS giúp giảm hơn 50% dung lượng cài đặt lần đầu của Core Shell.
+- Bỏ gọi self.skipWaiting() tự động trong install để thanh thông báo bản cập nhật PWA hoạt động đúng cơ chế chờ người dùng xác nhận qua SKIP_WAITING.
+- Đồng bộ thống nhất phiên bản v29.5 trên toàn bộ tệp (index.html, sw.js, _headers, DEPLOY.md, README.txt) và bổ sung công cụ tự động bump-version.mjs.
+- Bổ sung tiêu đề bảo mật (Content-Security-Policy, X-Frame-Options: DENY, Permissions-Policy) trong cả _headers và vercel.json.
+- Nâng cấp self-test.mjs lên 10 hạng mục kiểm tra (thêm mục 10 bảo vệ chống hồi quy 2 tầng cache, đồng bộ phiên bản đa tệp và tiêu đề bảo mật).
+
+Cập nhật v29.5 (Giai đoạn 2 — Tách mô-đun kiến trúc, 145 Thumbnail WebP, IndexedDB & Bảo mật DOM):
+- Tách 4 tệp dữ liệu tĩnh (data/glossary.js, data/articles.js, data/study-data.js, data/cases-and-compare.js) và 2 mô-đun nền tảng (js/sanitize.js, js/storage-idb.js) khỏi index.html — giảm dung lượng index.html từ 1,54 MB xuống còn ~825 KB mà vẫn mở trực tiếp được cả HTTPS PWA lẫn file://.
+- Tạo trọn bộ 145 ảnh thu nhỏ WebP 480px (assets/thumbs/) giúp giảm ~88% dung lượng nạp khi duyệt lưới Thư viện 145 Tranh và chống dịch chuyển bố cục (CLS) bằng width/height cố định; Lightbox vẫn hiển thị ảnh gốc 1344×756.
+- Bổ sung động cơ lưu trữ IndexedDB (js/storage-idb.js) giúp ảnh mặt bằng người dùng tải lên tự động lưu bền vững qua các lần tải lại trang và sao lưu song song Hồ sơ Nhà (homeProfiles).
+- Bổ sung tầng kiểm định chống XSS & Prototype Pollution (js/sanitize.js) bảo vệ luồng khôi phục JSON sao lưu và giải mã chuỗi đồng bộ KD28.
+- Nâng cấp self-test.mjs lên 11/11 hạng mục kiểm tra (bổ sung mục 11 kiểm định mô-đun, 145 thumbnail, IndexedDB và lọc dữ liệu nhập).
+
+Cập nhật v29.5 (Giai đoạn 3 — Tìm kiếm tiếng Việt chịu lỗi, Lặp lại ngắt quãng SM-2, Trọn 20 năm Vận 9 & A11y):
+- Bổ sung bộ máy tìm kiếm tiếng Việt không dấu & chịu lỗi chính tả 1 ký tự (js/search-vn.js) áp dụng thống nhất cho 21 Chương học, 212 Thuật ngữ và Thư viện 145 Tranh.
+- Bổ sung động cơ Lặp lại ngắt quãng SM-2 (js/srs-sm2.js) tự động tính chu kỳ ôn tập (1 ngày → 6 ngày → nhân hệ số EF) cho 64 câu Quiz và 47 Flashcards, đồng bộ qua JSON/KD28 và ưu tiên hiển thị câu đến hạn trong Ôn nhanh.
+- Mở rộng Trạch Nhật và Lưu Niên lên trọn 20 năm Vận 9 (2024–2043) chạy trực tiếp bằng thuật toán thiên văn/lịch pháp.
+- Bổ sung js/a11y-enhancer.js: tự động đồng bộ Dark/Light theo hệ điều hành (prefers-color-scheme) ở lần mở đầu, khóa tiêu điểm bàn phím (Focus Trap) và đóng nhanh bằng phím Escape trên mọi sheet/modal.
+- Nâng cấp self-test.mjs lên 12/12 hạng mục kiểm tra.
+
+Cập nhật v30.0 (Giai đoạn 4 — Chuẩn hóa CI/CD, E2E Playwright, Lighthouse CI & Mốc pháp lý 07/2027):
+- Bổ sung package.json (scripts: test, version:check, serve, test:e2e), tests/e2e.spec.mjs (5 kịch bản Playwright trên iPhone/iPad: nạp mô-đun, 4 PWA shortcuts, góc biên 0°, tìm kiếm VN, 145 thumbnails) và lighthouserc.json (ngưỡng Accessibility/Best Practices ≥ 95, PWA offline).
+- Bổ sung quy trình tự động GitHub Actions (.github/workflows/ci.yml) chạy kiểm đồng bộ phiên bản và 13 bài tự kiểm tra trước mỗi lần phát hành.
+- Bổ sung tài liệu theo dõi rà soát định kỳ docs/LEGAL-WMM-2027-REVIEW.md cho mốc Luật Nhà ở sửa đổi 01/07/2027 và bảng độ từ thiên WMM.
+- Nâng cấp self-test.mjs lên trọn vẹn 13/13 hạng mục kiểm tra.
+
+Cập nhật v30.1 (Vá 5 lỗi sau kiểm toán sâu):
+- Sửa lỗi nghiêm trọng trong buildSmartQuizQueue(): đổi it.qkey (undefined) sang it.key để câu hỏi đến hạn SM-2 hoạt động đúng và thêm Set seenKeys chống lặp câu trong cùng phiên 5 câu.
+- Vá 9 điểm chèn dữ liệu người dùng chưa thoát ký tự (state.readSearch, state.glossarySearch, tên & ghi chú Hồ sơ Nhà) bằng trợ giúp _esc() / KhamDuSanitize.escHtml() chống lỗi vỡ HTML và XSS.
+- Sửa decodeAndApplySyncCode() lọc toàn bộ các trường qua cleanSync (KhamDuSanitize.sanitizeImportedState) thay vì chỉ lọc riêng homeProfiles.
+- Sửa biểu thức regex trong bump-version.mjs để đồng bộ & kiểm tra cả trường v: trong mã đồng bộ KD28 (encodeSyncCode).
+- Bổ sung mục kiểm tra số 14 trong self-test.mjs (14/14 hạng mục).
+
+Cập nhật v31.0 (Gói Nâng cấp Thị giác, Trải nghiệm Đọc & Sử dụng — "Mực – Giấy – Ngọc"):
+- Bổ sung hệ thẩm mỹ css/editorial-v31.css: chất liệu giấy dó siêu nhẹ (SVG noise inline 100% offline), bộ màu nhấn cổ điển (Son ấn triện #B44C38 & Vàng đồng cổ #A67C2E), bóng đổ phân tầng mượt mà, giảm chói tự động cho 145 tranh mực-nước trên nền Dark/OLED.
+- Nâng tầm trải nghiệm đọc: chữ hoa đầu chương (Drop Cap), gạch chấm mảnh cho thẻ giải nghĩa thuật ngữ {{key}}, thanh tiến độ đọc siêu mảnh 2.5px gắn mép dưới thanh điều hướng (#kd-top-progress), và tôn trọng prefers-reduced-motion.
+- Bổ sung Hộp Tìm kiếm Toàn cục ⌘K / Ctrl+K (js/ui-v31.js) tìm chéo 1 chạm xuyên suốt 21 Chương, 212 Thuật ngữ, 16 Án lệ và 145 Tranh bằng công cụ không dấu chịu lỗi KhamDuSearch.
+- Bổ sung Dải Công cụ Thực địa 1 chạm (La Kinh · Tinh Bàn · Khám Nhà · 145 Tranh) và hiển thị % tiến độ trên thẻ Đọc tiếp ngay đầu Thư viện.
+- Nâng cấp self-test.mjs lên 15/15 hạng mục kiểm tra.
+
+Cập nhật v31.1 (Vá 6 lỗi thực tế sau kiểm toán v31.0):
+- Sửa lỗi hiển thị NaN% trên thẻ Đọc tiếp bằng cách đọc đúng thuộc tính .pct từ state.articleScroll[id] ({ y, pct }).
+- Sửa regex chuyển đường dẫn thumbnail trong renderArtGallery() (/^(?:\.\/)?assets\//) để 145/145 thẻ lưới nạp đúng ảnh 480px từ ./assets/thumbs/ (2,57 MB thay vì 22,15 MB).
+- Sửa tên hàm trong Hộp Tìm kiếm Toàn cục ⌘K (js/ui-v31.js) sang openTermSheet(id) và openGalleryItemInLightbox(ART_GALLERY_CATALOG, idx) để bấm mở trực tiếp Thuật ngữ và Lightbox Tranh.
+- Gỡ nút tìm kiếm & thanh tiến độ đọc bị chèn trùng trên #ios-navbar, tái sử dụng trực tiếp #nav-spotlight-btn và nâng cấp màu chuyển sắc ngọc–vàng cho #read-progress-fill có sẵn.
+- Loại trừ #tts-player-card khỏi quy tắc .editorial-strip và hạ z-index lớp phủ giấy dó trong css/editorial-v31.css; thoát ký tự HTML cho textarea #hp-note.
+- Nâng cấp self-test.mjs lên 16/16 hạng mục kiểm tra.

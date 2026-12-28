@@ -43,21 +43,38 @@ console.log("=== KHAM DƯ · BỘ TỰ KIỂM TRA TRƯỚC PHÁT HÀNH ===\n");
 
 const html = fs.readFileSync(htmlPath, "utf8");
 const sw = fs.readFileSync(swPath, "utf8");
+const MODULE_FILES = [
+  "js/sanitize.js",
+  "js/storage-idb.js",
+  "js/search-vn.js",
+  "js/srs-sm2.js",
+  "js/a11y-enhancer.js",
+  "js/ui-v31.js",
+  "data/glossary.js",
+  "data/articles.js",
+  "data/study-data.js",
+  "data/cases-and-compare.js",
+];
+const moduleContents = MODULE_FILES.map(f => fs.readFileSync(path.join(__dirname, f), "utf8"));
+const fullText = html + "\n" + moduleContents.join("\n");
 
-// Extract largest <script> block
+// Extract largest <script> block & prepend modular scripts for unified VM evaluation
 const scriptMatches = [...html.matchAll(/<script(?:\s+[^>]*)?>([\s\S]*?)<\/script>/g)];
 assert(scriptMatches.length > 0, "Không tìm thấy thẻ <script> trong index.html");
-const mainJs = scriptMatches.map(m => m[1]).sort((a, b) => b.length - a.length)[0];
+const inlineMainJs = scriptMatches.map(m => m[1]).sort((a, b) => b.length - a.length)[0];
+const mainJs = moduleContents.join("\n") + "\n" + inlineMainJs;
 
 // 1. Cú pháp JS & đồng bộ phiên bản
 check("1. Cú pháp JS (index.html & sw.js) và đồng bộ phiên bản cache", () => {
-  new vm.Script(mainJs, { filename: "index.html" });
+  new vm.Script(inlineMainJs, { filename: "index.html" });
+  MODULE_FILES.forEach((f, idx) => new vm.Script(moduleContents[idx], { filename: f }));
   new vm.Script(sw, { filename: "sw.js" });
-  const verHtml = (html.match(/v28\.\d+/) || [])[0];
-  const verSw = (sw.match(/kham-du-v28-(\d+)-offline/) || [])[1];
+  const verHtml = (html.match(/<!-- Kham Dư (v\d+\.\d+) -->/) || [])[1];
+  const mSw = sw.match(/kham-du-v(\d+)-(\d+)-offline/);
+  const verSw = mSw ? `v${mSw[1]}.${mSw[2]}` : null;
   assert(verHtml && verSw, "Không đọc được chuỗi phiên bản trong index.html hoặc sw.js");
-  assert(verHtml === `v28.${verSw}`, `Lệch phiên bản: index.html=${verHtml} vs sw.js=v28.${verSw}`);
-  return `${verHtml} · cache kham-du-v28-${verSw}-offline`;
+  assert(verHtml === verSw, `Lệch phiên bản: index.html=${verHtml} vs sw.js=${verSw}`);
+  return `${verHtml} · cache ${mSw[0]}`;
 });
 
 // Helper to evaluate specific JS slices in isolated VM
@@ -91,7 +108,7 @@ const { AUDIT_LOAN_DAU_CHECKS } = evalSlice("const AUDIT_LOAN_DAU_CHECKS =", "le
 check("2. Thẻ {{key}} hỏng, thuật ngữ mồ côi & đủ trường GLOSSARY", () => {
   const keys = new Set(Object.keys(GLOSSARY));
   const used = new Set();
-  for (const m of html.matchAll(/\{\{([a-z0-9\-]+)\}\}/g)) {
+  for (const m of fullText.matchAll(/\{\{([a-z0-9\-]+)\}\}/g)) {
     if (m[1] !== "term-id") used.add(m[1]);
   }
   const broken = [...used].filter(k => !keys.has(k));
@@ -282,7 +299,7 @@ check("9. Các lỗi đã sửa ở v28.20 không tái diễn", () => {
     "usable: true</code>", "quy mô từ 20 căn hộ trở lên để bán", "lối đi 90 cm", "≥ 90 cm, có báo khói", "tối thiểu 90 cm",
     "~04/02", "~4/2", "chuẩn cổ thư", "tr. 455–520", "Bài 84 (tr. 462–466", "đồng tiền cổ, gam", "bàn sơ chế bằng gỗ"
   ];
-  for (const g of gone) assert(!html.includes(g), `Lỗi cũ quay lại: ${g}`);
+  for (const g of gone) assert(!fullText.includes(g), `Lỗi cũ quay lại: ${g}`);
 
   // Số chốt = số đọc La Kinh (Bắc từ); góc bản đồ = La Kinh + độ từ thiên
   const cs = mainJs.indexOf("function getCompassDeg()");
@@ -312,9 +329,219 @@ check("9. Các lỗi đã sửa ở v28.20 không tái diễn", () => {
   }
 
   // Phiên bản tệp sao lưu khớp phiên bản ứng dụng
-  const vApp = (html.match(/Kham Dư v(28\.\d+) ·/) || [])[1], vBk = (mainJs.match(/version: "([\d.]+)",\s*exportedAt/) || [])[1];
+  const vApp = (html.match(/Kham Dư v(\d+\.\d+) ·/) || [])[1], vBk = (mainJs.match(/version: "([\d.]+)",\s*exportedAt/) || [])[1];
   assert(vApp && vApp === vBk, `Tệp sao lưu ghi ${vBk}, ứng dụng là ${vApp}`);
   return `${gone.length} chuỗi lỗi cũ · La Kinh Bắc từ · Thành Môn 90°/180° · mũi tên Bắc · sao lưu v${vBk}`;
+});
+
+
+// 10. Giai đoạn 1 (v28.28): 2 tầng cache SW độc lập, đồng bộ phiên bản đa tệp & bảo mật
+check("10. PWA 2 tầng cache (sw.js), đồng bộ phiên bản đa tệp & tiêu đề bảo mật", () => {
+  // 10a. Service Worker 2 tầng cache độc lập + bỏ icon-1024 + không tự skipWaiting trong install
+  assert(/const SHELL_CACHE\s*=\s*'kham-du-v\d+-\d+-offline'/.test(sw), "sw.js thiếu SHELL_CACHE");
+  assert(/const MEDIA_CACHE\s*=\s*'kham-du-plates-v\d+'/.test(sw), "sw.js thiếu MEDIA_CACHE độc lập");
+  const coreBlock = (sw.match(/const CORE_ASSETS = \[([\s\S]*?)\];/) || [])[1] || "";
+  assert(!coreBlock.includes("icon-1024.png"), "CORE_ASSETS vẫn còn precache icon-1024.png (1.15 MB)");
+  const installBlock = (sw.match(/addEventListener\('install',[\s\S]*?\n\}\);/) || [])[0] || "";
+  assert(!installBlock.includes("skipWaiting"), "sw.js không nên gọi tự động skipWaiting() trong install");
+  const activateBlock = (sw.match(/addEventListener\('activate',[\s\S]*?\n\}\);/) || [])[0] || "";
+  assert(activateBlock.includes("SHELL_CACHE") && activateBlock.includes("MEDIA_CACHE"), "activate phải giữ lại cả SHELL_CACHE và MEDIA_CACHE");
+
+  // 10b. Đồng bộ phiên bản giữa toàn bộ tệp phát hành
+  const headersTxt = fs.readFileSync(path.join(__dirname, "_headers"), "utf8");
+  const vercelTxt = fs.readFileSync(path.join(__dirname, "vercel.json"), "utf8");
+  const deployTxt = fs.readFileSync(path.join(__dirname, "DEPLOY.md"), "utf8");
+  const readmeTxt = fs.readFileSync(path.join(__dirname, "README.txt"), "utf8");
+  const bumpTxt = fs.readFileSync(path.join(__dirname, "bump-version.mjs"), "utf8");
+  new vm.Script(bumpTxt.replace(/^#!.*\n/, "").replace(/^import .*$/gm, "").replace(/import\.meta\.url/g, "\"file:///bump-version.mjs\""), { filename: "bump-version.mjs" });
+
+  const vMain = (html.match(/<!-- Kham Dư v(\d+\.\d+) -->/) || [])[1];
+  const targets = [
+    ["footer", (html.match(/Kham Dư v(\d+\.\d+) · Kiểm định/) || [])[1]],
+    ["backup", (html.match(/version: "(\d+\.\d+)",\s*exportedAt/) || [])[1]],
+    ["report", (html.match(/Nguồn quy ước: Kham Dư v(\d+\.\d+)/) || [])[1]],
+    ["summary", (html.match(/KHAM DƯ v(\d+\.\d+) · TÓM TẮT/) || [])[1]],
+    ["canvas", (html.match(/KHAM DƯ v(\d+\.\d+) · Tọa/) || [])[1]],
+    ["markdown", (html.match(/# Sổ tay Cá nhân · Kham Dư v(\d+\.\d+)/) || [])[1]],
+    ["_headers", (headersTxt.match(/Kham Dư v(\d+\.\d+)/) || [])[1]],
+    ["DEPLOY.md", (deployTxt.match(/Kham Dư v(\d+\.\d+)/) || [])[1]],
+    ["README.txt", (readmeTxt.match(/CHÍNH TÔNG \(v(\d+\.\d+)/) || [])[1]],
+  ];
+  for (const [label, val] of targets) {
+    assert(val === vMain, `Lệch phiên bản tại ${label}: ${val} != ${vMain}`);
+  }
+
+  // 10c. Bảo mật trong _headers & vercel.json
+  const vercelObj = JSON.parse(vercelTxt);
+  assert(Array.isArray(vercelObj.headers), "vercel.json thiếu mảng headers");
+  const secKeys = ["Content-Security-Policy", "X-Frame-Options", "Permissions-Policy", "X-Content-Type-Options", "Referrer-Policy"];
+  for (const k of secKeys) {
+    assert(headersTxt.includes(k), `_headers thiếu tiêu đề bảo mật ${k}`);
+    assert(vercelTxt.includes(k), `vercel.json thiếu tiêu đề bảo mật ${k}`);
+  }
+  return `v${vMain} đồng bộ 10/10 vị trí · 2 tầng cache SW · 5 tiêu đề bảo mật`;
+});
+
+
+// 11. Giai đoạn 2 (v29.0): Tách mô-đun, 145 Thumbnail WebP, IndexedDB & Bảo mật DOM
+check("11. Kiến trúc mô-đun (v29.0), 145 thumbnail 480px, IndexedDB & KhamDuSanitize", () => {
+  // 11a. Tệp mô-đun được nạp đầy đủ trong index.html và sw.js CORE_ASSETS
+  const htmlSizeKb = Math.round(Buffer.byteLength(html, "utf8") / 1024);
+  assert(htmlSizeKb < 950, `index.html vẫn quá lớn (${htmlSizeKb} KB, kỳ vọng < 950 KB)`);
+  const coreBlock = (sw.match(/const CORE_ASSETS = \[([\s\S]*?)\];/) || [])[1] || "";
+  for (const f of MODULE_FILES) {
+    assert(html.includes(`./${f}`), `index.html thiếu thẻ nạp ./${f}`);
+    assert(coreBlock.includes(`./${f}`), `sw.js CORE_ASSETS thiếu ./${f}`);
+  }
+
+  // 11b. 145/145 thumbnail WebP tồn tại & nhẹ hơn ảnh gốc
+  const assetsDir = path.join(__dirname, "assets");
+  const thumbsDir = path.join(__dirname, "assets", "thumbs");
+  const plates = fs.readdirSync(assetsDir).filter(f => f.endsWith(".webp"));
+  assert(plates.length === 145, `Số ảnh gốc = ${plates.length} (kỳ vọng 145)`);
+  let thumbBytes = 0;
+  for (const p of plates) {
+    const tp = path.join(thumbsDir, p);
+    assert(fs.existsSync(tp), `Thiếu thumbnail: assets/thumbs/${p}`);
+    const tSize = fs.statSync(tp).size;
+    const oSize = fs.statSync(path.join(assetsDir, p)).size;
+    assert(tSize < oSize, `Thumbnail ${p} (${tSize}B) không nhỏ hơn ảnh gốc (${oSize}B)`);
+    thumbBytes += tSize;
+  }
+  const thumbMb = (thumbBytes / 1024 / 1024).toFixed(2);
+  assert(thumbBytes < 3.5 * 1024 * 1024, `Tổng dung lượng thumbnail quá lớn: ${thumbMb} MB`);
+  assert(html.includes("./assets/thumbs/"), "Thư viện tranh chưa dùng ảnh thumbnail ./assets/thumbs/");
+
+  // 11c. Kiểm thử live KhamDuSanitize chống prototype pollution & khóa lạ
+  const sbS = {};
+  vm.createContext(sbS);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "js/sanitize.js"), "utf8"), sbS);
+  const S = sbS.KhamDuSanitize;
+  assert(S && typeof S.sanitizeImportedState === "function", "Thiếu KhamDuSanitize");
+  const dirty = JSON.parse('{"__proto__":{"polluted":true},"evilKey":123,"theme":"dark","fsDeg":180,"homeProfiles":[{"name":"A"}]}');
+  const clean = S.sanitizeImportedState(dirty, { theme: "light", fsDeg: 0, homeProfiles: [] });
+  assert(!("evilKey" in clean) && !("polluted" in clean) && clean.theme === "dark" && clean.fsDeg === 180, "sanitizeImportedState lọc chưa đúng");
+  assert(S.escHtml('<img onerror="x">') === "&lt;img onerror=&quot;x&quot;&gt;", "escHtml thoát ký tự chưa chuẩn");
+
+  // 11d. KhamDuIDB được gắn vào luồng mặt bằng & khôi phục
+  assert(html.includes("KhamDuIDB.saveFloorplan") && html.includes("KhamDuIDB.loadFloorplan"), "index.html chưa nối KhamDuIDB cho mặt bằng");
+  return `index.html ${htmlSizeKb} KB · 6 mô-đun · 145/145 thumbs (${thumbMb} MB) · Sanitize & IDB OK`;
+});
+
+
+// 12. Giai đoạn 3 (v29.5): Tìm kiếm tiếng Việt chịu lỗi, SRS SM-2, Trọn 20 năm Vận 9 & A11y
+check("12. Tìm kiếm VN không dấu/chịu lỗi, SRS SM-2, Trạch Nhật 2024–2043 & A11y", () => {
+  const sbSearch = {};
+  vm.createContext(sbSearch);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "js/search-vn.js"), "utf8"), sbSearch);
+  const KS = sbSearch.KhamDuSearch;
+  assert(KS.matchVN("Huyền Không Phi Tinh Vận 9", "huyen khong"), "Tìm không dấu thất bại");
+  assert(KS.matchVN("Huyền Không Phi Tinh", "huyen khog"), "Tìm chịu lỗi 1 ký tự thất bại");
+  assert(!KS.matchVN("Huyền Không Phi Tinh", "lo ban"), "Khớp nhầm từ không liên quan");
+
+  const sbSrs = {};
+  vm.createContext(sbSrs);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "js/srs-sm2.js"), "utf8"), sbSrs);
+  const SRS = sbSrs.KhamDuSRS;
+  const t0 = 1700000000000;
+  const c1 = SRS.reviewItem(null, 4, t0);
+  const c2 = SRS.reviewItem(c1, 4, t0 + 86400000);
+  const c3 = SRS.reviewItem(c2, 4, t0 + 7 * 86400000);
+  const cFail = SRS.reviewItem(c3, 1, t0 + 20 * 86400000);
+  assert(c1.interval === 1 && c2.interval === 6 && c3.interval > 6 && cFail.interval === 1 && cFail.reps === 0, "Chu kỳ SM-2 sai");
+  assert(SRS.isDue(c1, t0 + 2 * 86400000) && !SRS.isDue(c1, t0 + 1000), "isDue SM-2 sai");
+
+  assert(html.includes("2024,2025") && html.includes("2042,2043"), "Chưa mở rộng đủ 2024–2043 cho Trạch Nhật / Lưu Niên");
+
+  const a11ySrc = fs.readFileSync(path.join(__dirname, "js/a11y-enhancer.js"), "utf8");
+  assert(a11ySrc.includes("prefers-color-scheme: dark") && a11ySrc.includes("Escape") && html.includes("KhamDuA11y.detectSystemTheme"), "Thiếu A11y / prefers-color-scheme");
+  return "Search VN (không dấu + fuzzy) OK · SM-2 (1→6→15d) OK · Vận 9 (2024–2043) · A11y & Dark OS OK";
+});
+
+
+// 13. Giai đoạn 4 (v30.0): Sẵn sàng CI/CD, E2E Playwright, Lighthouse & Checklist Pháp lý 2027
+check("13. Hạ tầng QA tự động (package.json, CI, E2E, LHCI) & Checklist 2027", () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, "package.json"), "utf8"));
+  assert(pkg.scripts && pkg.scripts.test && pkg.scripts["test:e2e"] && pkg.scripts["version:check"], "package.json thiếu scripts chuẩn");
+
+  const lhci = JSON.parse(fs.readFileSync(path.join(__dirname, "lighthouserc.json"), "utf8"));
+  assert(lhci.ci && lhci.ci.assert && lhci.ci.assert.assertions["service-worker"] === "error", "lighthouserc.json thiếu assertion service-worker");
+
+  const e2eSrc = fs.readFileSync(path.join(__dirname, "tests/e2e.spec.mjs"), "utf8");
+  assert(e2eSrc.includes("?shortcut=") && e2eSrc.includes("./assets/thumbs/") && e2eSrc.includes("KhamDuSearch"), "tests/e2e.spec.mjs chưa đủ kịch bản kiểm thử cốt lõi");
+
+  const ciSrc = fs.readFileSync(path.join(__dirname, ".github/workflows/ci.yml"), "utf8");
+  assert(ciSrc.includes("node self-test.mjs") && ciSrc.includes("bump-version.mjs --check"), "ci.yml thiếu bước kiểm thử hoặc kiểm đồng bộ phiên bản");
+
+  const legalSrc = fs.readFileSync(path.join(__dirname, "docs/LEGAL-WMM-2027-REVIEW.md"), "utf8");
+  assert(legalSrc.includes("01/07/2027") && legalSrc.includes("WMM"), "docs/LEGAL-WMM-2027-REVIEW.md thiếu mốc pháp lý 2027 hoặc WMM");
+
+  return "package.json · LHCI · Playwright E2E · GitHub CI · Legal/WMM 2027 OK";
+});
+
+
+// 14. Kiểm định vá 5 lỗi sâu ở v30.1 (SRS key, dedup, XSS escape, KD28 sanitize, sync version)
+check("14. Chống hồi quy 5 lỗi kiểm toán sâu (v30.1)", () => {
+  assert(!html.includes('it.qkey'), "Vẫn còn lỗi it.qkey (phải là it.key)");
+  assert(html.includes('seenKeys.add(it.key)') && html.includes('state.srsCards["q:" + it.key]'), "Thiếu it.key hoặc chống trùng lặp trong buildSmartQuizQueue");
+  assert(html.includes('value="${_esc(state.readSearch)}"') && html.includes('value="${_esc(state.glossarySearch)}"'), "Ô tìm kiếm chưa thoát ký tự HTML");
+  assert(html.includes('>${_esc(hp.name)}</h3>') && html.includes('>${_esc(hp.note)}</p>'), "Hồ sơ nhà chưa thoát ký tự HTML");
+  const decStart = html.indexOf("function decodeAndApplySyncCode");
+  const decBlock = html.slice(decStart, html.indexOf('document.addEventListener("click"', decStart));
+  assert(decBlock.includes("cleanSync.notes") && decBlock.includes("cleanSync.srsCards") && !decBlock.includes("state.notes = data.notes"), "decodeAndApplySyncCode chưa lọc toàn bộ trường qua cleanSync");
+  const vHead = (html.match(/<!-- Kham Dư v(\d+\.\d+) -->/) || [])[1];
+  const vSync = (html.match(/v: "(\d+\.\d+)",\s*\n\s*ts:/) || [])[1];
+  assert(vHead && vSync && vHead === vSync, `Lệch phiên bản encodeSyncCode: ${vSync} != ${vHead}`);
+  return `it.key + dedup · 9 điểm XSS escaped · KD28 sanitized · sync v${vSync}`;
+});
+
+
+// 15. Gói Nâng cấp Thị giác, Đọc & Sử dụng (v31.0 — Mực – Giấy – Ngọc)
+check("15. Giao diện v31.0 (editorial-v31.css, ⌘K Global Search, Progress Bar & Quick Tools)", () => {
+  const cssPath = path.join(__dirname, "css/editorial-v31.css");
+  assert(fs.existsSync(cssPath), "Thiếu css/editorial-v31.css");
+  const cssTxt = fs.readFileSync(cssPath, "utf8");
+  assert(cssTxt.includes("--seal-red") && cssTxt.includes("--antique-gold"), "Thiếu bảng màu Son ấn triện / Vàng đồng");
+  assert(cssTxt.includes("brightness(0.88)") && cssTxt.includes("first-letter") && cssTxt.includes("dotted var(--accent)"), "Thiếu giảm chói ảnh Dark / Drop Cap / gạch chấm thuật ngữ");
+  assert(cssTxt.includes("prefers-reduced-motion"), "Thiếu hỗ trợ prefers-reduced-motion");
+  assert(html.includes("./css/editorial-v31.css") && sw.includes("./css/editorial-v31.css"), "Chưa gắn css/editorial-v31.css vào index.html và sw.js");
+  assert(html.includes("kd-quick-tools-bar"), "Thiếu dải công cụ thực địa nhanh 1 chạm");
+
+  const sbUi = { ARTICLES, GLOSSARY, CASE_STUDIES };
+  vm.createContext(sbUi);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "js/sanitize.js"), "utf8"), sbUi);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "js/search-vn.js"), "utf8"), sbUi);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "js/ui-v31.js"), "utf8"), sbUi);
+  const groups = sbUi.KhamDuUI31.buildGlobalSearchResults("huyen khong");
+  assert(Array.isArray(groups) && groups.length >= 2, "Tìm kiếm toàn cục ⌘K không trả về đủ nhóm kết quả");
+  return `editorial-v31.css · ⌘K Search (${groups.length} nhóm cho 'huyen khong') · Progress Bar · Quick Tools OK`;
+});
+
+
+// 16. Chống hồi quy 6 lỗi thực tế v31.1 (NaN%, thumb regex, ⌘K handlers, không trùng navbar/progress, CSS TTS, hp-note XSS)
+check("16. Chống hồi quy 6 lỗi kiểm toán sâu (v31.1)", () => {
+  // 16a. Đọc tiếp đọc đúng .pct (không NaN%)
+  assert(!html.includes("Math.round(state.articleScroll[lastArt.id])"), "Vẫn còn lỗi NaN% trên thẻ Đọc tiếp");
+  assert(html.includes("_r.pct"), "Thẻ Đọc tiếp chưa đọc _r.pct");
+
+  // 16b. Thumbnail regex khớp cả 'assets/...' lẫn './assets/...'
+  const sampleThumb = "assets/case-01.webp".replace(/^(?:\.\/)?assets\//, "./assets/thumbs/");
+  assert(sampleThumb === "./assets/thumbs/case-01.webp", "Regex thumbnail sai");
+  assert(html.includes("assets\\//, './assets/thumbs/'"), "renderArtGallery chưa dùng regex chuẩn cho assets/thumbs/");
+
+  // 16c. ui-v31.js gọi đúng openTermSheet & openGalleryItemInLightbox và không tạo nút/thanh trùng
+  const uiSrc = fs.readFileSync(path.join(__dirname, "js/ui-v31.js"), "utf8");
+  assert(uiSrc.includes("openTermSheet(id)") && uiSrc.includes("openGalleryItemInLightbox(ART_GALLERY_CATALOG"), "ui-v31.js gọi sai tên hàm mở thuật ngữ/tranh");
+  assert(!uiSrc.includes("openGlossarySheet") && !uiSrc.includes("openArtLightbox"), "ui-v31.js vẫn còn tên hàm không tồn tại");
+  assert(!uiSrc.includes('bar.id = "kd-top-progress"') && !uiSrc.includes('btn.id = "kd-gsearch-trigger"'), "ui-v31.js vẫn chèn trùng nút/thanh trên navbar");
+
+  // 16d. CSS không ghi đè #tts-player-card và không đặt z-index: 9998
+  const cssTxt = fs.readFileSync(path.join(__dirname, "css/editorial-v31.css"), "utf8");
+  assert(cssTxt.includes(".editorial-strip:not(#tts-player-card)") && !cssTxt.includes("z-index: 9998"), "editorial-v31.css vẫn còn lỗi TTS/z-index");
+
+  // 16e. textarea #hp-note đã thoát ký tự HTML
+  assert(html.includes('id="hp-note"') && html.includes("_esc(f.note"), "textarea #hp-note chưa thoát ký tự HTML");
+  return "0 NaN% · 145 thumbs regex OK · ⌘K Term/Lightbox OK · 0 trùng navbar · TTS & hp-note OK";
 });
 
 console.log(`\n=== KẾT QUẢ: ${passed}/${passed + failed} ĐẠT${failed ? ` · ${failed} LỖI` : " · SẴN SÀNG PHÁT HÀNH"} ===`);

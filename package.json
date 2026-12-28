@@ -1,0 +1,16 @@
+{
+  "name": "kham-du-pwa",
+  "version": "30.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kham Dư — Cẩm nang & Công cụ Phong Thủy Chính Tông (100% Offline Static PWA)",
+  "scripts": {
+    "test": "node self-test.mjs",
+    "version:check": "node bump-version.mjs --check",
+    "serve": "npx --yes serve . -l 4173",
+    "test:e2e": "npx --yes playwright test tests/e2e.spec.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

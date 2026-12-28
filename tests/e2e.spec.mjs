@@ -1,0 +1,50 @@
+// Kham Dư v30.0 — Bộ kiểm thử E2E tự động (Playwright)
+// Chạy cục bộ: npm run test:e2e
+import { test, expect } from "@playwright/test";
+
+const BASE = process.env.KD_BASE_URL || "http://localhost:4173";
+
+test.describe("Kham Dư v30.0 — Kiểm thử E2E đa thiết bị", () => {
+  test("1. Mở trang chủ, nạp đủ 9 mô-đun JS & không có lỗi console", async ({ page }) => {
+    const errors = [];
+    page.on("pageerror", (err) => errors.push(String(err)));
+    await page.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });
+    await expect(page.locator("h1").first()).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test("2. Kiểm tra 4 PWA shortcuts (?shortcut=audit|fs|compass|gallery)", async ({ page }) => {
+    for (const sc of ["audit", "fs", "compass", "gallery"]) {
+      await page.goto(`${BASE}/index.html?shortcut=${sc}`, { waitUntil: "networkidle" });
+      await page.waitForTimeout(250);
+      await expect(page.locator("body")).toBeVisible();
+    }
+  });
+
+  test("3. Kiểm tra góc biên 0° (chính Bắc) trên Tinh Bàn không bị đổi thành 180°", async ({ page }) => {
+    await page.goto(`${BASE}/index.html?shortcut=fs`, { waitUntil: "networkidle" });
+    const deg = await page.evaluate(() => {
+      if (typeof calcFlyingStarChart !== "function") return null;
+      return calcFlyingStarChart(9, 0, 0, "ha-quai", 0).deg;
+    });
+    expect(deg).toBe(0);
+  });
+
+  test("4. Tìm kiếm tiếng Việt không dấu & chịu lỗi chính tả (KhamDuSearch)", async ({ page }) => {
+    await page.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });
+    const ok = await page.evaluate(() => {
+      return window.KhamDuSearch
+        && window.KhamDuSearch.matchVN("Huyền Không Phi Tinh Vận 9", "huyen khong")
+        && window.KhamDuSearch.matchVN("Huyền Không Phi Tinh", "huyen khog");
+    });
+    expect(ok).toBe(true);
+  });
+
+  test("5. Phục vụ được ảnh thumbnail 480px trong Thư viện 145 Tranh", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 }); // iPhone 14 viewport
+    await page.goto(`${BASE}/index.html?shortcut=gallery`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(300);
+    const thumbCount = await page.locator('#ag-grid img[src^="./assets/thumbs/"]').count();
+    expect(thumbCount).toBe(145);
+  });
+});

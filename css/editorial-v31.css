@@ -1,0 +1,279 @@
+/* Kham Dư v31.0 — Bộ Nâng Cấp Thị Giác & Trải Nghiệm Đọc "Mực – Giấy – Ngọc" (100% Offline) */
+
+:root {
+  --seal-red: #B44C38;
+  --seal-red-soft: rgba(180, 76, 56, 0.11);
+  --antique-gold: #A67C2E;
+  --antique-gold-soft: rgba(166, 124, 46, 0.12);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-card-v31: 0 1px 2px rgba(24, 22, 18, 0.04), 0 6px 18px rgba(24, 22, 18, 0.045);
+  --shadow-card-hover-v31: 0 2px 6px rgba(24, 22, 18, 0.06), 0 12px 28px rgba(24, 22, 18, 0.08);
+}
+
+[data-theme="dark"],
+[data-theme="oled"] {
+  --seal-red: #E06D58;
+  --seal-red-soft: rgba(224, 109, 88, 0.16);
+  --antique-gold: #D4A94E;
+  --antique-gold-soft: rgba(212, 169, 78, 0.15);
+  --shadow-card-v31: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 20px rgba(0, 0, 0, 0.28);
+  --shadow-card-hover-v31: 0 4px 12px rgba(0, 0, 0, 0.35), 0 14px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* 1. Chất liệu giấy dó siêu nhẹ (SVG noise grain inline 100% offline) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.026;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] body::before,
+[data-theme="oled"] body::before {
+  opacity: 0.014;
+}
+
+/* 2. Bóng đổ phân tầng & viền hairline tinh tế cho thẻ */
+.ios-card {
+  box-shadow: var(--shadow-card-v31);
+  transition: transform 0.24s var(--ease-editorial), box-shadow 0.24s var(--ease-editorial), border-color 0.2s ease;
+}
+button.ios-card:hover,
+.ag-card:hover {
+  box-shadow: var(--shadow-card-hover-v31);
+}
+button.ios-card:active,
+.ag-card:active,
+.kd-quick-tool-pill:active {
+  transform: scale(0.982);
+}
+
+/* 3. Giảm chói 145 tranh mực-nước trên nền Dark/OLED */
+[data-theme="dark"] img[src*="./assets/"],
+[data-theme="oled"] img[src*="./assets/"] {
+  filter: brightness(0.88) contrast(1.04);
+  transition: filter 0.25s ease;
+}
+[data-theme="dark"] img[src*="./assets/"]:hover,
+[data-theme="oled"] img[src*="./assets/"]:hover,
+[data-theme="dark"] #art-lightbox img,
+[data-theme="oled"] #art-lightbox img {
+  filter: brightness(0.95) contrast(1.02);
+}
+
+/* Khung bảo tàng cho bản vẽ kiến trúc */
+.module-plate-card,
+.ag-card {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+}
+.ag-card img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 4. Nhịp chữ chuẩn sách (Reading Craft): Drop Cap & gạch chấm thuật ngữ */
+.article-main-col .article-title {
+  letter-spacing: -0.022em;
+  line-height: 1.22;
+}
+.article-main-col section:first-of-type > p:first-of-type::first-letter {
+  float: left;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 3.1em;
+  line-height: 0.86;
+  padding: 0.08em 0.16em 0 0;
+  font-weight: 700;
+  color: var(--accent);
+}
+.term-tap {
+  text-decoration: none !important;
+  border-bottom: 1.5px dotted var(--accent);
+  padding: 0 2px 1px;
+  border-radius: 3px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.term-tap:hover,
+.term-tap:focus-visible {
+  background: var(--accent-soft);
+  border-bottom-style: solid;
+  outline: none;
+}
+
+/* Hộp ghi nhớ & trích dẫn phân biệt thị giác bằng sắc Vàng đồng / Ngọc bích */
+.editorial-strip:not(#tts-player-card) {
+  border-left: 3px solid var(--antique-gold);
+  background: linear-gradient(90deg, var(--antique-gold-soft), transparent 85%);
+  border-radius: 0 12px 12px 0;
+  padding: 10px 14px;
+}
+
+/* 5. Thanh tiến độ đọc siêu mảnh 2.5px gắn mép dưới #ios-navbar */
+#read-progress-fill {
+  background: linear-gradient(90deg, var(--accent), var(--antique-gold)) !important;
+}
+#kd-top-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--antique-gold));
+  transition: width 0.12s linear, opacity 0.25s ease;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 45;
+  border-radius: 0 2px 2px 0;
+}
+body.in-article-view #read-progress-fill {
+  background: linear-gradient(90deg, var(--accent), var(--antique-gold)) !important;
+}
+#kd-top-progress {
+  opacity: 1;
+}
+
+/* 6. Dải công cụ thực địa nhanh 1 chạm trên Thư viện */
+.kd-quick-tools-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.kd-quick-tool-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 14px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card-v31);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-editorial), border-color 0.2s ease, background-color 0.2s ease;
+}
+.kd-quick-tool-pill:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+.kd-quick-tool-pill .kd-qt-badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+/* 7. Hộp tìm kiếm toàn cục (⌘K) */
+#kd-gsearch-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+#kd-gsearch-trigger:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+#kd-gsearch-trigger kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-card);
+  color: var(--text-tertiary);
+}
+@media (max-width: 639px) {
+  #kd-gsearch-trigger kbd { display: none; }
+}
+
+#kd-gsearch-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10vh 14px 20px;
+  background: rgba(15, 16, 14, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+#kd-gsearch-overlay.open {
+  display: flex;
+}
+#kd-gsearch-dialog {
+  width: 100%;
+  max-width: 580px;
+  max-height: 76vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+#kd-gsearch-results {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 12px 14px;
+}
+.kd-gs-group-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--antique-gold);
+  padding: 10px 6px 4px;
+}
+.kd-gs-item {
+  width: 100%;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.kd-gs-item:hover,
+.kd-gs-item:focus-visible {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  outline: none;
+}
+
+/* 8. Tôn trọng người dùng hạn chế chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  .ios-card,
+  .kd-quick-tool-pill,
+  #kd-top-progress,
+  .term-tap {
+    transition: none !important;
+    transform: none !important;
+  }
+}
