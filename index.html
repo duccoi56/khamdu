@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <!-- Kham Dư v31.5 -->
+  <!-- Kham Dư v31.6 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -280,37 +280,6 @@
     }
   
     /* ===== v28.26 UI/UX & READING EXPERIENCE SUITE ===== */
-    [data-theme="oled"] {
-      --bg-canvas: #000000;
-      --bg-surface: #0A0A0A;
-      --bg-card: #0A0A0A;
-      --bg-elevated: #141414;
-      --bg-glass: rgba(0, 0, 0, 0.92);
-      --bg-muted: #1A1A1A;
-      --bg-subtle: #121212;
-      --text-primary: #E8E4DA;
-      --text-secondary: #A6A298;
-      --text-tertiary: #7D7970;
-      --border-hairline: rgba(255, 255, 255, 0.11);
-      --border: rgba(255, 255, 255, 0.14);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --accent: #3AB897;
-      --accent-soft: rgba(58, 184, 151, 0.14);
-      --accent-border: rgba(58, 184, 151, 0.34);
-      --accent-mid: rgba(58, 184, 151, 0.38);
-      --gold: #D9A752;
-      --gold-soft: rgba(217, 167, 82, 0.15);
-      --danger: #E56E61;
-      --danger-soft: rgba(229, 110, 97, 0.15);
-      --good: #3AB897;
-      --good-soft: rgba(58, 184, 151, 0.14);
-      --warn: #D9A752;
-      --warn-soft: rgba(217, 167, 82, 0.15);
-      --info: #6CA6E8;
-      --info-soft: rgba(108, 166, 232, 0.15);
-      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.65);
-    }
-
     /* Zen Reading Mode */
     body.zen-mode.in-article-view #ios-navbar {
       transform: translateY(-115%);
@@ -740,6 +709,42 @@
       --shadow-sheet: 0 -10px 36px rgba(0, 0, 0, 0.62);
     }
 
+    [data-theme="oled"] {
+      --bg-canvas: #000000;
+      --bg-surface: #0A0A0A;
+      --bg-card: #0A0A0A;
+      --bg-elevated: #141414;
+      --bg-glass: rgba(0, 0, 0, 0.92);
+      --bg-muted: #1A1A1A;
+      --bg-subtle: #121212;
+      --text-primary: #E8E4DA;
+      --text-secondary: #A6A298;
+      --text-tertiary: #7D7970;
+      --border-hairline: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent: #3AB897;
+      --accent-soft: rgba(58, 184, 151, 0.14);
+      --accent-border: rgba(58, 184, 151, 0.34);
+      --accent-mid: rgba(58, 184, 151, 0.38);
+      --gold: #D9A752;
+      --gold-soft: rgba(217, 167, 82, 0.15);
+      --danger: #E56E61;
+      --danger-soft: rgba(229, 110, 97, 0.15);
+      --good: #3AB897;
+      --good-soft: rgba(58, 184, 151, 0.14);
+      --warn: #D9A752;
+      --warn-soft: rgba(217, 167, 82, 0.15);
+      --bad: #E56E61;
+      --bad-soft: rgba(229, 110, 97, 0.15);
+      --ink-seal: #E56E61;
+      --ink-seal-soft: rgba(229, 110, 97, 0.14);
+      --info: #6CA6E8;
+      --info-soft: rgba(108, 166, 232, 0.15);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.65);
+      --shadow-sheet: 0 -10px 36px rgba(0, 0, 0, 0.85);
+    }
+
     [data-font="serif"] {
       --font-read: var(--font-display);
     }
@@ -1023,7 +1028,7 @@
       cursor: pointer;
       transition: background-color 0.15s ease, opacity 0.12s ease;
     }
-    [data-theme="dark"] .term-tap {
+    [data-theme="dark"] .term-tap, [data-theme="oled"] .term-tap {
       border-bottom-color: rgba(214, 165, 84, 0.72);
     }
     .term-tap:hover, .term-tap:active {
@@ -1247,8 +1252,8 @@
     }
     body[data-theme="sepia"] .chapter-hero-img { filter: sepia(0.14) contrast(0.99); }
     body[data-theme="dark"] .chapter-hero-img, body[data-theme="oled"] .chapter-hero-img { filter: brightness(0.88) contrast(1.04); }
-    body[data-theme="dark"] .chapter-hero-plate { border-color: rgba(246, 243, 236, 0.14); }
-    body[data-theme="dark"] .lb-canvas.lb-raw-paper img { filter: none !important; }
+    body[data-theme="dark"] .chapter-hero-plate, body[data-theme="oled"] .chapter-hero-plate { border-color: rgba(246, 243, 236, 0.14); }
+    body[data-theme="dark"] .lb-canvas.lb-raw-paper img, body[data-theme="oled"] .lb-canvas.lb-raw-paper img { filter: none !important; }
     .ba-tag {
       position: absolute; top: 8px; pointer-events: none;
       font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; line-height: 1;
@@ -1259,9 +1264,9 @@
     }
     .ba-tag-before { left: 8px; color: #9A3B26; }
     .ba-tag-after { left: calc(50% + 8px); color: #1F6E56; }
-    body[data-theme="dark"] .ba-tag { background: rgba(24, 24, 24, 0.84); border-color: rgba(246, 243, 236, 0.16); }
-    body[data-theme="dark"] .ba-tag-before { color: #E28B76; }
-    body[data-theme="dark"] .ba-tag-after { color: #6FC4A6; }
+    body[data-theme="dark"] .ba-tag, body[data-theme="oled"] .ba-tag { background: rgba(24, 24, 24, 0.84); border-color: rgba(246, 243, 236, 0.16); }
+    body[data-theme="dark"] .ba-tag-before, body[data-theme="oled"] .ba-tag-before { color: #E28B76; }
+    body[data-theme="dark"] .ba-tag-after, body[data-theme="oled"] .ba-tag-after { color: #6FC4A6; }
     .lb-img-stage { position: relative; width: 100%; transform-origin: center center; transition: transform 0.12s ease-out; touch-action: none; }
     .lb-img-stage.is-dragging { transition: none; cursor: grabbing; }
     .lb-nav-btn {
@@ -1279,15 +1284,6 @@
       background: var(--bg-subtle); color: var(--text-secondary);
       border: 1px solid var(--border-hairline);
     }
-    .kd-toast {
-      position: fixed; left: 50%; bottom: calc(82px + env(safe-area-inset-bottom, 0px));
-      transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none;
-      z-index: 9999; padding: 9px 15px; border-radius: 999px;
-      background: rgba(24, 24, 24, 0.92); color: #F6F3EC;
-      font-size: 12.5px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.22);
-      transition: opacity .2s ease, transform .2s ease; max-width: 90vw; text-align: center;
-    }
-    .kd-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .ag-card {
       border-radius: 12px; overflow: hidden; border: 1px solid var(--border-hairline);
       background: var(--bg-card); cursor: pointer; text-align: left;
@@ -1388,7 +1384,7 @@
       margin: auto; width: 100%; max-width: 820px; flex-shrink: 0;
       transition: width .18s ease;
     }
-    .lb-canvas svg {
+    .lb-canvas > svg {
       width: 100%; height: auto; display: block; border-radius: 14px;
       background: var(--bg-card); border: 1px solid var(--border);
       padding: 8px;
@@ -1440,13 +1436,18 @@
       z-index: 70;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
-      transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1);
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0.34s;
       display: flex;
       flex-direction: column;
       padding-bottom: env(safe-area-inset-bottom, 12px);
     }
     .ios-sheet.open {
+      visibility: visible;
+      pointer-events: auto;
       transform: translate(-50%, 0);
+      transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0s;
     }
     .sheet-grabber {
       width: 38px;
@@ -1622,13 +1623,13 @@
     }
   </style>
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=31.5" />
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=31.5" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=31.5" />
-  <link rel="apple-touch-startup-image" href="icons/splash-1170x2532.png?v=31.5" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
-  <link rel="apple-touch-startup-image" href="icons/splash-1179x2556.png?v=31.5" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" />
-  <link rel="apple-touch-startup-image" href="icons/splash-1290x2796.png?v=31.5" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" />
-  <link rel="stylesheet" href="./css/editorial-v31.css?v=31.5" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=31.6" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=31.6" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=31.6" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1170x2532.png?v=31.6" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1179x2556.png?v=31.6" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1290x2796.png?v=31.6" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="stylesheet" href="./css/editorial-v31.css?v=31.6" />
 </head>
 <body data-theme="light" data-font="sans">
 
@@ -1636,11 +1637,6 @@
   <div id="ios-toast" class="ios-toast" role="status" aria-live="polite">
     <span id="toast-icon"></span>
     <span id="toast-text">Đã lưu</span>
-  </div>
-
-  <!-- Top Reading Progress Bar (visible in Article View) -->
-  <div id="read-progress-wrap" class="fixed left-0 right-0 h-[2.5px] z-50 hidden" style="top: env(safe-area-inset-top, 0px); background: transparent;">
-    <div id="read-progress-bar" class="h-full transition-all duration-150" style="width: 0%; background: var(--accent);"></div>
   </div>
 
   <!-- Sticky iOS Navigation Bar -->
@@ -1756,7 +1752,7 @@
         <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent);">Kham Dư · Kho tranh mực-nước</div>
         <h3 id="ag-sheet-title" class="font-editorial text-[17px] font-bold truncate" style="color: var(--text-primary);">Thư viện Tranh Kiến trúc (145 bản vẽ)</h3>
       </div>
-      <button type="button" id="ag-close-btn" class="w-10 h-10 rounded-xl flex items-center justify-center border shrink-0" style="background: var(--bg-subtle); border-color: var(--border-hairline); color: var(--text-primary);" aria-label="Đóng Thư viện Tranh">
+      <button type="button" id="ag-close-btn" class="w-11 h-11 rounded-xl flex items-center justify-center border shrink-0" style="background: var(--bg-subtle); border-color: var(--border-hairline); color: var(--text-primary);" aria-label="Đóng Thư viện Tranh">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
@@ -1769,7 +1765,6 @@
       <div id="ag-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pb-6"></div>
     </div>
   </div>
-  <div id="kd-toast" class="kd-toast" role="status" aria-live="polite"></div>
   <!-- v28.23: Sheet Ôn nhanh 5 câu hay nhầm -->
   <div id="smart-review-sheet" class="ios-sheet" role="dialog" aria-modal="true" aria-labelledby="sr-title">
     <div class="px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0" style="background: var(--bg-card); border-color: var(--border-hairline);">
@@ -1777,7 +1772,7 @@
         <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent);">Ôn tập Thông minh · 64 Câu Quiz</div>
         <h3 id="sr-title" class="font-editorial text-[17px] font-bold truncate" style="color: var(--text-primary);">Ôn nhanh 5 câu cần củng cố</h3>
       </div>
-      <button type="button" id="sr-close-btn" class="w-10 h-10 rounded-xl flex items-center justify-center border shrink-0" style="background: var(--bg-subtle); border-color: var(--border-hairline); color: var(--text-primary);" aria-label="Đóng phiên ôn tập">
+      <button type="button" id="sr-close-btn" class="w-11 h-11 rounded-xl flex items-center justify-center border shrink-0" style="background: var(--bg-subtle); border-color: var(--border-hairline); color: var(--text-primary);" aria-label="Đóng phiên ôn tập">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
@@ -2412,6 +2407,10 @@
   <script src="./data/articles.js"></script>
   <script src="./data/study-data.js"></script>
   <script src="./data/cases-and-compare.js"></script>
+  <script src="./data/star-combos.js"></script>
+  <script src="./data/plates-catalog.js"></script>
+  <script src="./data/gallery-catalog.js"></script>
+  <script src="./js/before-after.js"></script>
   <script>
     // =========================================================================
     // 5. STATE MANAGEMENT (Persisted safely in localStorage with try/catch)
@@ -2758,156 +2757,7 @@
       "Học phần V": "居"
     };
 
-    const CHAPTER_HERO_PLATES = {
-      "ch-01": {
-        src: "assets/ch-01.webp",
-        badge: "Minh họa Chương 01",
-        caption: "Tàng Phong Đắc Thủy: lưng tựa lũy tre chắn gió bấc, hiên mở rộng đón gió nồm mát qua mặt nước tĩnh."
-      },
-      "ch-02": {
-        src: "assets/ch-02.webp",
-        badge: "Minh họa Chương 02",
-        caption: "Tứ Linh đô thị: hai nhà hai bên che chở cân đối (Thanh Long – Bạch Hổ), sau có điểm tựa xanh, trước mở đường thoáng."
-      },
-      "ch-03": {
-        src: "assets/ch-03.webp",
-        badge: "Minh họa Chương 03",
-        caption: "Tam tầng Minh Đường: trục nhìn nối liền phòng khách (Nội) → hiên sảnh (Trung) → sân vườn sáng nắng (Ngoại)."
-      },
-      "ch-04": {
-        src: "assets/ch-04.webp",
-        badge: "Minh họa Chương 04",
-        caption: "Hóa giải Lộ Xung đô thị: tường đá thấp, tán cây xanh làm vùng đệm và cổng gỗ dịch lệch khỏi trục đường đâm."
-      },
-      "ch-05": {
-        src: "assets/ch-05.webp",
-        badge: "Minh họa Chương 05",
-        caption: "Dương Trạch Tam Yếu: trục liên kết hài hòa giữa Cửa chính (Môn), Phòng ngủ tựa tường vững (Chủ) và Gian bếp sáng sạch (Táo)."
-      },
-      "ch-06": {
-        src: "assets/ch-06.webp",
-        badge: "Minh họa Chương 06",
-        caption: "Bát Trạch phương vị: phân chia mặt bằng theo 8 cung chuẩn xác trên bản vẽ trước khi đối chiếu Đông – Tây Tứ Mệnh."
-      },
-      "ch-07": {
-        src: "assets/ch-07.webp",
-        badge: "Minh họa Chương 07",
-        caption: "Hóa giải Mệnh–Trạch bất phối: giữ nguyên ngôi nhà sáng thoáng, chỉ xoay đầu giường tựa tường đặc và bố trí góc làm việc theo cung cát."
-      },
-      "ch-08": {
-        src: "assets/ch-08.webp",
-        badge: "Minh họa Chương 08",
-        caption: "Tam Nguyên Cửu Vận & Lạc Thư: kết hợp không gian Cửu Cung (3×3) với chu kỳ thời gian 180 năm để luận vượng suy của ngôi nhà."
-      },
-      "ch-09": {
-        src: "assets/ch-09.webp",
-        badge: "Minh họa Chương 09",
-        caption: "Đo 24 Sơn & Phân Kim: đặt la bàn cân bằng, song song chuẩn xác với ngưỡng cửa gỗ và cách xa khung sắt nhiễu từ."
-      },
-      "ch-10": {
-        src: "assets/ch-10.webp",
-        badge: "Minh họa Chương 10",
-        caption: "Nhà hướng Nam trong Vận 9: giữ mặt tiền Nam (Chính Thần) khô ráo sáng sủa, mở thoáng sân sau Bắc (Linh Thần) đón khí lành."
-      },
-      "ch-11": {
-        src: "assets/ch-11.webp",
-        badge: "Minh họa Chương 11",
-        caption: "Thành Môn quyết: mở cửa phụ lệch bên hông đúng cung cát dẫn khí êm ả vào nhà, kết hợp giữ yên tĩnh cung Thái Tuế lưu niên."
-      },
-      "ch-12": {
-        src: "assets/ch-12.webp",
-        badge: "Minh họa Chương 12",
-        caption: "Minh Tài Vị góc 45°: góc hai tường đặc yên tĩnh, sáng sủa với tủ gỗ gọn, đèn bàn ánh sáng ấm và chậu cây lá tròn khỏe mạnh."
-      },
-      "ch-13": {
-        src: "assets/ch-13.webp",
-        badge: "Minh họa Chương 13",
-        caption: "Bếp chữ L chuẩn công năng: tách riêng bếp nấu và chậu rửa bằng khoảng đệm khô ≥ 60 cm, mở cửa sổ đón gió sạch và ánh sáng tự nhiên."
-      },
-      "ch-14": {
-        src: "assets/ch-14.webp",
-        badge: "Minh họa Chương 14",
-        caption: "Đo Thước Lỗ Ban 52.2 cm đúng chuẩn: luôn đo kích thước lọt lòng (thông thủy) mép trong khung cửa, không đo phủ bì khuôn gỗ."
-      },
-      "ch-15": {
-        src: "assets/ch-15.webp",
-        badge: "Minh họa Chương 15",
-        caption: "Chung cư cao tầng: lấy logia ban công thoáng sáng làm Minh Đường chính, kết hợp rèm 2 lớp điều tiết gió và bức xạ nhiệt."
-      },
-      "ch-16": {
-        src: "assets/ch-16.webp",
-        badge: "Minh họa Chương 16",
-        caption: "Nhà ống & Giếng trời an toàn: mở giếng trời hút sáng giữa nhà đi kèm vách kính ngăn khói tách khu tầng 1 và cầu thang thoáng."
-      },
-      "ch-17": {
-        src: "assets/ch-17.webp",
-        badge: "Minh họa Chương 17",
-        caption: "Không gian Tĩnh Khí chuẩn kiến trúc: bàn thờ đứng tựa tường đặc yên tĩnh, che nhẹ bằng vách lam gỗ lọc sáng dịu, gọn gàng không khói bức."
-      },
-      "ch-18": {
-        src: "assets/ch-18.webp",
-        badge: "Minh họa Chương 18",
-        caption: "Trạch Nhật chính tông: đối chiếu Lịch tiết khí, 12 Trực Kiến Trừ và hướng tọa trên la bàn để chọn thời điểm thuận khí cho việc lớn."
-      },
-      "ch-19": {
-        src: "assets/ch-19.webp",
-        badge: "Minh họa Chương 19",
-        caption: "Tiểu Thái Cực cho phòng ngủ & studio 20 m²: dùng vách lam gỗ thoáng tách vùng nghỉ yên tĩnh khỏi bàn làm việc sáng tự nhiên và bếp gọn."
-      },
-      "ch-20": {
-        src: "assets/ch-20.webp",
-        badge: "Minh họa Chương 20",
-        caption: "Khảo sát thực địa 15 phút: kiểm tra trục thông gió, ánh sáng tự nhiên, tầm nhìn mở ra ban công và đối chiếu nhanh trên bản vẽ mặt bằng."
-      },
-      "ch-21": {
-        src: "assets/ch-21.webp",
-        badge: "Minh họa Chương 21",
-        caption: "Phong Thủy chính tông không mê tín: lấy nắng sớm, gió đối lưu, tỷ lệ kiến trúc cân đối và không gian thoáng sạch làm nền tảng bền vững."
-      }
-    };
 
-    const FEATURE_HERO_PLATES = {
-      "quai": {
-        src: "assets/tool-quaimenh.webp",
-        badge: "Công cụ · Quái Mệnh & Bát Trạch",
-        caption: "Định hướng không gian theo Đông – Tây Tứ Mệnh: đối chiếu tọa hướng nhà với 4 cung Cát và bố cục sân vườn thông thoáng."
-      },
-      "loban": {
-        src: "assets/tool-loban.webp",
-        badge: "Công cụ · Thước Lỗ Ban 3 Hệ",
-        caption: "Tra cứu kích thước lọt lòng (52.2 cm), dương trạch (42.9 cm) và nội thất – bàn thờ (38.8 cm) chuẩn tỷ lệ kiến trúc mộc."
-      },
-      "van9": {
-        src: "assets/tool-tinhban.webp",
-        badge: "Công cụ · Tinh Bàn Huyền Không",
-        caption: "Lập Cửu Cung Phi Tinh 432 cách cục từ độ số La Kinh thực đo: phân tách Sơn tinh (tĩnh) và Hướng tinh (động) theo từng Vận."
-      },
-      "floorplan": {
-        src: "assets/tool-matbang.webp",
-        badge: "Công cụ · Mặt Bằng & Bố Trí",
-        caption: "Áp lưới Bát Quái lên mặt bằng nhà thực tế để cân đối phòng khách, bếp nấu, phòng ngủ và lõi thông gió trung tâm."
-      },
-      "trachnhat": {
-        src: "assets/tool-trachnhat.webp",
-        badge: "Công cụ · Trạch Nhật Chính Tông",
-        caption: "Chọn ngày lành nhập trạch, động thổ theo 12 Trực Kiến Trừ, Tiết Khí và loại trừ ngày xung tọa nhà hay Ngũ Hoàng."
-      },
-      "checklist": {
-        src: "assets/tool-khaosat.webp",
-        badge: "Công cụ · Khảo Sát Thực Địa",
-        caption: "Bảng kiểm 39 hạng mục Loan Đầu & thực địa giúp đánh giá nhanh bất động sản theo trọng số khoa học 70/20/10."
-      },
-      "plan": {
-        src: "assets/tab-plan.webp",
-        badge: "Lộ trình 30 Ngày · Tự Học Bài Bản",
-        caption: "4 tuần thực hành có hệ thống từ nền tảng Loan Đầu, Bát Trạch, Huyền Không đến tự lập hồ sơ khảo sát ngôi nhà của bạn."
-      },
-      "glossary": {
-        src: "assets/tab-glossary.webp",
-        badge: "Từ Điển · 212 Thuật Ngữ Chính Tông",
-        caption: "Kho tra cứu thuật ngữ Phong Thủy kèm chữ Hán, chiết tự nguyên nghĩa và ứng dụng thực tế trong kiến trúc đương đại."
-      }
-    };
 
     function renderFeatureHeroPlate(key) {
       const p = FEATURE_HERO_PLATES[key];
@@ -2953,13 +2803,6 @@
       `;
     }
 
-    const MODULE_PLATES = {
-      "Học phần I":   { src: "assets/plate-m1.webp", han: "龍脈 · 巒頭", alt: "Tranh nét mực kiến trúc: Nhà sân vườn tựa núi hướng thủy (Loan Đầu)" },
-      "Học phần II":  { src: "assets/plate-m2.webp", han: "陽宅 · 八宅", alt: "Tranh nét mực kiến trúc: Mặt cắt trục đo nhà sân vườn Á Đông (Bát Trạch)" },
-      "Học phần III": { src: "assets/plate-m3.webp", han: "飛星 · 九運", alt: "Tranh nét mực kiến trúc: La bàn trắc địa bên bản vẽ mặt bằng (Huyền Không)" },
-      "Học phần IV":  { src: "assets/plate-m4.webp", han: "魯班 · 尺度", alt: "Tranh nét mực kiến trúc: Mặt đứng cửa gỗ và thước tỷ lệ (Thước Lỗ Ban)" },
-      "Học phần V":   { src: "assets/plate-m5.webp", han: "都宅 · 實戰", alt: "Tranh nét mực kiến trúc: Mặt cắt nhà ống Việt Nam có giếng trời (Đô thị Việt)" }
-    };
 
     function renderModulePlate(modId) {
       const p = MODULE_PLATES[modId];
@@ -3047,113 +2890,6 @@
 
     const LESSON_DIAGRAMS = {}; // Đã nâng cấp trọn bộ 21/21 sang LESSON_DIAGRAM_PLATES (High-Res WebP)
 
-    const LESSON_DIAGRAM_PLATES = {
-      "tang-phong-vi-khi-hau": {
-        src: "assets/diag-01-tang-phong.webp",
-        badge: "Mặt Cắt Vi Khí Hậu · Tàng Phong Tụ Khí",
-        caption: "Địa thế lưng tựa đồi cây chắn gió lạnh phía sau, mặt trước mở sân thoáng đón nắng ấm và dòng nước uốn lượn điều hòa vi khí hậu quanh năm."
-      },
-      "dong-tay-tu-trach": {
-        src: "assets/diag-02-dong-tay-tu-trach.webp",
-        badge: "Sơ Đồ Bát Trạch · Đông Tứ Trạch & Tây Tứ Trạch",
-        caption: "Đối chiếu hai hệ trục định hướng không gian Đông – Tây Tứ Trạch trên mặt bằng nhà vườn, phân bố phòng sinh hoạt và khoảng đệm theo nhóm cung Cát."
-      },
-      "luong-thien-xich-lac-thu": {
-        src: "assets/diag-03-lac-thu.webp",
-        badge: "Lạc Thư Cửu Cung · Lượng Thiên Xích",
-        caption: "Bố cục 9 cung đối xứng xoay quanh sân thiên tỉnh Trung Cung, nền tảng xác định đường bay thuận – nghịch của Cửu Tinh trong Huyền Không."
-      },
-      "phan-kim-15-do": {
-        src: "assets/diag-04-phan-kim.webp",
-        badge: "Kỹ Thuật Đo Hướng · Phân Kim 15° & 24 Sơn",
-        caption: "Xác định tâm nhà và kẻ tia chiếu 24 Sơn (mỗi sơn 15°) bằng La Kinh chuẩn Bắc từ để tránh rơi vào ranh giới Kiêm hướng hay Không Vong."
-      },
-      "tu-linh-nha-pho": {
-        src: "assets/diag-05-tu-linh-nha-pho.webp",
-        badge: "Loan Đầu Đô Thị · Thế Tứ Linh Nhà Phố",
-        caption: "Chuyển dịch Tứ Linh cổ điển vào phố thị: khối nhà cao vững tựa lưng Huyền Vũ, hai nhà liền kề ôm hai bên Thanh Long – Bạch Hổ, mặt đường sáng thoáng Chu Tước."
-      },
-      "ba-tang-minh-duong": {
-        src: "assets/diag-06-ba-tang-minh-duong.webp",
-        badge: "Không Gian Nạp Khí · Ba Tầng Minh Đường",
-        caption: "Ba lớp tụ khí nối tiếp từ trong ra ngoài: Nội Minh Đường (phòng khách sáng gọn), Trung Minh Đường (sân trước sạch thoáng) và Ngoại Minh Đường (phố cây, công viên)."
-      },
-      "hinh-sat-do-thi": {
-        src: "assets/diag-07-hinh-sat-do-thi.webp",
-        badge: "Loan Đầu Đô Thị · Nhận Diện Hình Sát & Đệm Xanh",
-        caption: "Các áp lực kiến trúc đô thị thường gặp (góc nhọn tòa nhà, khe hút gió giữa hai khối cao tầng, cầu vượt ôm cua) được làm dịu bằng hàng cây tán dày và hệ lam gỗ mặt tiền."
-      },
-      "mon-chu-tao": {
-        src: "assets/diag-08-mon-chu-tao.webp",
-        badge: "Dương Trạch Tam Yếu · Tam Giác Môn – Chủ – Táo",
-        caption: "Ba trục sinh khí trọng yếu của ngôi nhà: Cửa chính có khoảng đệm Huyền Quan, Phòng ngủ chủ tựa tường vững phía sau và Bếp nấu đặt kín đáo lệch trục nhìn trực diện."
-      },
-      "nha-huong-nam-v9": {
-        src: "assets/diag-09-nha-huong-nam-v9.webp",
-        badge: "Huyền Không Vận 9 · Chính Thần (Nam) & Linh Thần (Bắc)",
-        caption: "Bố cục chuẩn cho nhà hướng Nam trong Hạ Nguyên Vận 9 (2024–43): giữ sân trước phương Nam khô ráo, sạch thoáng (tránh hồ nước lớn) và mở mặt nước tĩnh tại vườn sau phương Bắc."
-      },
-      "thanh-mon-thai-tue": {
-        src: "assets/diag-10-thanh-mon-thai-tue.webp",
-        badge: "Kỹ Pháp Huyền Không · Thành Môn & Khu Vực Tĩnh Thái Tuế",
-        caption: "Cổng phụ Thành Môn mở lệch 45° tại góc sinh khí bên cạnh mặt nước tĩnh để dẫn khí bổ trợ, đồng thời giữ hậu viện phương Thái Tuế yên tĩnh, tránh đào xới động thổ."
-      },
-      "bep-ngu-guong-noi-that": {
-        src: "assets/diag-11-bep-ngu-guong.webp",
-        badge: "Nội Thất Thực Hành · Bếp Nấu, Giường Ngủ & Gương Soi",
-        caption: "Khu bếp tách rõ bếp – chậu rửa bằng bàn soạn và máy hút mùi; phòng ngủ kê đầu giường tựa tường đặc dưới trần phẳng, gương soi giấu gọn bên hông tủ tránh chiếu thẳng giường."
-      },
-      "huong-chung-cu-3-lop": {
-        src: "assets/diag-12-huong-chung-cu.webp",
-        badge: "Chung Cư Hiện Đại · Xác Định Hướng 3 Lớp",
-        caption: "Đọc khí căn hộ theo 3 cấp độ từ lớn đến nhỏ: cửa sảnh chính toàn tòa nhà, mặt thoáng ban công phòng khách và cửa ra vào từng căn hộ."
-      },
-      "ban-tho-kien-truc": {
-        src: "assets/diag-13-ban-tho-kien-truc.webp",
-        badge: "Không Gian Thờ Cúng · Bàn Thờ Đúng Chuẩn Kiến Trúc",
-        caption: "Đặt ở tầng cao yên tĩnh, lưng tựa tường đặc chịu lực (tránh WC hay cửa kính phía sau), hai bên có vách thoáng nhẹ và ánh sáng gián tiếp dịu mắt."
-      },
-      "minh-tai-vi-45": {
-        src: "assets/diag-14-minh-tai-vi.webp",
-        badge: "Tài Vị Loan Đầu · Góc Chéo 45° Phòng Khách",
-        caption: "Góc tường đặc yên tĩnh nằm chéo 45° từ cửa chính mở vào là vị trí tụ khí tự nhiên: giữ sáng thoáng, sạch sẽ, không trổ cửa đi hay đặt đồ ồn động."
-      },
-      "lo-ban-lot-long-phu-bi": {
-        src: "assets/diag-15-lo-ban.webp",
-        badge: "Thước Lỗ Ban · Phân Biệt Lọt Lòng & Phủ Bì",
-        caption: "Đo đúng thông thủy là khoảng trống lọt lòng giữa hai mép trong khuôn cửa nơi người và khí đi qua, không tính phần dày khuôn gỗ hay khung tường xây."
-      },
-      "gieng-troi-pccc": {
-        src: "assets/diag-16-gieng-troi-pccc.webp",
-        badge: "Nhà Ống An Toàn · Giếng Trời & Tách Khói PCCC",
-        caption: "Kết hợp thông gió tự nhiên với an toàn thoát nạn: kho xe máy/xe điện tầng 1 tách vách ngăn cháy, cửa thang các tầng kín khói và ban công có lối mở thoát nhanh."
-      },
-      "hoa-giai-menh-trach-4-buoc": {
-        src: "assets/diag-17-hoa-giai-4-buoc.webp",
-        badge: "Ứng Dụng Bát Trạch · Hóa Giải Mệnh – Trạch 4 Bước",
-        caption: "Đi theo thứ tự ưu tiên ít tốn kém nhất: dựng đệm Huyền Quan, xoay lại vị trí giường ngủ/bàn làm việc, cân bằng vật liệu – ánh sáng tự nhiên trước khi tính đến cải tạo lớn."
-      },
-      "trach-nhat-3-lop-loc-ngay": {
-        src: "assets/diag-18-trach-nhat-3-lop.webp",
-        badge: "Trạch Nhật Thực Hành · 3 Lớp Lọc Ngày Cát",
-        caption: "Lọc ngày theo 3 tầng từ rộng đến hẹp: tiết khí – năm – tháng (tránh Ngũ Hoàng, Tam Sát), đối chiếu Can Chi tuổi gia chủ, rồi mới chọn trực và giờ hoàng đạo."
-      },
-      "quy-trinh-15-phut-xem-nha": {
-        src: "assets/diag-19-xem-nha-15-phut.webp",
-        badge: "Thực Địa Nhanh · Quy Trình 15 Phút Xem Nhà",
-        caption: "Ưu tiên khảo sát thực tế 7 Đèn Đỏ trước: độ thông thoáng, ánh sáng ban ngày, dốc thoát nước, độ ẩm tường và hướng đo la bàn tại cửa chính trước khi chấm điểm chi tiết."
-      },
-      "ma-tran-hoc-thuat-vs-ngo-nhan": {
-        src: "assets/diag-20-hoc-thuat-vs-ngo-nhan.webp",
-        badge: "Phản Biện Khoa Học · Học Thuật vs Ngộ Nhận",
-        caption: "Bên trái: giải pháp kiến trúc lấy ánh sáng, gió mát và bố cục thông thoáng làm gốc. Bên phải: lạm dụng gương bát quái, vật phẩm bày kín lối đi gây tối bí và rối mắt."
-      },
-      "studio-18-25m2": {
-        src: "assets/diag-21-studio-18-25m2.webp",
-        badge: "Nhà Nhỏ Đô Thị · Căn Hộ Studio 18–25 m²",
-        caption: "Tách riêng khu vệ sinh và bếp nhỏ có hút mùi sát cửa, dùng kệ gỗ thoáng ngăn góc ngủ tựa tường đặc khỏi tầm nhìn trực diện và mở trọn sáng về phía ban công xanh."
-      }
-    };
 
     function renderLessonDiagramPlate(key) {
       const p = LESSON_DIAGRAM_PLATES[key];
@@ -3345,368 +3081,6 @@
     // 6C. v11.0 BỘ 81 TỔ HỢP SONG TINH HUYỀN KHÔNG (1–1 ĐẾN 9–9)
     //     Chuẩn Huyền Không Bí Chỉ · Phi Tinh Phú · Thẩm Thị Huyền Không Học
     // =========================================================================
-    const STAR_COMBO_PAIRS = {
-      "1-1": {
-        name: "Song Nhất Đồng Cung · Văn Tài Tỷ Hòa",
-        han: "雙一同宮",
-        tone: "good",
-        elem: "Thủy – Thủy tỷ hòa",
-        meaning: "Đắc vận (Vận 9 là Sinh Khí, Vận 1 Đương Vận) chủ thông minh, học hành đỗ đạt, nhân duyên và ngoại giao hanh thông. Thất vận dễ hao tán tiền bạc, lạnh lẽo, nam giới hay đi xa hoặc bệnh về thận – tai.",
-        remedy: "Vận 9 là Sinh Khí rất đáng kích hoạt: giữ sáng thoáng, sạch sẽ, có thể đặt bàn học/bàn làm việc hoặc thủy cảnh nhỏ động nhẹ."
-      },
-      "1-2": {
-        name: "Nhị Hắc Khắc Nhất Bạch · Thổ Khắc Thủy",
-        han: "土剋水",
-        tone: "bad",
-        elem: "Thổ khắc Thủy",
-        meaning: "Khôn Thổ (2) khắc Khảm Thủy (1): khi thất vận dễ sinh bệnh tiêu hóa, thận – tiết niệu, phụ nữ lấn quyền hoặc gia đạo bất hòa. Trong Vận 9, sao 1 là Sinh Khí và sao 2 bắt đầu chuyển Tiến Khí nên hung tính giảm nhưng vẫn cần tiết Thổ.",
-        remedy: "Ưu tiên dùng hành Kim để thông quan (Thổ sinh Kim, Kim sinh Thủy): tông màu trắng/xám bạc, đồ kim loại tròn, giữ khô ráo thoáng khí, tránh đặt chậu đất/đá lớn."
-      },
-      "1-3": {
-        name: "Nhất Tam Thủy Mộc Tương Sinh",
-        han: "水木相生",
-        tone: "warn",
-        elem: "Thủy sinh Mộc",
-        meaning: "Khảm Thủy (1) sinh Chấn Mộc (3): đắc vận chủ năng động, dám nghĩ dám làm, danh tiếng tăng nhanh. Thất vận (sao 3 là Thị Phi) dễ sinh khẩu thiệt, tranh cãi pháp lý hoặc nóng nảy bốc đồng.",
-        remedy: "Vận 9 sao 1 là sinh khí nhưng sao 3 thất vận: giữ gọn gàng, thêm ánh sáng ấm (Hỏa nhẹ) để tiết bớt Mộc khí thị phi, tránh để đồ gỗ cũ ẩm mốc."
-      },
-      "1-4": {
-        name: "Tứ Nhất Đồng Cung · Văn Xương Khoa Bảng",
-        han: "四一同宮",
-        tone: "good",
-        elem: "Thủy sinh Mộc",
-        meaning: "Cổ thư ghi 'Tứ Nhất đồng cung, chuẩn phát khoa danh chi hiển': Khảm Thủy sinh Tốn Mộc là tổ hợp Văn Xương bậc nhất, chủ trí tuệ, thi cử, sáng tác và thanh danh. Nếu Loan Đầu xấu (ẩm thấp, u tối) mới dễ sinh đào hoa phiền toái.",
-        remedy: "Rất hợp đặt phòng học, phòng làm việc, tủ sách; giữ ánh sáng tự nhiên dồi dào, không khí lưu thông sạch sẽ."
-      },
-      "1-5": {
-        name: "Ngũ Hoàng Khắc Nhất Bạch · Thủy Thổ Giao Chiến",
-        han: "五一剋戰",
-        tone: "bad",
-        elem: "Thổ khắc Thủy",
-        meaning: "Ngũ Hoàng đại sát (Thổ) khắc Nhất Bạch (Thủy): chủ bệnh về tai, thận, huyết áp, tiêu hóa hoặc trắc trở công việc nếu bị động khí (cửa, bếp, khoan đục) kích phát.",
-        remedy: "Tuyệt đối giữ tĩnh, tránh sửa chữa/động thổ; dùng hành Kim tĩnh (vật liệu kim loại tĩnh, tông trắng–xám bạc) để tiết Thổ sinh Thủy, tránh treo vật chuyển động hay phát tiếng ồn."
-      },
-      "1-6": {
-        name: "Nhất Lục Cộng Tông · Kim Thủy Tương Sinh",
-        han: "一六共宗",
-        tone: "good",
-        elem: "Kim sinh Thủy",
-        meaning: "Theo Hà Đồ, 1–6 đồng tông Bắc phương, Càn Kim sinh Khảm Thủy: chủ trí tuệ sắc bén, uy tín nghề nghiệp, quý nhân phù trợ, rất lợi cho quản lý, kỹ thuật và học thuật. Chỉ kỵ khi quá ẩm tối dễ sinh cô độc.",
-        remedy: "Giữ không gian ngăn nắp, ánh sáng cân bằng; phù hợp làm phòng làm việc, phòng khách hoặc phòng ngủ người lớn tuổi."
-      },
-      "1-7": {
-        name: "Nhất Thất Kim Thủy Đa Tình · Đào Hoa Giao Tiếp",
-        han: "金水多情",
-        tone: "warn",
-        elem: "Kim sinh Thủy",
-        meaning: "Đoài Kim (7) sinh Khảm Thủy (1): đắc vận lợi cho giao tiếp, nghệ thuật, bán hàng, truyền thông. Thất vận (sao 7 là Phá Quân) dễ vướng thị phi tình cảm, lời ăn tiếng nói hoặc hao tài vì người quen.",
-        remedy: "Giữ ánh sáng rõ ràng, không gian thanh lịch, tránh trang trí quá lòe loẹt hoặc đặt gương đối diện giường ngủ tại cung này."
-      },
-      "1-8": {
-        name: "Nhất Bát Thổ Khắc Thủy · Bạch Tinh Tương Khắc",
-        han: "一八相剋",
-        tone: "warn",
-        elem: "Thổ khắc Thủy",
-        meaning: "Cấn Thổ (8) khắc Khảm Thủy (1): tuy cả hai đều là Bạch Tinh cát lợi nhưng Ngũ Hành tương khắc. Vận 9 sao 8 đã thoái khí nên dễ gây trở ngại nhỏ cho trẻ em, bệnh tai/thận hoặc áp lực tài chính nếu bày trí nặng nề.",
-        remedy: "Dùng hành Kim làm cầu nối (trắng, bạc, thiết bị kim loại gọn gàng) và tăng thông gió để điều hòa Thổ – Thủy."
-      },
-      "1-9": {
-        name: "Nhất Cửu Thủy Hỏa Ký Tế · Đương Sinh Tương Phùng",
-        han: "水火既濟",
-        tone: "good",
-        elem: "Thủy – Hỏa ký tế",
-        meaning: "Trong Vận 9, sao 9 là Đương Vận và sao 1 là Sinh Khí kế tiếp: đây là cặp sao rực rỡ bậc nhất giai đoạn 2024–2043, chủ danh tài song toàn, sáng tạo, hỷ sự và cơ hội đột phá. Cần cân bằng sáng–mát để tránh Thủy Hỏa xung trực diện (mắt, tim mạch).",
-        remedy: "Dùng hành Mộc trung hòa (cây xanh khỏe mạnh, nội thất gỗ ấm) để Thủy sinh Mộc, Mộc sinh Hỏa, nối hai sao cát 1 và 9 lại với nhau."
-      },
-      "2-2": {
-        name: "Song Nhị Hắc Hội Tụ · Tỷ Hòa Trì Trệ",
-        han: "雙二同宮",
-        tone: "bad",
-        elem: "Thổ – Thổ tỷ hòa",
-        meaning: "Hai sao Nhị Hắc (Bệnh Phù) chồng lên nhau: khi thất vận chủ sức khỏe suy giảm, bệnh dạ dày/tiêu hóa, phụ nữ mệt mỏi, công việc trì trệ. Sang Vận 9 sao 2 là Tiến Khí tương lai nên bớt hung nhưng vẫn chưa đắc lệnh hoàn toàn.",
-        remedy: "Giữ khô ráo, sáng sủa, sạch mùi ẩm; dùng hành Kim (màu trắng, đồ kim loại sáng) để tiết bớt Thổ khí nặng nề, tránh đặt bếp hoặc đồ màu đỏ đậm."
-      },
-      "2-3": {
-        name: "Đấu Ngưu Sát · Mộc Khắc Thổ Tranh Chấp",
-        han: "鬥牛煞",
-        tone: "bad",
-        elem: "Mộc khắc Thổ",
-        meaning: "Kinh điển gọi là 'Đấu Ngưu Sát' (Tam Bích Mộc khắc Nhị Hắc Thổ): chủ mâu thuẫn nội bộ, vợ chồng/đồng nghiệp khắc khẩu, dễ vướng kiện tụng, thị phi hoặc đau dạ dày – gan mật.",
-        remedy: "Dùng hành Hỏa để thông quan (Mộc sinh Hỏa, Hỏa sinh Thổ): tăng đèn ánh sáng vàng ấm, thảm/điểm nhấn tông ấm dịu; tránh đặt cây rậm rạp hoặc hồ nước lớn."
-      },
-      "2-4": {
-        name: "Nhị Tứ Mộc Khắc Thổ · Mẹ Chồng Nàng Dâu Bất Hòa",
-        han: "二四相剋",
-        tone: "bad",
-        elem: "Mộc khắc Thổ",
-        meaning: "Tốn Mộc (4) khắc Khôn Thổ (2): trong gia đình thường ứng với bất hòa giữa các thành viên nữ, lo âu kéo dài, bệnh tiêu hóa hoặc phong thấp nếu phòng ẩm tối.",
-        remedy: "Mở rộng ánh sáng tự nhiên, dùng đèn vàng ấm (Hỏa) để hóa giải Mộc khắc Thổ, giữ phòng thông thoáng."
-      },
-      "2-5": {
-        name: "Nhị Ngũ Giao Gia · Bệnh Phù Gặp Ngũ Hoàng",
-        han: "二五交加",
-        tone: "bad",
-        elem: "Thổ – Thổ trùng sát",
-        meaning: "Một trong những sát cục nặng nhất của Huyền Không (Tử Bạch Quyết: 'Nhị Ngũ giao gia, tất tổn chủ'): nếu cung này có cửa lớn, bếp, giường ngủ hoặc bị khoan đục dễ gây bệnh nặng, tai nạn, hao tổn tài sản.",
-        remedy: "Giữ yên tĩnh tuyệt đối, không động thổ/sửa chữa, tránh dùng màu đỏ/nến/bếp kích Hỏa sinh Thổ. Hóa giải chủ lực bằng hành Kim mạnh (tông trắng–bạc, vật dụng kim loại khối nặng, thông gió sạch)."
-      },
-      "2-6": {
-        name: "Nhị Lục Thổ Sinh Kim · Phú Túc Điền Sản",
-        han: "二六相生",
-        tone: "good",
-        elem: "Thổ sinh Kim",
-        meaning: "Khôn Thổ (2) sinh Càn Kim (6): chủ tích lũy tài sản bền vững, bất động sản, quý nhân lớn tuổi giúp đỡ, gia đạo có kỷ cương. Chỉ cần tránh không gian quá bí bách kẻo sinh tính bảo thủ.",
-        remedy: "Giữ sạch thoáng, có thể bố trí phòng khách, phòng làm việc hoặc khu vực tiếp đón; kết hợp ánh sáng dịu và đồ gỗ/kim loại hài hòa."
-      },
-      "2-7": {
-        name: "Nhị Thất Tiên Thiên Hỏa · Thổ Sinh Kim",
-        han: "二七同道",
-        tone: "warn",
-        elem: "Thổ sinh Kim (hợp Hà Đồ Hỏa)",
-        meaning: "Theo Hà Đồ 2–7 hóa Hỏa: nếu gặp khí nóng, bếp hoặc hình thế nhọn dễ phát hỏa hoạn, nóng tính, khẩu thiệt hoặc hao tài. Nếu sạch mát, cân bằng thì vẫn có khả năng tích lũy nhờ giao tiếp.",
-        remedy: "Chú ý an toàn điện – gas nếu đặt bếp gần cung này; dùng tông màu trung tính mát dịu (xanh nhạt, trắng) và tránh chất đồ dễ cháy."
-      },
-      "2-8": {
-        name: "Nhị Bát Thổ Khí Tương Phùng · Điền Sản Tích Lũy",
-        han: "二八合十",
-        tone: "good",
-        elem: "Thổ – Thổ hợp Thập",
-        meaning: "2 và 8 cộng thành 10 (Hợp Thập), lại cùng hành Thổ: chủ sự ổn định, giữ tiền tốt, thuận lợi cho đất đai – tài sản dài hạn. Do Vận 9 sao 8 đã thoái khí, cần tránh để ẩm mốc hoặc thiếu sáng khiến khí trì trệ.",
-        remedy: "Giữ sáng sủa, lưu thông không khí tốt, điểm thêm chi tiết kim loại nhẹ để Thổ khí linh hoạt."
-      },
-      "2-9": {
-        name: "Nhị Cửu Hỏa Sinh Thổ · Ngu Phu Chi Tượng (Tùy Vận)",
-        han: "火生土",
-        tone: "warn",
-        elem: "Hỏa sinh Thổ",
-        meaning: "Cửu Tử Hỏa (9) sinh Nhị Hắc Thổ (2): trong Vận 9 sao 9 đang đương vượng và sao 2 chuyển Tiến Khí nên chủ tài lộc, bất động sản và gia đình đông vui; nhưng nếu Loan Đầu bí nóng vẫn dễ sinh bệnh dạ dày, nóng trong hoặc trì trệ tư duy.",
-        remedy: "Giữ không gian thoáng mát, tránh quá nhiều đèn nóng/màu đỏ gắt; điểm xuyết màu trắng/kim loại nhẹ để tiết Thổ thông khí."
-      },
-      "3-3": {
-        name: "Song Tam Bích · Mộc Khí Quá Vượng",
-        han: "雙三同宮",
-        tone: "bad",
-        elem: "Mộc – Mộc tỷ hòa",
-        meaning: "Hai sao Tam Bích (Lộc Tồn – Thị Phi) gặp nhau khi thất vận: chủ nóng nảy, tranh chấp, kiện tụng, dễ va chạm chân tay hoặc mất trộm nếu cửa chính mở tại đây.",
-        remedy: "Dùng hành Hỏa để tiết Mộc khí (đèn vàng ấm, vật dụng tông ấm dịu), tăng cường an ninh cửa nẻo và giữ không gian gọn gàng."
-      },
-      "3-4": {
-        name: "Tam Tứ Bích Lục Phong Ma · Mộc Khí Hỗn Tạp",
-        han: "碧綠風魔",
-        tone: "bad",
-        elem: "Mộc – Mộc tỷ hòa",
-        meaning: "Chấn Mộc (3) gặp Tốn Mộc (4) khi thất vận: dễ sinh tâm lý bất an, suy nghĩ rối rắm, thị phi tình cảm, hoặc bệnh về gan mật – thần kinh nếu phòng tối và bí.",
-        remedy: "Tăng ánh sáng ấm (Hỏa tiết Mộc), giữ phòng ngủ/làm việc thoáng đãng, không để quá nhiều cây rậm trong phòng kín."
-      },
-      "3-5": {
-        name: "Tam Ngũ Mộc Khắc Thổ · Cố Tật Hao Tài",
-        han: "三五剋戰",
-        tone: "bad",
-        elem: "Mộc khắc Thổ",
-        meaning: "Tam Bích (Mộc) khắc Ngũ Hoàng (Thổ): kích động sát khí của Ngũ Hoàng, dễ gây hao tài bất ngờ, kiện tụng, bệnh gan – dạ dày hoặc chấn thương vùng chân.",
-        remedy: "Giữ yên tĩnh tuyệt đối, tránh sửa chữa và tránh Hỏa (đèn đỏ, lửa mạnh vì Hỏa sinh Ngũ Hoàng Thổ); dùng yếu tố Kim tĩnh (trắng, xám bạc, kim loại tĩnh) tiết Thổ đồng thời kiềm Mộc và giữ sạch khô ráo."
-      },
-      "3-6": {
-        name: "Tam Lục Kim Khắc Mộc · Túc Bệnh Đao Thương",
-        han: "金剋木",
-        tone: "bad",
-        elem: "Kim khắc Mộc",
-        meaning: "Càn Kim (6) khắc Chấn Mộc (3): dễ gây căng thẳng giữa cấp trên–cấp dưới hoặc cha–con trưởng, đồng thời ứng với chấn thương tay chân, đau đầu, áp lực thần kinh.",
-        remedy: "Dùng hành Thủy để thông quan (Kim sinh Thủy, Thủy sinh Mộc): màu xanh dương dịu, đen/xám xanh, giữ không gian êm ái và tránh vật sắc nhọn lộ thiên."
-      },
-      "3-7": {
-        name: "Tam Thất Xuyên Tâm Sát · Kim Mộc Tương Chiến",
-        han: "穿心煞",
-        tone: "bad",
-        elem: "Kim khắc Mộc",
-        meaning: "Đoài Kim (7) khắc Chấn Mộc (3): cổ thư gọi là Xuyên Tâm Sát / Tặc Khấu, chủ mất mát tiền bạc, tiểu nhân đâm sau lưng, cãi vã hoặc va chạm kim khí.",
-        remedy: "Dùng hành Thủy thông quan (xanh dương/đen dịu, tiểu cảnh nước tĩnh sạch nếu hợp vị trí), kiểm tra kỹ khóa cửa và hợp đồng tài chính."
-      },
-      "3-8": {
-        name: "Tam Bát Tiên Thiên Mộc · Mộc Khắc Thổ",
-        han: "三八朋合",
-        tone: "warn",
-        elem: "Mộc khắc Thổ (hợp Hà Đồ Mộc)",
-        meaning: "Hà Đồ 3–8 đồng đạo Mộc nhưng bản chất Chấn Mộc khắc Cấn Thổ: khi đắc vận vẫn có danh lợi, nhưng sang Vận 9 cả 3 và 8 đều thất vận nên dễ bất lợi cho trẻ nhỏ (tay chân, tiêu hóa) hoặc chậm tiến độ công việc.",
-        remedy: "Thêm ánh sáng vàng ấm (Hỏa thông quan Mộc – Thổ) và giữ khu vực gọn gàng, tránh để vật nặng chèn lối đi."
-      },
-      "3-9": {
-        name: "Tam Cửu Mộc Hỏa Thông Minh · Văn Tài Rực Rỡ",
-        han: "木火通明",
-        tone: "good",
-        elem: "Mộc sinh Hỏa",
-        meaning: "Chấn Mộc (3) sinh Cửu Tử Hỏa (9): trong Vận 9 sao 9 đương vận nên tổ hợp 'Mộc Hỏa Thông Minh' phát huy rất đẹp, chủ tư duy nhanh nhạy, sáng tạo, danh tiếng lan rộng, rất hợp công nghệ – truyền thông – kinh doanh.",
-        remedy: "Kích hoạt bằng ánh sáng tốt, không gian mở, điểm xuyết cây xanh nhỏ gọn; tránh để bừa bộn kẻo sinh nóng nảy."
-      },
-      "4-4": {
-        name: "Song Tứ Lục · Văn Xương Tỷ Hòa",
-        han: "雙四同宮",
-        tone: "warn",
-        elem: "Mộc – Mộc tỷ hòa",
-        meaning: "Hai sao Tứ Lục (Văn Khúc) gặp nhau: nếu Loan Đầu thanh tú, sáng thoáng thì lợi cho học tập, nghệ thuật, thiết kế; nếu ẩm tối hoặc thất vận dễ sinh do dự, suy nghĩ lan man hoặc tình cảm thiếu ổn định.",
-        remedy: "Giữ sáng sủa, sạch sẽ, gọn gàng; phù hợp làm góc đọc sách hoặc làm việc sáng tạo."
-      },
-      "4-5": {
-        name: "Tứ Ngũ Mộc Khắc Thổ · Liêm Trinh Sát Động",
-        han: "四五剋戰",
-        tone: "bad",
-        elem: "Mộc khắc Thổ",
-        meaning: "Tốn Mộc (4) khắc Ngũ Hoàng (5): dễ gây bệnh về da, tiêu hóa, hô hấp hoặc thất thoát tài chính vì quyết định vội vàng, nhất là khi có ẩm mốc hoặc công trình khoan đục.",
-        remedy: "Giữ khô ráo, yên tĩnh, dùng hành Kim (trắng, kim loại gọn) tiết Ngũ Hoàng và không để chậu cây lớn ẩm ướt tại đây."
-      },
-      "4-6": {
-        name: "Tứ Lục Kim Khắc Mộc · Thất Vận Dễ Tranh Chấp",
-        han: "四六相剋",
-        tone: "warn",
-        elem: "Kim khắc Mộc",
-        meaning: "Càn Kim (6) khắc Tốn Mộc (4): dễ gây áp lực tinh thần, bất đồng giữa vợ chồng hoặc căng thẳng công việc; tuy nhiên người làm quản trị/kỹ thuật có kỷ luật vẫn có thể xoay chuyển nếu biết mềm mỏng.",
-        remedy: "Dùng hành Thủy thông quan (xanh dương nhạt, kính trong, ánh sáng dịu) để Kim sinh Thủy, Thủy sinh Mộc."
-      },
-      "4-7": {
-        name: "Tứ Thất Kim Khắc Mộc · Khẩu Thiệt Đào Hoa",
-        han: "四七相剋",
-        tone: "bad",
-        elem: "Kim khắc Mộc",
-        meaning: "Đoài Kim (7) khắc Tốn Mộc (4): chủ lời qua tiếng lại, dễ bị đàm tiếu, tổn thương tinh thần hoặc rắc rối tình cảm khi thất vận.",
-        remedy: "Dùng hành Thủy trung hòa (tông xanh biển/xám dịu), giữ không gian thanh tĩnh, tránh để vật sắc nhọn hoặc gương chiếu giường."
-      },
-      "4-8": {
-        name: "Tứ Bát Mộc Khắc Thổ · Tốn Khắc Cấn",
-        han: "四八相剋",
-        tone: "warn",
-        elem: "Mộc khắc Thổ",
-        meaning: "Tốn Mộc (4) khắc Cấn Thổ (8): sang Vận 9 sao 8 đã thoái khí nên dễ ảnh hưởng hệ tiêu hóa, xương khớp hoặc việc học của con nhỏ bị phân tâm.",
-        remedy: "Dùng đèn vàng ấm (Hỏa thông quan Mộc – Thổ) và bố trí không gian sáng thoáng, ngăn nắp."
-      },
-      "4-9": {
-        name: "Tứ Cửu Mộc Hỏa Thông Minh · Văn Chương Danh Vọng",
-        han: "木火通明",
-        tone: "good",
-        elem: "Mộc sinh Hỏa",
-        meaning: "Tốn Mộc (4) sinh Cửu Tử Hỏa (9): cực kỳ cát lợi trong Vận 9, chủ tài hoa, thi cử, truyền thông, thương hiệu cá nhân và hỷ sự gia đình.",
-        remedy: "Rất thích hợp làm phòng khách, phòng làm việc hoặc phòng học; giữ sáng ấm, thoáng khí và sạch đẹp."
-      },
-      "5-5": {
-        name: "Song Ngũ Hoàng · Đại Sát Trùng Phùng",
-        han: "雙五同宮",
-        tone: "bad",
-        elem: "Thổ – Thổ đại sát",
-        meaning: "Hai sao Ngũ Hoàng hội tụ: sát khí cực mạnh, đại kỵ mở cửa chính, đặt bếp, kê giường ngủ hay khoan đục sửa chữa; dễ phát sinh sự cố sức khỏe nghiêm trọng hoặc tổn thất lớn.",
-        remedy: "Ưu tiên dùng làm kho tĩnh/khu ít sinh hoạt; hóa giải bằng hành Kim mạnh (màu trắng/bạc, vật dụng kim loại khối tĩnh), tuyệt đối không dùng màu đỏ đậm hay ánh sáng gắt."
-      },
-      "5-6": {
-        name: "Ngũ Lục Thổ Sinh Kim · Sát Hóa Quyền Uy (Cẩn Trọng Đầu Cổ)",
-        han: "五六相生",
-        tone: "warn",
-        elem: "Thổ sinh Kim",
-        meaning: "Ngũ Hoàng Thổ (5) sinh Lục Bạch Kim (6): Lục Bạch tiết bớt sát khí của Ngũ Hoàng nên giảm hung, người làm quân đội/kỹ thuật/quản lý có thể gặp uy quyền; nhưng nếu Loan Đầu xấu vẫn dễ đau đầu, cứng cổ hoặc áp lực nặng.",
-        remedy: "Bổ sung nhẹ hành Kim sáng sạch và giữ yên tĩnh, tránh động thổ hay để vật sắc nhọn."
-      },
-      "5-7": {
-        name: "Ngũ Thất Thổ Sinh Kim · Khẩu Thiệt Hao Tài",
-        han: "五七相生",
-        tone: "bad",
-        elem: "Thổ sinh Kim (hung tinh tương phùng)",
-        meaning: "Ngũ Hoàng (5) sinh Thất Xích (7): sao xấu được nuôi thêm lực, mà Đoài (7) lại chủ miệng, nên dễ vướng bệnh đường miệng/hô hấp, ngộ độc thực phẩm, khẩu thiệt nặng hoặc hao tài vì tin nhầm người.",
-        remedy: "Giữ vệ sinh sạch sẽ (đặc biệt nếu gần bếp/phòng ăn), dùng yếu tố Thủy tĩnh sạch (màu xanh dương dịu) tiết Thất Xích và giữ không gian yên tĩnh."
-      },
-      "5-8": {
-        name: "Ngũ Bát Thổ Khí Trùng Điệp · Chậm Chạp Cố Tật",
-        han: "五八相疊",
-        tone: "bad",
-        elem: "Thổ – Thổ tỷ hòa",
-        meaning: "Vận 8 trước đây sao 8 chế ngự được sao 5, nhưng sang Vận 9 sao 8 đã thoái khí nên cặp 5–8 trở nên trì trệ, dễ gây bệnh xương khớp, dạ dày hoặc cản trở công việc nếu bị động khí.",
-        remedy: "Giữ tĩnh, thoáng sáng, hóa giải bằng hành Kim (trắng, xám bạc, kim loại gọn gàng)."
-      },
-      "5-9": {
-        name: "Tử Hoàng Độc Dược · Hỏa Sinh Ngũ Hoàng",
-        han: "紫黃毒藥",
-        tone: "bad",
-        elem: "Hỏa sinh Thổ",
-        meaning: "Cửu Tử Hỏa (9) đương vận lại sinh mạnh cho Ngũ Hoàng Thổ (5). Phi Tinh Phú gọi cặp này là 'Tử Hoàng độc dược' (Tử là sao 9, Hoàng là sao 5), gặp thêm sao 7 thì càng phải cẩn thận đồ ăn thức uống. Dễ kích phát bệnh mắt, tim mạch, huyết áp, nóng giận hoặc sự cố bất ngờ nếu cung này có bếp/cửa lớn.",
-        remedy: "Cần tiết Thổ bằng hành Kim (màu trắng, kim loại sáng, không gian mát thoáng), tránh thêm đèn đỏ/đồ trang trí rực lửa tại cung này."
-      },
-      "6-6": {
-        name: "Song Lục Bạch · Càn Kim Uy Nghiêm",
-        han: "雙六同宮",
-        tone: "warn",
-        elem: "Kim – Kim tỷ hòa",
-        meaning: "Hai sao Lục Bạch (Vũ Khúc) gặp nhau: chủ tính kỷ luật, quyền lực, di chuyển nhiều hoặc công việc kỹ thuật/tài chính; nhưng khi thất vận Kim quá cứng dễ gây cô độc, cứng nhắc hoặc đau đầu/xương khớp.",
-        remedy: "Làm mềm bằng yếu tố Thủy nhẹ (màu xanh dương dịu, ánh sáng ấm vừa) để Kim khí không quá sắc lạnh."
-      },
-      "6-7": {
-        name: "Giao Kiếm Sát · Nhị Kim Tương Chiến",
-        han: "交劍煞",
-        tone: "bad",
-        elem: "Kim – Kim tương chiến",
-        meaning: "Càn Kim (6) gặp Đoài Kim (7): cổ thư gọi là 'Giao Kiếm Sát', chủ va chạm gay gắt, tranh giành quyền lợi, mất trộm, tai nạn kim khí hoặc phẫu thuật nếu bị hình sát ngoài cửa kích ứng.",
-        remedy: "Hóa giải kinh điển bằng hành Thủy (Kim sinh Thủy để tiết sát): tông xanh dương/đen dịu, tiểu cảnh nước tĩnh sạch nếu hợp vị trí, giữ lối đi gọn gàng không để vật sắc nhọn."
-      },
-      "6-8": {
-        name: "Lục Bát Thổ Sinh Kim · Vũ Khúc Phú Quý",
-        han: "六八相生",
-        tone: "good",
-        elem: "Thổ sinh Kim",
-        meaning: "Cấn Thổ (8) sinh Càn Kim (6): là cặp Bạch Tinh tương sinh rất đẹp, chủ sự nghiệp vững chắc, tài chính ổn định, uy tín và quý nhân nâng đỡ. Vận 9 tuy không phải đương lệnh nhưng vẫn giữ cát tính bình hòa.",
-        remedy: "Giữ sạch thoáng, sáng sủa; phù hợp làm phòng làm việc, phòng khách hoặc khu vực lưu trữ tài sản."
-      },
-      "6-9": {
-        name: "Hỏa Thiêu Thiên Môn · Cửu Hỏa Khắc Lục Kim",
-        han: "火燒天門",
-        tone: "bad",
-        elem: "Hỏa khắc Kim",
-        meaning: "Cửu Tử Hỏa (9) khắc Càn Kim (6): cổ thư gọi là 'Hỏa Thiêu Thiên Môn', dễ ảnh hưởng người trụ cột (cha/chồng/lãnh đạo), gây đau đầu, huyết áp, hô hấp hoặc bất đồng thế hệ — đặc biệt đáng lưu ý trong Vận 9 khi Hỏa khí rất vượng.",
-        remedy: "Dùng hành Thổ để thông quan (Hỏa sinh Thổ, Thổ sinh Kim): tông màu vàng kem, be ấm, gốm sứ/đá tự nhiên; tránh đặt bếp nấu ngay cung này."
-      },
-      "7-7": {
-        name: "Song Thất Xích · Phá Quân Khẩu Thiệt",
-        han: "雙七同宮",
-        tone: "bad",
-        elem: "Kim – Kim tỷ hòa",
-        meaning: "Hai sao Thất Xích (thất vận) hội tụ: chủ tranh cãi, thị phi, tiểu nhân quấy phá, hao tài hoặc dễ gặp sự cố về răng miệng – hô hấp – kim khí.",
-        remedy: "Dùng hành Thủy tiết Kim (tông xanh dương dịu, giữ không gian êm dịu), cẩn trọng lời nói và kiểm soát an ninh."
-      },
-      "7-8": {
-        name: "Thất Bát Thổ Sinh Kim · Bình Hòa Tích Tụ",
-        han: "七八相生",
-        tone: "warn",
-        elem: "Thổ sinh Kim",
-        meaning: "Cấn Thổ (8) sinh Đoài Kim (7): có khả năng sinh tài qua giao tiếp, dịch vụ, nhưng vì Vận 9 cả 7 và 8 đều đã thoái khí nên cần tránh phô trương và giữ không gian gọn sạch để không sinh khẩu thiệt.",
-        remedy: "Giữ sạch thoáng, ánh sáng hài hòa; không nên đầu tư mạo hiểm dựa vào cung này trong Vận 9."
-      },
-      "7-9": {
-        name: "Hồi Lộc Chi Tai · Hỏa Khắc Đoài Kim",
-        han: "回祿之災",
-        tone: "bad",
-        elem: "Hỏa khắc Kim",
-        meaning: "Cửu Tử Hỏa (9) khắc Thất Xích Kim (7): cổ thư gọi là 'Hồi Lộc Chi Tai', cảnh báo nguy cơ chập điện, hỏa hoạn, nóng nảy, khẩu thiệt hoặc bệnh hô hấp – da liễu, nhất là trong Vận 9 khi sao 9 đang cực vượng.",
-        remedy: "Dùng hành Thổ thông quan (Hỏa sinh Thổ, Thổ sinh Kim — màu be/vàng đất, gốm sứ), kiểm tra kỹ dây điện/ổ cắm/thiết bị nhiệt tại cung này."
-      },
-      "8-8": {
-        name: "Song Bát Bạch · Thoái Khí Điền Sản",
-        han: "雙八同宮",
-        tone: "warn",
-        elem: "Thổ – Thổ tỷ hòa",
-        meaning: "Hai sao Bát Bạch tụ hội: vẫn là cát tinh ôn hòa chủ tích lũy, gia đạo êm ấm và đất đai, nhưng từ 2024 (Vận 9) sao 8 đã chuyển sang Thoái Khí nên tốc độ phát tài chậm lại so với Vận 8.",
-        remedy: "Giữ sáng thoáng, sạch sẽ, không chất đồ nặng ẩm mốc để duy trì sự ổn định dài lâu."
-      },
-      "8-9": {
-        name: "Bát Cửu Tương Phùng · Hôn Hỷ Điền Sản",
-        han: "八九相逢",
-        tone: "good",
-        elem: "Hỏa sinh Thổ",
-        meaning: "Cửu Tử Hỏa (9) đương vận sinh Bát Bạch Thổ (8): Tử Bạch Quyết ghi 'Bát phùng Tử diệu, hôn hỷ trùng lai' (八逢紫曜，婚喜重來), chủ tin vui gia đạo, kết hôn, sinh con, mua nhà đất và tài lộc bền vững trong Vận 9.",
-        remedy: "Rất tốt để đặt phòng khách, cửa chính hoặc phòng ngủ vợ chồng; giữ ánh sáng ấm áp, sạch đẹp và thông thoáng."
-      },
-      "9-9": {
-        name: "Song Cửu Đương Vận · Lưỡng Hỏa Huy Hoàng",
-        han: "雙九當運",
-        tone: "good",
-        elem: "Hỏa – Hỏa đương vận",
-        meaning: "Hai sao Cửu Tử cùng tụ trong Vận 9 (2024–43): khí vận rực rỡ nhất cho danh tiếng, sáng tạo, hỷ sự và bước ngoặt sự nghiệp. Tuy nhiên Hỏa quá mạnh dễ gây nóng nảy, mất ngủ hoặc khô mắt nếu không gian bí nóng.",
-        remedy: "Tận dụng làm không gian sinh hoạt chính/phòng khách; cân bằng bằng thông gió tự nhiên, ánh sáng dịu và điểm xuyết tông màu be/gỗ nhẹ (Thổ tiết Hỏa ôn hòa)."
-      }
-    };
 
     function getStarCombo(m, f, period = CURRENT_PERIOD) {
       const a = Math.min(m, f);
@@ -3764,88 +3138,6 @@
     // =========================================================================
     // 6D. v13.0 SƠ ĐỒ MẶT BẰNG SVG (TRƯỚC → SAU CẢI TẠO) CHO 8 CA ĐÔ THỊ VN
     // =========================================================================
-    const CASE_STUDY_PLATES = {
-      "case-01": {
-        src: "assets/case-01.webp",
-        badge: "Phối cảnh án lệ · Thân Đại (Thượng Hải)",
-        caption: "Mở lại khí khẩu chính hướng về sân rộng và dòng sông thoáng đãng giúp xoay cục, đón sinh khí thay vì nạp sát từ mặt sau bí gió."
-      },
-      "case-02": {
-        src: "assets/case-02.webp",
-        badge: "Phối cảnh án lệ · Nhà Giáp Sơn Canh Hướng",
-        caption: "Dựng tường đá đặc kết hợp hàng tre và cây tán cao ở mặt hông phương Ly để hóa giải Lộ Xung, bảo toàn sân trong yên tĩnh."
-      },
-      "case-03": {
-        src: "assets/case-03.webp",
-        badge: "Phối cảnh án lệ · Bưu cục Giao Kiếm Sát",
-        caption: "Tái cân bằng sảnh lớn bằng mái vòm gỗ dịu mắt, ánh sáng gián tiếp đều và chậu nước tĩnh trung tâm điều hòa trục khí xung đột."
-      },
-      "case-04": {
-        src: "assets/case-04.webp",
-        badge: "Phối cảnh án lệ · Hiệu chụp ảnh đường Kiến Thiết",
-        caption: "Minh họa ngoại cục thực tế: ống khói cao mảnh vươn thẳng ở hậu cảnh phía Tốn được làm dịu bằng tán cây xanh và mái hiên che mặt tiền."
-      },
-      "case-05": {
-        src: "assets/case-05.webp",
-        badge: "Phối cảnh án lệ · Nhà ông Hồ (1925)",
-        caption: "Che chắn đường đâm thẳng phía Nam bằng tường đá bình phong ngoài cổng, đồng thời bố trí cầu thang gỗ nép sát hông nhà thay vì xung thẳng cửa."
-      },
-      "case-06": {
-        src: "assets/case-06.webp",
-        badge: "Phối cảnh án lệ · Nhà Trịnh – Trần (Ma Cao, 1932)",
-        caption: "Kiến trúc hai tầng ven biển có hàng hiên vòm tầng trệt và ban công tầng trên lệch nhẹ góc nhìn: cần đo tách riêng hai độ số khi kiêm hướng."
-      },
-      "case-07": {
-        src: "assets/case-07.webp",
-        badge: "Phối cảnh án lệ · Gia đình Đường Sơn",
-        caption: "Nhà vệ sinh đặt gọn ở góc Tây Bắc (Tọa Hung): khô ráo, kín cửa, có cửa sổ thông gió trực tiếp ra ngoài giúp đè sát mà không ảnh hưởng sinh hoạt."
-      },
-      "case-08": {
-        src: "assets/case-08.webp",
-        badge: "Phối cảnh án lệ · Cửa hàng Mỹ Trân",
-        caption: "Hình khối kiến trúc hài hòa 3 yếu tố: cột gỗ và cây xanh (Mộc), mái ngói dốc (Hỏa), và nền đá vuông vững chãi (Thổ) mở rộng đón khách góc phố."
-      },
-      "case-13": {
-        src: "assets/case-13.webp",
-        badge: "Phối cảnh án lệ · Nhà ống thóp hậu vát xéo",
-        caption: "Vuông hóa không gian sống bằng cách biến dải xéo thành tủ âm tường, WC phụ và vườn sau thoáng sáng, giữ phòng khách – phòng ngủ vuông vức."
-      },
-      "case-14": {
-        src: "assets/case-14.webp",
-        badge: "Phối cảnh án lệ · Văn phòng khởi nghiệp Vận 9",
-        caption: "Giải phóng kho giấy bừa bộn ở góc Đông Bắc (9–9) để chuyển thành khu tiếp khách và bàn giám đốc đón ánh sáng tự nhiên dồi dào."
-      },
-      "case-15": {
-        src: "assets/case-15.webp",
-        badge: "Phối cảnh án lệ · Bàn thờ chung cư chuẩn tĩnh khí",
-        caption: "Dời bàn thờ rời khỏi vách WC và dầm xà sang tường đặc phẳng, trần gọn sạch và che nhẹ bằng vách lam gỗ thoáng tách phòng khách."
-      },
-      "case-16": {
-        src: "assets/case-16.webp",
-        badge: "Phối cảnh án lệ · Bếp chữ L & tách cửa WC tầng 1",
-        caption: "Bố trí bếp nấu – chậu rửa theo hệ tủ chữ L có khoảng đệm khô cạnh cửa sổ vườn sau, dựng tường đệm xoay khuất cửa WC khỏi tầm nhìn."
-      },
-      "case-09": {
-        src: "assets/case-09.webp",
-        badge: "Phối cảnh án lệ · Chung cư 2PN cửa đối thang máy",
-        caption: "Lập sảnh đệm huyền quan bằng vách lam gỗ thoáng, tủ giày thấp và cây lá to để chặn tầm nhìn từ hành lang và phá luồng gió xuyên ban công."
-      },
-      "case-10": {
-        src: "assets/case-10.webp",
-        badge: "Phối cảnh án lệ · Nhà ống 4×16m cầu thang & hậu trạch",
-        caption: "Che nhịp cầu thang bằng vách lam gỗ lùi sâu khỏi cửa chính, đồng thời mở sân vườn giếng trời phía sau giúp đối lưu gió suốt chiều dài nhà."
-      },
-      "case-11": {
-        src: "assets/case-11.webp",
-        badge: "Phối cảnh án lệ · Ban công hướng Tây chống nắng & 5–4",
-        caption: "Lắp hệ lam gỗ xoay kết hợp cây tán dày ngoài ban công và rèm hai lớp cản nhiệt bên trong, giữ phòng khách sáng dịu, mát mẻ buổi chiều."
-      },
-      "case-12": {
-        src: "assets/case-12.webp",
-        badge: "Phối cảnh án lệ · Nhà phố góc ngã ba Phản Cung",
-        caption: "Dựng tường đá uốn cong cùng hàng tre xanh nhiều lớp bao bọc góc mặt tiền hướng Đông, mở cổng gỗ lệch trục vào sân vườn yên tĩnh."
-      }
-    };
 
     function renderCaseStudyPlate(caseId) {
       const p = CASE_STUDY_PLATES[caseId];
@@ -3980,7 +3272,18 @@
         const safeCap = p.caption.replace(/"/g, '&quot;');
         const safeBadge = p.badge.replace(/"/g, '&quot;');
         return `
-          <figure class="chapter-hero-plate diag-zoomable" data-case-diag-plate="${type}" data-diag-title="${safeBadge}" data-diag-badge="Bản vẽ Án lệ · Kim đỏ B = Bắc" data-diag-caption="${safeCap}" style="margin: 10px 0 8px;">
+          <figure class="chapter-hero-plate diag-zoomable kd-ba-card is-slider" data-case-diag-plate="${type}" data-diag-title="${safeBadge}" data-diag-badge="Bản vẽ Án lệ · Kim đỏ B = Bắc" data-diag-caption="${safeCap}" style="margin: 10px 0 8px;">
+            <div class="kd-ba-stage" style="--ba-pos: 50%;">
+              <img src="${p.src}" alt="" loading="lazy" decoding="async" class="kd-ba-img kd-ba-img-after" onerror="this.closest('figure').style.display='none'" />
+              <span class="kd-ba-pill kd-ba-pill-after" aria-hidden="true">SAU · HÓA GIẢI</span>
+              <div class="kd-ba-clip">
+                <img src="${p.src}" alt="${safeCap}" loading="lazy" decoding="async" class="kd-ba-img kd-ba-img-before" />
+                <span class="kd-ba-pill kd-ba-pill-before" aria-hidden="true">TRƯỚC · LỖI</span>
+              </div>
+              ${northSvg('kd-ba-north', 'Mũi tên hướng Bắc')}
+              <input type="range" min="0" max="100" value="50" class="kd-ba-range" aria-label="Kéo so sánh sơ đồ Trước và Sau hóa giải" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" />
+              <div class="kd-ba-divider" aria-hidden="true"><span class="kd-ba-handle">‹ ›</span></div>
+            </div>
             <div class="chapter-hero-img-wrap">
               <img src="${p.src}" alt="${safeCap}" loading="lazy" decoding="async" class="chapter-hero-img" onerror="this.closest('figure').style.display='none'" />
               <span class="ba-tag ba-tag-before" aria-hidden="true">TRƯỚC</span>
@@ -3993,10 +3296,13 @@
                 <span class="chapter-hero-kicker">${p.badge} · Kim đỏ B = Bắc</span>
                 <figcaption class="chapter-hero-caption">${p.caption}</figcaption>
               </div>
-              <button type="button" class="diag-zoom-btn shrink-0" aria-label="Phóng lớn sơ đồ án lệ">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
-                <span>Phóng lớn</span>
-              </button>
+              <div class="kd-ba-actions">
+                <button type="button" class="kd-ba-mode-btn" aria-pressed="true" title="Xem toàn khung Trước &amp; Sau song song">Song song</button>
+                <button type="button" class="diag-zoom-btn shrink-0" aria-label="Phóng lớn sơ đồ án lệ">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+                  <span>Phóng lớn</span>
+                </button>
+              </div>
             </div>
           </figure>
         `;
@@ -4186,68 +3492,6 @@
       }
 ];
 
-    const VN_SCENARIO_PLATES = {
-      "vn-lo-xung": {
-        src: "assets/vn-01.webp",
-        badge: "Phối cảnh hóa giải · Kịch bản 1",
-        caption: "Hóa giải đường đâm thẳng: lập tường bồn đá trồng hàng tre đệm, đặt cổng gỗ lệch trục và tạo khoảng hiên đệm sâu che cửa chính."
-      },
-      "vn-nha-ong-bi": {
-        src: "assets/vn-02.webp",
-        badge: "Phối cảnh hóa giải · Kịch bản 2",
-        caption: "Nhà ống thông khí tự nhiên: mở giếng trời trung tâm kèm mái chớp hút gió, vườn cây tầng 1 và cầu thang hở bậc dẫn khí lên trên."
-      },
-      "vn-huong-tay": {
-        src: "assets/vn-03.webp",
-        badge: "Phối cảnh hóa giải · Kịch bản 3",
-        caption: "Chống nắng Tây 2 lớp: kết hợp tường gạch bông gió đất nung, hệ lam gỗ chắn nắng xoay và logia lùi sâu phủ cây xanh làm mát."
-      },
-      "vn-huong-nam-v9": {
-        src: "assets/vn-04.webp",
-        badge: "Phối cảnh hóa giải · Kịch bản 4",
-        caption: "Nhà hướng Nam Vận 9: mở cửa kính khung gỗ rộng ra sân Minh Đường thoáng sáng kết hợp mặt nước tĩnh điều hòa vi khí hậu."
-      },
-      "vn-thap-hon-duong": {
-        src: "assets/vn-05.webp",
-        badge: "Phối cảnh hóa giải · Kịch bản 5",
-        caption: "Nhà thấp hơn mặt đường: làm bậc chắn dốc kèm rãnh thu nước ngang trước hiên, nâng cốt sảnh đệm khô và sàn gỗ phòng khách."
-      },
-      "vn-tang-1-xe-dien": {
-        src: "assets/vn-06.webp",
-        badge: "Phối cảnh hóa giải · Kịch bản 6",
-        caption: "Tầng 1 để xe máy & xe điện an toàn: tách khu để xe bằng vách kính khung thép ngăn khói, lắp quạt thông gió cao và bình chữa cháy."
-      },
-      "vn-mien-bac-nom": {
-        src: "assets/vn-07.webp",
-        badge: "Phối cảnh hóa giải · Kịch bản 7",
-        caption: "Miền Bắc mùa nồm: đóng kín cửa kính gioăng kín, bật máy hút ẩm giữ sàn gỗ khô ráo và ưu tiên tường vôi thoáng khí."
-      },
-      "vn-cua-thang-may": {
-        src: "assets/vn-08.webp",
-        badge: "Phối cảnh hóa giải · Kịch bản 8",
-        caption: "Căn hộ cửa đối thang máy: tạo sảnh đệm huyền quan bằng vách lam gỗ thoáng kết hợp tủ giày thấp, giữ kín đáo cho phòng khách."
-      },
-      "vn-cua-ban-cong": {
-        src: "assets/vn-09.webp",
-        badge: "Phối cảnh hóa giải · Kịch bản 9",
-        caption: "Căn hộ cửa thông ban công: đặt tủ gỗ bo tròn kèm cây lá to giảm luồng gió thẳng, kết hợp rèm voan hai lớp lọc nắng ở cửa ban công."
-      },
-      "vn-studio-nha-tro": {
-        src: "assets/vn-10.webp",
-        badge: "Phối cảnh hóa giải · Kịch bản 10",
-        caption: "Studio 18–25 m²: dùng bình phong khung tre vải thoáng tách giường ngủ khỏi góc làm việc sáng cửa sổ và bếp gọn gần cửa vào."
-      },
-      "vn-ccmn-mot-thang": {
-        src: "assets/vn-11.webp",
-        badge: "Phối cảnh hóa giải · Kịch bản 11",
-        caption: "Chung cư mini một thang: tách khu để xe bằng cửa kính khung thép ngăn khói, mở giếng trời thoát khói đỉnh thang và bố trí thang thoát hiểm ngoài trời."
-      },
-      "vn-bep-wc-sat": {
-        src: "assets/vn-12.webp",
-        badge: "Phối cảnh hóa giải · Kịch bản 12",
-        caption: "Bếp và WC sát nhau: xoay bếp chữ L ra sát cửa sổ thoáng khí, dựng tường đệm đặc che tầm nhìn thẳng và giữ cửa WC đóng kín có thông gió."
-      }
-    };
 
     function renderVNScenarioPlate(id) {
       const p = VN_SCENARIO_PLATES[id];
@@ -4274,68 +3518,6 @@
     }
 
     // 12 Sơ đồ Mặt bằng / Mặt cắt cho 12 Kịch bản nhà Việt Nam (Gói A)
-    const VN_SCENARIO_DIAGRAM_PLATES = {
-      "vn-lo-xung": {
-        src: "assets/vndiag-01-lo-xung.webp",
-        badge: "Trước → Sau · Hóa Giải Lộ Xung Ngã Ba",
-        caption: "Trái (Trước): cửa chính mở thẳng trục đường đâm trực diện. Phải (Sau): dựng bồn gạch trồng tre tán dày chắn xung lực, nâng bậc đệm và dịch cổng gỗ lệch trục."
-      },
-      "vn-nha-ong-bi": {
-        src: "assets/vndiag-02-nha-ong-bi.webp",
-        badge: "Trước → Sau · Mở Sáng & Thông Gió Nhà Ống",
-        caption: "Trái (Trước): nhà ống 4 tầng kín mít, tối ẩm ở khu cầu thang giữa. Phải (Sau): mở giếng trời kính lấy sáng giữa nhà kèm cây xanh và ô thoát khí sau, thông thoáng mọi tầng."
-      },
-      "vn-huong-tay": {
-        src: "assets/vndiag-03-huong-tay.webp",
-        badge: "Trước → Sau · Chống Nóng Mặt Tiền Hướng Tây",
-        caption: "Trái (Trước): mảng kính lớn hướng Tây phơi nắng chiều gay gắt làm phòng nóng bức. Phải (Sau): bổ sung lô-gia sâu, lam gỗ che nắng đứng và mảng xanh ban công hạ nhiệt rõ rệt."
-      },
-      "vn-huong-nam-v9": {
-        src: "assets/vndiag-04-huong-nam-v9.webp",
-        badge: "Trước → Sau · Cân Bằng Nhà Hướng Nam Vận 9",
-        caption: "Trái (Trước): đặt hồ nước lớn ngay sân trước phương Nam (Chính Thần hạ thủy), sân sau bừa bộn. Phải (Sau): giữ sân Nam lát đá khô thoáng, dời hồ sen tĩnh ra vườn Bắc (Linh Thần)."
-      },
-      "vn-thap-hon-duong": {
-        src: "assets/vndiag-05-thap-hon-duong.webp",
-        badge: "Trước → Sau · Xử Lý Nền Nhà Thấp Hơn Mặt Đường",
-        caption: "Trái (Trước): nước mưa từ mặt đường cao tràn thẳng vào nền nhà trũng gây ẩm mốc. Phải (Sau): làm rãnh thu nước có song chắn trước cửa, nâng gờ bậc và cốt nền khô ráo."
-      },
-      "vn-tang-1-xe-dien": {
-        src: "assets/vndiag-06-tang-1-xe-dien.webp",
-        badge: "Trước → Sau · Tầng 1 Để & Sạc Xe Điện An Toàn PCCC",
-        caption: "Trái (Trước): sạc xe điện ngay dưới cầu thang hở kèm đồ dễ cháy chất quanh. Phải (Sau): tách riêng kho xe bằng vách ngăn cháy, lắp bình chữa cháy cạnh cửa và cửa thang kín khói."
-      },
-      "vn-mien-bac-nom": {
-        src: "assets/vndiag-07-mien-bac-nom.webp",
-        badge: "Trước → Sau · Kiểm Soát Nồm Ẩm Miền Bắc",
-        caption: "Trái (Trước): mở toang cửa khi trời nồm khiến hơi ẩm ngưng tụ ướt sũng nền gạch và tường. Phải (Sau): đóng kín cửa kính ngăn ẩm ngoài trời và chạy máy hút ẩm giữ sàn khô thoáng."
-      },
-      "vn-cua-thang-may": {
-        src: "assets/vndiag-08-cua-thang-may.webp",
-        badge: "Trước → Sau · Cửa Căn Hộ Đối Diện Thang Máy",
-        caption: "Trái (Trước): cửa thang máy mở thẳng tầm nhìn và tiếng ồn vào sofa phòng khách. Phải (Sau): dựng vách lam gỗ thoáng kết hợp tủ giày tạo khoảng đệm Huyền Quan kín đáo, êm dịu."
-      },
-      "vn-cua-ban-cong": {
-        src: "assets/vndiag-09-cua-ban-cong.webp",
-        badge: "Trước → Sau · Hóa Giải Cửa Chính Thông Ban Công",
-        caption: "Trái (Trước): cửa chính mở thẳng ra cửa kính ban công tạo luồng gió lùa xuyên tâm. Phải (Sau): đặt tủ thấp kèm vách lam gỗ thoáng tạo Huyền Quan và rèm voan làm dịu dòng khí."
-      },
-      "vn-studio-nha-tro": {
-        src: "assets/vndiag-10-studio-nha-tro.webp",
-        badge: "Trước → Sau · Tối Ưu Phòng Studio & Nhà Trọ Nhỏ",
-        caption: "Trái (Trước): giường kê đối thẳng cửa mở, sát khu bếp và đồ đạc phơi bừa bộn. Phải (Sau): tách góc ngủ tựa tường đặc sau kệ sách gỗ thoáng, dọn lối đi sạch và đặt bàn học gần cửa sổ."
-      },
-      "vn-ccmn-mot-thang": {
-        src: "assets/vndiag-11-ccmn-mot-thang.webp",
-        badge: "Trước → Sau · An Toàn PCCC Chung Cư Mini 1 Thang",
-        caption: "Trái (Trước): bãi xe tầng 1 thông thẳng thang bộ hở lên các tầng ngủ, ban công bịt chuồng cọp kín. Phải (Sau): ngăn cháy kho xe, lắp cửa ngăn khói từng tầng, mở ô thoát nạn ban công và sân thượng."
-      },
-      "vn-bep-wc-sat": {
-        src: "assets/vndiag-12-bep-wc-sat.webp",
-        badge: "Trước → Sau · Hóa Giải Bếp Nấu Sát Nhà Vệ Sinh",
-        caption: "Trái (Trước): bếp nấu đặt ngay cạnh cửa WC mở toang, bám khói dầu và thiếu thông gió. Phải (Sau): lắp máy hút mùi công suất đủ, dựng vách gỗ chắn và gắn tay co tự đóng kèm quạt hút cho WC."
-      }
-    };
 
     function renderVNScenarioDiagramPlate(id) {
       const p = VN_SCENARIO_DIAGRAM_PLATES[id];
@@ -5197,6 +4379,7 @@
 
     function closeAllSheets(restoreScroll = true) {
       if (typeof stopCompassSensor === "function") stopCompassSensor();
+      if (window.KhamDuUI31 && window.KhamDuUI31.closeGlobalSearch) window.KhamDuUI31.closeGlobalSearch(false);
       document.getElementById("sheet-backdrop").classList.remove("open");
       document.querySelectorAll(".ios-sheet").forEach(s => s.classList.remove("open"));
       if (restoreScroll) {
@@ -5205,208 +4388,6 @@
       }
     }
 
-    const GLOSSARY_PLATES = {
-      "tang-phong-tu-khi": {
-        src: "assets/gl-tang-phong.webp",
-        badge: "Minh họa thuật ngữ · Tàng Phong Tụ Khí",
-        caption: "Thế đất lý tưởng được đồi núi uốn cong che gió dữ sau lưng và hai bên, phía trước có dòng nước êm uốn lượn tụ khí."
-      },
-      "tu-linh": {
-        src: "assets/gl-tu-linh.webp",
-        badge: "Minh họa thuật ngữ · Tứ Linh (Tứ Tượng)",
-        caption: "Thế ghế bành tự nhiên: Huyền Vũ cao vững phía sau, Thanh Long bên trái nhỉnh hơn Bạch Hổ bên phải, trước mặt là Chu Tước minh đường thoáng đãng."
-      },
-      "minh-duong": {
-        src: "assets/gl-minh-duong.webp",
-        badge: "Minh họa thuật ngữ · Minh Đường",
-        caption: "Khoảng sân sáng, rộng và gọn gàng trước cửa chính giúp đón nắng gió hiền hòa, điều tiết nhịp khí trước khi vào nhà."
-      },
-      "am-duong": {
-        src: "assets/gl-am-duong.webp",
-        badge: "Minh họa thuật ngữ · Âm Dương",
-        caption: "Sự cân bằng động – tĩnh trong kiến trúc: hiên gỗ ngoài trời ngập nắng (Dương) chuyển tiếp hài hòa vào góc trà tĩnh dịu bóng râm (Âm)."
-      },
-      "ngu-hanh": {
-        src: "assets/gl-ngu-hanh.webp",
-        badge: "Minh họa thuật ngữ · Ngũ Hành Vật Liệu",
-        caption: "Năm thuộc tính vật liệu cơ bản: Mộc (gỗ), Hỏa (gạch nung & nến ấm), Thổ (đá vôi), Kim (đồng thau) và Thủy (nước tĩnh trong bát men ngọc)."
-      },
-      "la-kinh": {
-        src: "assets/gl-la-kinh.webp",
-        badge: "Minh họa thuật ngữ · La Kinh",
-        caption: "Sơ đồ kỹ thuật 3 vòng cốt lõi: Thiên Trì tâm kim (mũi đỏ chỉ Bắc từ 0°), Hậu Thiên Bát Quái (8 quẻ vẽ hào từ trong ra ngoài) và 24 Sơn Tam Nguyên Long."
-      },
-      "huyen-quan": {
-        src: "assets/gl-huyen-quan.webp",
-        badge: "Minh họa thuật ngữ · Huyền Quan",
-        caption: "Sảnh đệm giữa cửa chính và phòng khách dùng sàn đá thấp, ghế gỗ và vách lam thoáng để giảm xung khí trực diện và giữ riêng tư."
-      },
-      "tai-vi": {
-        src: "assets/gl-tai-vi.webp",
-        badge: "Minh họa thuật ngữ · Minh Tài Vị",
-        caption: "Góc chéo 45° yên tĩnh tựa hai tường đặc vững chãi: giữ gọn gàng, sạch sáng, bày đèn bàn ấm áp và cây lá tròn xanh tốt."
-      },
-      "thong-thuy-phu-bi": {
-        src: "assets/gl-thong-thuy.webp",
-        badge: "Minh họa thuật ngữ · Thông Thủy & Phủ Bì",
-        caption: "Luôn phân biệt rõ kích thước lọt lòng sử dụng (thông thủy bên trong khuôn) với kích thước phủ bì (tính cả nẹp gỗ ngoài) khi đo thước Lỗ Ban."
-      },
-      "phan-cung-sat": {
-        src: "assets/gl-phan-cung.webp",
-        badge: "Minh họa thuật ngữ · Phản Cung Sát",
-        caption: "Nhà nằm ở lưng ngoài khúc cua đường: lùi sân đệm, dựng tường đá uốn cong và trồng hàng tre dày nhiều lớp để chắn ồn và bụi giao thông."
-      },
-      "lo-xung-sat": {
-        src: "assets/ld-lo-xung.webp",
-        badge: "Sơ đồ minh họa · Lộ Xung Sát",
-        caption: "Đường đâm thẳng vào cửa chính gây ồn, bụi và đèn pha: ưu tiên tạo sảnh đệm, bồn cây hoặc bình phong giảm xung trước khi mở cửa."
-      },
-      "xuyen-duong-sat": {
-        src: "assets/ld-xuyen-duong.webp",
-        badge: "Sơ đồ minh họa · Xuyên Đường Sát",
-        caption: "Cửa chính thông thẳng cửa sau/ban công khiến luồng gió lùa nhanh: hóa giải bằng tủ thấp bo tròn, lam gỗ hoặc cây xanh điều tiết khí."
-      },
-      "xa-ngang-ap-dinh": {
-        src: "assets/ld-giuong-xa.webp",
-        badge: "Sơ đồ minh họa · Xà Ngang Áp Đỉnh",
-        caption: "Dầm ngang đè trực tiếp trên giường ngủ/bàn làm việc tạo áp lực thị giác: ưu tiên dịch chuyển vị trí hoặc đóng trần phẳng che dầm."
-      },
-      "guong-chieu-sat": {
-        src: "assets/ld-guong-giuong.webp",
-        badge: "Sơ đồ minh họa · Gương Chiếu Sát",
-        caption: "Gương soi phản chiếu trực tiếp giường ngủ dễ gây giật mình về đêm: chuyển sang mặt hông tủ hoặc cánh trong tủ áo."
-      },
-      "ban-tho-huong-tho": {
-        src: "assets/diag-13-ban-tho-kien-truc.webp",
-        badge: "Sơ đồ kiến trúc · Bàn Thờ & Hướng Thờ",
-        caption: "Bố trí bàn thờ tựa tường đặc tĩnh, tránh sát vách WC hoặc bếp, đảm bảo an toàn khói hương và thông gió nhẹ."
-      },
-      "bat-trach": {
-        src: "assets/diag-02-dong-tay-tu-trach.webp",
-        badge: "Sơ đồ thuật ngữ · Bát Trạch",
-        caption: "Đối chiếu Đông Tứ Trạch và Tây Tứ Trạch dựa trên Mệnh Quái từng thành viên để tham khảo phương hướng phụ trợ."
-      },
-      "duong-trach-tam-yeu": {
-        src: "assets/diag-08-mon-chu-tao.webp",
-        badge: "Sơ đồ thuật ngữ · Dương Trạch Tam Yếu",
-        caption: "Ba trọng điểm cốt lõi của nhà ở: Môn (cửa chính), Chủ (phòng ngủ chính) và Táo (khu bếp nấu)."
-      },
-      "gieng-troi": {
-        src: "assets/vn-02.webp",
-        badge: "Phối cảnh minh họa · Giếng Trời",
-        caption: "Giếng trời trung tâm kèm mái chớp hút gió giúp nhà ống sâu nhận ánh sáng tự nhiên và thoát khí nóng đối lưu."
-      },
-      "cau-thang-khi-dao": {
-        src: "assets/diag-16-gieng-troi-pccc.webp",
-        badge: "Sơ đồ kỹ thuật · Cầu Thang Khí Đạo",
-        caption: "Trục thang vừa dẫn luồng khí liên tầng vừa là tuyến thoát nạn quan trọng — luôn giữ thông thoáng và sáng rõ."
-      },
-      "hoa-giai-khong-dung-vat-pham": {
-        src: "assets/diag-17-hoa-giai-4-buoc.webp",
-        badge: "Quy trình 4 bước · Hóa Giải Không Dùng Vật Phẩm",
-        caption: "Ưu tiên điều chỉnh kiến trúc, ánh sáng, thông gió và công năng trước khi cân nhắc bất kỳ giải pháp trang trí nào."
-      },
-      "hoa-giai-thong-quan": {
-        src: "assets/diag-17-hoa-giai-4-buoc.webp",
-        badge: "Nguyên lý · Hóa Giải Thông Quan",
-        caption: "Dùng hành trung gian để giảm xung khắc giữa hai yếu tố không gian theo quy trình thẩm định 4 bước."
-      },
-      "huyen-khong-phi-tinh": {
-        src: "assets/tool-tinhban.webp",
-        badge: "Công cụ · Huyền Không Phi Tinh",
-        caption: "Lập tinh bàn cửu cung theo Vận nhập trạch và độ số 24 Sơn để đối chiếu cặp Sơn – Hướng và Lưu Niên."
-      },
-      "huyen-khong-dai-quai": {
-        src: "assets/vb-bagua.webp",
-        badge: "Sơ đồ gốc · Bát Quái & 24 Sơn",
-        caption: "Nền tảng 8 cung × 3 sơn (mỗi sơn 15°) giúp đối chiếu độ số la kinh trước khi học sâu các lớp quái nâng cao."
-      },
-      "huong-nha-toa-son": {
-        src: "assets/diag-12-huong-chung-cu.webp",
-        badge: "Sơ đồ thực địa · Tọa Sơn & Hướng Nhà",
-        caption: "Nguyên tắc xác định mặt đón khí (hướng) và phần tựa (tọa) cho nhà phố lẫn căn hộ chung cư trên cao."
-      },
-      "van-9": {
-        src: "assets/vn-04.webp",
-        badge: "Phối cảnh Vận 9 · 2024–2043",
-        caption: "Giai đoạn Hạ Nguyên Vận 9 (Hỏa – Ly): minh họa không gian hướng Nam thông thoáng kết hợp mặt nước tĩnh điều hòa vi khí hậu."
-      },
-      "van-chung-cu": {
-        src: "assets/diag-12-huong-chung-cu.webp",
-        badge: "Sơ đồ thực địa · Vận Chung Cư",
-        caption: "Phân tích hướng ban công, sảnh tầng và thời điểm nhận bàn giao/nhập trạch để tính Vận cho căn hộ."
-      },
-      "thuoc-lo-ban": {
-        src: "assets/diag-15-lo-ban.webp",
-        badge: "Sơ đồ thước · Thước Lỗ Ban",
-        caption: "Phân biệt rõ công dụng 3 loại thước (52.2 cm Thông thủy · 42.9 cm Dương trạch · 38.8 cm Âm phần) khi đo cửa và nội thất."
-      },
-      "thai-tue": {
-        src: "assets/diag-10-thanh-mon-thai-tue.webp",
-        badge: "Sơ đồ phương vị · Thái Tuế",
-        caption: "Đối chiếu phương vị Thái Tuế và Tam Sát hàng năm để tránh động thổ, khoan đục kéo dài không cần thiết."
-      },
-      "tam-sat": {
-        src: "assets/diag-10-thanh-mon-thai-tue.webp",
-        badge: "Sơ đồ phương vị · Tam Sát",
-        caption: "Khoanh vùng 3 sơn Tam Sát theo địa chi năm để quản lý rủi ro khi sửa chữa và khởi công."
-      },
-      "nom-am": {
-        src: "assets/vn-07.webp",
-        badge: "Vi khí hậu VN · Mùa Nồm Ẩm",
-        caption: "Đóng kín cửa gioăng cao su, dùng máy hút ẩm và chọn vật liệu thoáng khí giúp giảm đọng nước sàn nhà miền Bắc."
-      },
-      "duong-trach": {
-        src: "assets/diag-05-tu-linh-nha-pho.webp",
-        badge: "Sơ đồ thuật ngữ · Dương Trạch",
-        caption: "Ứng dụng bố cục Tứ Linh vào nhà ở hiện đại: tựa sau vững chắc, mở thoáng phía trước và cân đối hai bên."
-      },
-      "thien-tram-sat": {
-        src: "assets/diag-07-hinh-sat-do-thi.webp",
-        badge: "Hình sát đô thị · Thiên Trảm Sát",
-        caption: "Nhận diện khe hở hẹp giữa hai cao ốc gây gió luồn mạnh và cách che chắn bằng lam gió, cây xanh, kính cách âm."
-      },
-      "dai-khong-vong": {
-        src: "assets/diag-04-phan-kim.webp",
-        badge: "Kỹ thuật đo · Đại Không Vong",
-        caption: "Ranh giới giáp cung (giữa hai quái Hậu Thiên): tránh lấy độ số rơi đúng vạch phân cung vì khí dễ lẫn tạp."
-      },
-      "tieu-khong-vong": {
-        src: "assets/diag-04-phan-kim.webp",
-        badge: "Kỹ thuật đo · Tiểu Không Vong",
-        caption: "Ranh giới giữa hai sơn liền kề trong cùng một cung: cần đo lặp lại nhiều lần ở khoảng thoáng xa kim loại."
-      },
-      "xuat-quai-khong-vong": {
-        src: "assets/diag-04-phan-kim.webp",
-        badge: "Kỹ thuật đo · Xuất Quái Không Vong",
-        caption: "Sơ đồ phân kim giúp kiểm tra độ lệch ±1.5° ở ranh giới sơn/quái trước khi chốt tinh bàn."
-      },
-      "luu-nien-phi-tinh": {
-        src: "assets/diag-09-nha-huong-nam-v9.webp",
-        badge: "Huyền Không · Lưu Niên Phi Tinh",
-        caption: "Chồng lớp sao năm hiện hành lên tinh bàn gốc để nhận biết cung kích hoạt hoặc cần giữ yên trong năm."
-      },
-      "long-mach": {
-        src: "assets/diag-01-tang-phong.webp",
-        badge: "Loan Đầu · Long Mạch",
-        caption: "Hiểu đúng Long Mạch dưới góc độ địa hình, thoát nước và độ ổn định nền đất trước khi xây dựng."
-      },
-      "thuy-phap-duong-trach": {
-        src: "assets/diag-06-ba-tang-minh-duong.webp",
-        badge: "Sơ đồ · Thủy Pháp Dương Trạch",
-        caption: "Ứng dụng đường nước, sảnh thoáng và giao thông 3 tầng Minh Đường trong quy hoạch nhà phố hiện đại."
-      },
-      "thuy-tinh-ho-ca": {
-        src: "assets/vn-04.webp",
-        badge: "Ứng dụng · Mặt Nước Tĩnh",
-        caption: "Mặt nước êm, sạch đặt ở hướng đón gió trước sân giúp làm mát không khí và tăng chiều sâu Minh Đường."
-      },
-      "chinh-than-linh-than": {
-        src: "assets/diag-09-nha-huong-nam-v9.webp",
-        badge: "Huyền Không · Chính Thần & Linh Thần",
-        caption: "Nguyên lý phối hợp Sơn (đặc, tĩnh) và Thủy (thoáng, động) theo thời vận để giữ cân bằng nhà Vận 9."
-      }
-    };
 
     function renderGlossaryPlate(termKey) {
       const p = GLOSSARY_PLATES[termKey];
@@ -5501,7 +4482,6 @@
       document.getElementById("nav-bookmark-btn").classList.toggle("hidden", !isArticle);
       const zenNav = document.getElementById("nav-zen-btn");
       if (zenNav) zenNav.classList.toggle("hidden", !isArticle);
-      document.getElementById("read-progress-wrap").classList.add("hidden");
 
       if (isArticle) {
         const art = ARTICLES.find(a => a.id === state.articleId);
@@ -5733,6 +4713,36 @@
             </button>
           ` : ""}
 
+          <!-- Đợt 3: Lối tắt thực địa 1 chạm đưa lên ngay dưới Hero Card -->
+          <div class="kd-quick-tools-bar" aria-label="Công cụ thực địa nhanh">
+            <button type="button" class="kd-quick-tool-pill" data-kd-tool="compass">
+              <i data-lucide="compass" class="w-4 h-4 kd-qt-icon"></i>
+              <span>La Kinh</span>
+              <span class="kd-qt-badge">Đo độ</span>
+            </button>
+            <button type="button" class="kd-quick-tool-pill" data-kd-tool="fs">
+              <i data-lucide="sparkles" class="w-4 h-4 kd-qt-icon"></i>
+              <span>Tinh Bàn</span>
+              <span class="kd-qt-badge">24 Sơn</span>
+            </button>
+            <button type="button" class="kd-quick-tool-pill" data-kd-tool="audit">
+              <i data-lucide="file-text" class="w-4 h-4 kd-qt-icon"></i>
+              <span>Khám Nhà</span>
+              <span class="kd-qt-badge">PDF A4</span>
+            </button>
+            <button type="button" class="kd-quick-tool-pill" data-kd-tool="gallery">
+              <i data-lucide="images" class="w-4 h-4 kd-qt-icon"></i>
+              <span>145 Tranh</span>
+              <span class="kd-qt-badge">Bản vẽ</span>
+            </button>
+          </div>
+
+          <!-- Đợt 3: Ô lọc nhanh chương đặt ngay trên dải Học phần -->
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2" style="color: var(--text-tertiary);"></i>
+            <input id="read-search-input" type="search" value="${_esc(state.readSearch)}" placeholder="Lọc nhanh 21 chương…" class="w-full pl-10 pr-4 py-2 rounded-xl outline-none" style="background: var(--bg-surface); color: var(--text-primary); border: 0.5px solid var(--border-hairline);" />
+          </div>
+
           <!-- Đợt 2: Lớp 4 — Lọc học phần gọn (chạm vào là lọc ngay, để lộ Chương 01 trong fold đầu) -->
           <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             ${MODULES.map(m => {
@@ -5787,32 +4797,6 @@
             </div>
           `}
 
-          <!-- Tìm nhanh chương + Lối tắt thực địa (đặt gọn dưới danh sách, giữ fold đầu tinh gọn) -->
-          <div class="pt-2 space-y-3">
-            <div class="relative">
-              <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2" style="color: var(--text-tertiary);"></i>
-              <input id="read-search-input" type="search" value="${_esc(state.readSearch)}" placeholder="Lọc nhanh tên chương…" class="w-full pl-10 pr-4 py-2.5 rounded-xl outline-none" style="background: var(--bg-surface); color: var(--text-primary); border: 0.5px solid var(--border-hairline);" />
-            </div>
-            <div class="text-[11.5px] font-bold uppercase tracking-wider px-1" style="color: var(--text-tertiary);">Lối tắt thực địa</div>
-            <div class="kd-quick-tools-bar" aria-label="Công cụ thực địa nhanh">
-              <button type="button" class="kd-quick-tool-pill" data-kd-tool="compass">
-                <span>La Kinh</span>
-                <span class="kd-qt-badge">Đo độ</span>
-              </button>
-              <button type="button" class="kd-quick-tool-pill" data-kd-tool="fs">
-                <span>Tinh Bàn</span>
-                <span class="kd-qt-badge">24 Sơn</span>
-              </button>
-              <button type="button" class="kd-quick-tool-pill" data-kd-tool="audit">
-                <span>Khám Nhà</span>
-                <span class="kd-qt-badge">PDF A4</span>
-              </button>
-              <button type="button" class="kd-quick-tool-pill" data-kd-tool="gallery">
-                <span>145 Tranh</span>
-                <span class="kd-qt-badge">Bản vẽ</span>
-              </button>
-            </div>
-          </div>
           `}
         </div>
       `;
@@ -5918,7 +4902,7 @@
             ${art.sections.map((sec, sIdx) => `
               <section id="art-sec-${sIdx}" class="mb-2" style="scroll-margin-top: 74px;">
                 <h3>${sec.heading}</h3>
-                ${sec.paragraphs.map((p, pIdx) => `<p>${parseTerms(p)}</p>${sec.table && sec.table.after === pIdx ? renderLessonTable(sec.table.key) : ""}${sec.diagram && sec.diagram.after === pIdx ? renderLessonDiagram(sec.diagram.key) : ""}`).join("")}
+                ${sec.paragraphs.map((p, pIdx) => `<p${sIdx === 0 && pIdx === 0 && !(/^(\s*<|\s*\{\{)/.test(p)) ? ' class="kd-dropcap"' : ""}>${parseTerms(p)}</p>${sec.table && sec.table.after === pIdx ? renderLessonTable(sec.table.key) : ""}${sec.diagram && sec.diagram.after === pIdx ? renderLessonDiagram(sec.diagram.key) : ""}`).join("")}
                 ${sec.callout ? `<aside class="editorial-callout"><strong style="color: var(--accent);">Ghi nhớ nhanh:</strong> ${parseTerms(sec.callout)}</aside>` : ""}
                 ${buildCitationHTML(sec.citation, `${art.id}-s${sIdx}`)}
               </section>
@@ -6923,7 +5907,7 @@
                     <button type="button" class="tn-day-pick py-1.5 px-0.5 rounded-xl text-center transition-all active:scale-95" data-day="${dr.d}" style="background: ${bg}; color: ${fg}; border: ${isSel ? "1.5px solid var(--accent)" : dr.rating === "ok" ? "1px solid var(--accent-mid)" : "0.5px solid var(--border-hairline)"};">
                       <div class="text-[13px] font-bold leading-tight">${dr.d}</div>
                       ${lunShort ? `<div class="text-[9.5px] font-semibold leading-tight" style="color: ${isSel ? "rgba(255,255,255,0.9)" : (lunMark ? "var(--gold)" : "var(--text-tertiary)")};">${lunShort}</div>` : ""}
-                      <div class="text-[8.5px] font-semibold opacity-80 truncate">${dr.truc.name}</div>
+                      <div class="tn-truc-lbl">${dr.truc.name}</div>
                     </button>
                   `;
                 }).join("")}
@@ -7122,7 +6106,7 @@
               const matchedHome = profiles.find(p => Number(p.deg) === Number(state.fsDeg) && Number(p.period) === Number(state.fsPeriod));
               if (!profiles.length) return "";
               return `
-                <select id="quick-load-home-select" class="px-3 py-1.5 rounded-full font-medium border outline-none shrink-0 truncate" style="background: var(--bg-subtle); border-color: var(--border-hairline); color: var(--text-primary); max-width: 172px; text-overflow: ellipsis;" aria-label="Đổi nhanh Hồ sơ Nhà">
+                <select id="quick-load-home-select" class="px-3 py-1.5 rounded-full font-medium border outline-none shrink-0 truncate" style="background: var(--bg-subtle); border-color: var(--border-hairline); color: var(--text-primary); max-width: min(260px, 56vw); text-overflow: ellipsis;" aria-label="Đổi nhanh Hồ sơ Nhà">
                   <option value="">Đổi hồ sơ nhà…</option>
                   ${profiles.map(p => `<option value="${p.id}" ${matchedHome && matchedHome.id === p.id ? "selected" : ""}>${_esc(p.name)}</option>`).join("")}
                 </select>
@@ -8191,7 +7175,7 @@
                 ${state.confirmResetStep ? "Chạm thêm 1 lần nữa để xác nhận xóa toàn bộ" : "Đặt lại dữ liệu ứng dụng"}
               </button>
             </div>
-            <p class="text-center text-[11.5px] pt-1" style="color: var(--text-tertiary);">Kham Dư v31.5 · Kiểm định toàn diện (${ARTICLES.length} Chương · ${Object.values(CHAPTER_QUIZZES).reduce((s, q) => s + q.length, 0)} Quiz · ${Object.keys(GLOSSARY).length} Thuật ngữ · 47 Flashcards) · 100% Offline</p>
+            <p class="text-center text-[11.5px] pt-1" style="color: var(--text-tertiary);">Kham Dư v31.6 · Kiểm định toàn diện (${ARTICLES.length} Chương · ${Object.values(CHAPTER_QUIZZES).reduce((s, q) => s + q.length, 0)} Quiz · ${Object.keys(GLOSSARY).length} Thuật ngữ · 47 Flashcards) · 100% Offline</p>
           </div>
         `;
       }
@@ -8902,7 +7886,7 @@
       function buildBackupJSON() {
         return JSON.stringify({
           app: "Kham Du - Phong Thuy Chinh Tong",
-          version: "31.5",
+          version: "31.6",
           exportedAt: new Date().toISOString(),
           data: state
         }, null, 2);
@@ -9756,6 +8740,7 @@
     }
 
     function openSpotlight() {
+      if (window.KhamDuUI31 && typeof window.KhamDuUI31.openGlobalSearch === "function") { window.KhamDuUI31.openGlobalSearch(); return; }
       openSheet("spotlight-sheet");
       renderSpotlightResults();
       setTimeout(() => {
@@ -9836,10 +8821,6 @@
       if (e.key === "Escape") {
         if (document.querySelector(".ios-sheet.open")) window._kdEscClosedSheetAt = Date.now();
         closeAllSheets();
-      }
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        openSpotlight();
       }
     });
 
@@ -10432,15 +9413,18 @@
       return `
         <div class="space-y-4 text-[13.5px] leading-relaxed" style="color: #111827;">
           <!-- Report Header Banner -->
-          <div class="report-section p-4 rounded-2xl" style="background: #F8FAF9; border: 1px solid #D1E7DD;">
-            <div class="flex items-start justify-between gap-2 flex-wrap">
-              <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider" style="color: #0F766E;">BÁO CÁO KHẢO SÁT PHONG THỦY CHÍNH TÔNG · KHAM DƯ</div>
-                <h2 class="text-[20px] font-bold mt-1" style="color: #0F172A;">${d.houseName}</h2>
-                <div class="text-[12.5px] mt-0.5" style="color: #475569;">${d.houseTypeLabel} · Nhập trạch ${d.moveInYear} · Ngày lập báo cáo: ${d.todayStr}</div>
+          <div class="report-section p-4 rounded-2xl" style="background: #FCFBF7; border: 1px solid #DDD6C7; border-top: 3px double #0F6A56;">
+            <div class="flex items-start justify-between gap-3 flex-wrap">
+              <div class="flex items-start gap-3">
+                <span class="kd-a4-seal" aria-hidden="true">堪</span>
+                <div>
+                  <div class="text-[10.5px] font-bold uppercase tracking-wider" style="color: #0F6A56;">BÁO CÁO KHẢO SÁT PHONG THỦY CHÍNH TÔNG · KHAM DƯ</div>
+                  <h2 class="font-editorial text-[22px] font-bold mt-0.5" style="color: #1C1A17;">${_esc(d.houseName)}</h2>
+                  <div class="text-[12.5px] mt-0.5" style="color: #524D45;">${d.houseTypeLabel} · Nhập trạch ${d.moveInYear} · Ngày lập: ${d.todayStr}</div>
+                </div>
               </div>
               <div class="text-right">
-                <span class="inline-block px-2.5 py-1 rounded-full text-[11.5px] font-bold" style="background: #0F766E; color: #FFFFFF;">Vận ${d.period} · ${chart.usedTheQuai ? "Thế Quái" : "Hạ Quái"}</span>
+                <span class="inline-block px-2.5 py-1 rounded-full text-[11.5px] font-bold" style="background: #0F6A56; color: #FFFFFF;">Vận ${d.period} · ${chart.usedTheQuai ? "Thế Quái" : "Hạ Quái"}</span>
               </div>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 pt-3 border-t text-[12px]" style="border-color: #CBD5E1;">
@@ -10560,7 +9544,7 @@
           <!-- Section 4: Ghi chú thực địa & Nguồn đối chiếu -->
           <div class="report-section p-4 rounded-2xl space-y-2" style="background: #F8FAFC; border: 1px solid #E2E8F0;">
             <h3 class="text-[14.5px] font-bold" style="color: #0F172A;">4. Ghi chú thực địa &amp; Cơ sở học thuật</h3>
-            ${d.note ? `<p class="text-[13px] m-0 whitespace-pre-line" style="color: #1E293B;">${d.note}</p>` : `<p class="text-[12.5px] m-0 italic" style="color: #64748B;">Chưa có ghi chú thực địa riêng cho ngôi nhà này.</p>`}
+            ${d.note ? `<p class="text-[13px] m-0 whitespace-pre-line" style="color: #1E293B;">${_esc(d.note)}</p>` : `<p class="text-[12.5px] m-0 italic" style="color: #64748B;">Chưa có ghi chú thực địa riêng cho ngôi nhà này.</p>`}
             <div class="text-[11.5px] pt-2 border-t" style="border-color: #CBD5E1; color: #64748B;">
               Cơ sở đối chiếu: <em>Táng Thư</em> (Quách Phác), <em>Dương Trạch Tam Yếu</em> (1786), <em>Bát Trạch Minh Cảnh</em> (1790), <em>Thẩm Thị Huyền Không Học</em> (Thẩm Trúc Nhưng) &amp; Kho tài liệu đối chiếu Kham Dư. Ưu tiên nguyên tắc kiến trúc, thông gió, chiếu sáng và an toàn sinh hoạt trước mọi biện pháp hóa giải.
             </div>
@@ -10593,7 +9577,7 @@
         const d = window._lastReportPayload;
         if (!d) return;
         const inner = renderSurveyReportInnerHTML(d);
-        const standalone = `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Báo cáo Phong Thủy - ${d.houseName}</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#111827;background:#fff;line-height:1.55}h2,h3{margin:0 0 6px}ol{padding-left:20px}.grid{display:grid;gap:8px}.grid-cols-3{grid-template-columns:repeat(3,1fr)}.grid-cols-2{grid-template-columns:repeat(2,1fr)}.grid-cols-4{grid-template-columns:repeat(4,1fr)}.flex{display:flex}.items-center{align-items:center}.items-start{align-items:flex-start}.items-baseline{align-items:baseline}.justify-between{justify-content:space-between}.flex-wrap{flex-wrap:wrap}.gap-1{gap:4px}.gap-1\.5{gap:6px}.gap-2{gap:8px}.gap-2\.5{gap:10px}.space-y-4>*+*{margin-top:16px}.space-y-3>*+*{margin-top:12px}.space-y-2\.5>*+*{margin-top:10px}.space-y-2>*+*{margin-top:8px}.space-y-1\.5>*+*{margin-top:6px}.p-4{padding:16px}.p-2\.5{padding:10px}.px-2{padding-left:8px;padding-right:8px}.px-2\.5{padding-left:10px;padding-right:10px}.py-0\.5{padding-top:2px;padding-bottom:2px}.py-1{padding-top:4px;padding-bottom:4px}.pt-1{padding-top:4px}.pt-2{padding-top:8px}.pt-3{padding-top:12px}.mt-0\.5{margin-top:2px}.mt-1{margin-top:4px}.mt-3{margin-top:12px}.mb-1{margin-bottom:4px}.m-0{margin:0}.rounded-2xl{border-radius:14px}.rounded-xl{border-radius:10px}.rounded-full{border-radius:9999px}.rounded{border-radius:6px}.border-t{border-top:1px solid #cbd5e1}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.text-right{text-align:right}.uppercase{text-transform:uppercase}.report-section{break-inside:avoid;page-break-inside:avoid}@media print{body{margin:0;padding:8mm}}</style></head><body>${inner}</body></html>`;
+        const standalone = `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Báo cáo Phong Thủy - ${d.houseName}</title><style>@page{size:A4 portrait;margin:12mm 14mm}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#1C1A17;background:#FCFBF7;line-height:1.55}h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0 0 6px}.kd-a4-seal{width:38px;height:38px;border-radius:6px;border:2px solid #B23A2E;color:#B23A2E;background:rgba(178,58,46,0.06);font-family:serif;font-size:21px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}ol{padding-left:20px}.grid{display:grid;gap:8px}.grid-cols-3{grid-template-columns:repeat(3,1fr)}.grid-cols-2{grid-template-columns:repeat(2,1fr)}.grid-cols-4{grid-template-columns:repeat(4,1fr)}.flex{display:flex}.items-center{align-items:center}.items-start{align-items:flex-start}.items-baseline{align-items:baseline}.justify-between{justify-content:space-between}.flex-wrap{flex-wrap:wrap}.gap-1{gap:4px}.gap-1\.5{gap:6px}.gap-2{gap:8px}.gap-2\.5{gap:10px}.space-y-4>*+*{margin-top:16px}.space-y-3>*+*{margin-top:12px}.space-y-2\.5>*+*{margin-top:10px}.space-y-2>*+*{margin-top:8px}.space-y-1\.5>*+*{margin-top:6px}.p-4{padding:16px}.p-2\.5{padding:10px}.px-2{padding-left:8px;padding-right:8px}.px-2\.5{padding-left:10px;padding-right:10px}.py-0\.5{padding-top:2px;padding-bottom:2px}.py-1{padding-top:4px;padding-bottom:4px}.pt-1{padding-top:4px}.pt-2{padding-top:8px}.pt-3{padding-top:12px}.mt-0\.5{margin-top:2px}.mt-1{margin-top:4px}.mt-3{margin-top:12px}.mb-1{margin-bottom:4px}.m-0{margin:0}.rounded-2xl{border-radius:14px}.rounded-xl{border-radius:10px}.rounded-full{border-radius:9999px}.rounded{border-radius:6px}.border-t{border-top:1px solid #cbd5e1}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.text-right{text-align:right}.uppercase{text-transform:uppercase}.report-section{break-inside:avoid;page-break-inside:avoid}@media print{body{margin:0;padding:8mm}}</style></head><body>${inner}</body></html>`;
         const blob = new Blob([standalone], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -11776,58 +10760,6 @@
       "guong-giuong": `<svg viewBox="0 0 64 48" aria-hidden="true"><rect x="8" y="12" width="28" height="24" rx="2" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.4"/><line x1="52" y1="10" x2="52" y2="38" stroke="var(--bad)" stroke-width="2.6"/><line x1="50" y1="24" x2="38" y2="24" stroke="var(--bad)" stroke-width="1.4" stroke-dasharray="3 2"/><polygon points="36,24 41,21 41,27" fill="var(--bad)"/></svg>`,
       "ban-tho-wc": `<svg viewBox="0 0 64 48" aria-hidden="true"><rect x="8" y="8" width="22" height="32" rx="2" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.2"/><rect x="30" y="8" width="26" height="32" rx="2" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.4"/><rect x="32" y="16" width="12" height="16" rx="1.5" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.2"/></svg>`
     };
-    const AUDIT_LOAN_DAU_PLATES = {
-      "xuyen-duong": {
-        src: "assets/ld-xuyen-duong.webp",
-        badge: "Lỗi 01 · Xuyên Đường Sát",
-        caption: "Cửa chính nhìn thẳng ra ban công hoặc cửa hậu tạo luồng gió lùa xuyên nhà, khiến sinh khí không kịp tụ lại tại Minh Đường nội thất."
-      },
-      "lo-xung": {
-        src: "assets/ld-lo-xung.webp",
-        badge: "Lỗi 02 · Lộ Xung Sát",
-        caption: "Trục đường hoặc ngõ thẳng đâm trực diện vào cửa chính ở cuối ngã ba chữ T, mang theo luồng gió mạnh, ánh đèn pha và bụi ồn áp sát mặt tiền."
-      },
-      "minh-duong-toi": {
-        src: "assets/ld-minh-duong-toi.webp",
-        badge: "Lỗi 03 · Minh Đường Tối & Chật",
-        caption: "Khoảng đệm trước cửa chính bị tủ giày, đồ đạc bừa bộn và tường chắn làm tối hẹp, cản trở ánh sáng tự nhiên và lối nạp khí vào nhà."
-      },
-      "nang-on-tay": {
-        src: "assets/ld-nang-on-tay.webp",
-        badge: "Lỗi 04 · Mặt Tiền Tây Nắng Gắt",
-        caption: "Mặt tiền kính mở thẳng hướng Tây không có lam gỗ hay ban công sâu che chắn, khiến bức xạ nhiệt chiều gắt và tiếng ồn đường phố dội thẳng vào phòng."
-      },
-      "nha-ong-bi": {
-        src: "assets/ld-nha-ong-bi.webp",
-        badge: "Lỗi 05 · Nhà Ống Bí Khí",
-        caption: "Nhà ống chiều sâu lớn, ba mặt tường kín không có giếng trời hay cửa thoáng sau, tạo vùng khí tù ẩm tối kéo dài giữa thân nhà."
-      },
-      "wc-doi-cua": {
-        src: "assets/ld-wc-doi-cua.webp",
-        badge: "Lỗi 06 · WC Đối Cửa Chính / Phòng Ăn",
-        caption: "Cửa nhà vệ sinh mở thẳng trục với cửa chính hoặc khu ăn uống, dễ làm uế khí và ẩm mùi thoát trực tiếp vào không gian sinh hoạt chung."
-      },
-      "bep-xung": {
-        src: "assets/ld-bep-xung.webp",
-        badge: "Lỗi 07 · Bếp Xung Thủy – Hỏa & WC",
-        caption: "Bếp nấu kẹp sát giữa chậu rửa và tủ lạnh, lại mở gần cửa nhà vệ sinh, gây bất tiện thao tác, ẩm nóng xung khắc và ảnh hưởng vệ sinh thực phẩm."
-      },
-      "giuong-xa": {
-        src: "assets/ld-giuong-xa.webp",
-        badge: "Lỗi 08 · Giường Dưới Xà Ngang & Thiếu Điểm Tựa",
-        caption: "Dầm bê tông lớn vắt ngang phía trên giường ngủ trong khi đầu giường tựa vào mảng kính cửa sổ thay vì tường đặc, gây cảm giác đè nén và bất an."
-      },
-      "guong-giuong": {
-        src: "assets/ld-guong-giuong.webp",
-        badge: "Lỗi 09 · Gương Soi Chiếu Thẳng Giường Ngủ",
-        caption: "Tấm gương lớn đặt đối diện trực tiếp cuối giường phản chiếu toàn bộ vùng ngủ và ánh sáng ngoài cửa, dễ gây giật mình và rối loạn giấc ngủ ban đêm."
-      },
-      "ban-tho-wc": {
-        src: "assets/ld-ban-tho-wc.webp",
-        badge: "Lỗi 10 · Bàn Thờ Tựa Lưng Tường Nhà Vệ Sinh",
-        caption: "Bàn thờ kê áp sát bức tường ngăn mỏng dùng chung với đường ống cấp thoát nước và bồn cầu phía sau, làm mất sự trang nghiêm và dễ thấm ẩm lâu dài."
-      }
-    };
 
     function renderAuditLoanDauPlate(issueId) {
       const p = AUDIT_LOAN_DAU_PLATES[issueId];
@@ -12367,28 +11299,6 @@
       openSheet("visual-basics-sheet");
     }
 
-    const VISUAL_BASICS_PLATES = {
-      "elem": {
-        src: "assets/vb-elem.webp",
-        badge: "Nhập Môn · Ngũ Hành Trong Vật Liệu Kiến Trúc",
-        caption: "Năm hành Mộc – Hỏa – Thổ – Kim – Thủy hiện diện trực tiếp qua vật liệu, ánh sáng và chất cảm không gian: gỗ tre, gạch nung, đất gốm, kim loại đá và mặt nước tĩnh."
-      },
-      "bagua": {
-        src: "assets/vb-bagua.webp",
-        badge: "Nhập Môn · Bát Quái & 24 Sơn Trên La Kinh",
-        caption: "Đối chiếu 8 phương vị Bát Quái và 24 Sơn trên bản vẽ địa hình tổng thể để xác định chính xác tọa hướng ngôi nhà theo chuẩn Bắc từ."
-      },
-      "star": {
-        src: "assets/vb-star.webp",
-        badge: "Nhập Môn · Cửu Cung & Đọc Tinh Bàn Huyền Không",
-        caption: "Chia mặt bằng thành 9 cung xoay quanh Trung Cung sáng thoáng để đọc cặp Sơn Tinh (nhân đinh, sức khỏe) và Hướng Tinh (tài lộc, sinh khí) theo từng phòng."
-      },
-      "compare": {
-        src: "assets/hc-compare.webp",
-        badge: "So Sánh 2 Phương Án · Quy Tắc 70 / 20 / 10",
-        caption: "Đặt hai lựa chọn nhà ở cạnh nhau trên cùng hệ quy chiếu khách quan: 70% Loan Đầu nắng gió, 20% công năng mặt bằng và 10% Lý Khí trước khi quyết định mua hoặc thuê."
-      }
-    };
 
     function renderVisualBasicsPlate(key) {
       const p = VISUAL_BASICS_PLATES[key];
@@ -12672,31 +11582,6 @@
     // =========================================================================
     let lbState = { fullVb: "", splitVbs: null, zoom: 100 };
 
-    const LIGHTBOX_ANNOTATIONS = {
-      "case-10.webp": [
-        { x: 20, y: 74, label: "Sảnh xe & cửa đệm" },
-        { x: 35, y: 76, label: "Phòng khách (Nội)" },
-        { x: 48, y: 54, label: "Cầu thang nan thoáng" },
-        { x: 64, y: 74, label: "Bếp & bàn ăn" },
-        { x: 84, y: 54, label: "Giếng trời & cây xanh" },
-        { x: 50, y: 24, label: "Tầng mái thông gió" }
-      ],
-      "vndiag-01-lo-xung.webp": [
-        { x: 26, y: 70, label: "Trước: Cửa trực xung" },
-        { x: 70, y: 55, label: "Sau: Tre + tường đệm" },
-        { x: 79, y: 69, label: "Cổng lệch trục" }
-      ],
-      "gl-la-kinh.webp": [
-        { x: 67, y: 50, label: "Thiên Trì (tâm kim 0°)" },
-        { x: 67, y: 36, label: "8 quẻ Hậu Thiên" },
-        { x: 67, y: 17, label: "24 Sơn (15°/sơn)" }
-      ],
-      "vb-bagua.webp": [
-        { x: 30, y: 50, label: "Kim đỏ Bắc từ (0°)" },
-        { x: 30, y: 34, label: "Khảm · Nhâm–Tý–Quý" },
-        { x: 69, y: 36, label: "Bảng 8 cung × 3 sơn" }
-      ]
-    };
 
     function openDiagramLightbox(containerEl) {
       if (!containerEl) return;
@@ -12730,7 +11615,7 @@
         cloneImg.className = "w-full h-auto block select-none";
         cloneImg.draggable = false;
         stageWrap.appendChild(cloneImg);
-        containerEl.querySelectorAll(".ba-tag, .case-north-badge").forEach((ov) => {
+        containerEl.querySelectorAll(".chapter-hero-img-wrap .ba-tag, .chapter-hero-img-wrap .case-north-badge").forEach((ov) => {
           stageWrap.appendChild(ov.cloneNode(true));
         });
         const imgKey = String(srcImg.getAttribute("src") || srcImg.src || "").split("?")[0].split("/").pop();
@@ -12777,7 +11662,7 @@
       }
       const rawBtn = document.getElementById("lb-raw-paper-btn");
       if (rawBtn) {
-        const showRaw = !srcSvg && document.body.getAttribute("data-theme") === "dark";
+        const _curTh = document.body.getAttribute("data-theme"); const showRaw = !srcSvg && (_curTh === "dark" || _curTh === "oled");
         rawBtn.style.display = showRaw ? "inline-flex" : "none";
         rawBtn.setAttribute("aria-pressed", "false");
         rawBtn.classList.remove("active");
@@ -12785,15 +11670,16 @@
       }
       const splitAttr = containerEl.getAttribute("data-split-vb");
       lbState.splitVbs = splitAttr ? splitAttr.split("|") : null;
+      lbState.isRasterBA = !srcSvg && !!containerEl.querySelector(".ba-tag-before") && !!containerEl.querySelector(".ba-tag-after");
       lbState.zoom = 100;
 
-      titleEl.textContent = containerEl.getAttribute("data-diag-title") || srcSvg.getAttribute("aria-label") || "Bản vẽ kỹ thuật";
+      titleEl.textContent = containerEl.getAttribute("data-diag-title") || (srcSvg && srcSvg.getAttribute("aria-label")) || "Bản vẽ kỹ thuật";
       badgeEl.textContent = containerEl.getAttribute("data-diag-badge") || "Sơ đồ kiến trúc";
       const cap = containerEl.getAttribute("data-diag-caption") || "";
       capEl.textContent = cap;
       capEl.style.display = cap ? "block" : "none";
 
-      if (lbState.splitVbs && lbState.splitVbs.length === 2) {
+      if ((lbState.splitVbs && lbState.splitVbs.length === 2) || lbState.isRasterBA) {
         splitSeg.style.display = "inline-flex";
         splitSeg.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.lbSplit === "both"));
       } else {
@@ -12951,11 +11837,15 @@ function closeDiagramLightbox() {
         return;
       }
       const splitBtn = e.target.closest("#lb-split-seg button");
-      if (splitBtn && lbState.splitVbs) {
+      if (splitBtn && (lbState.splitVbs || lbState.isRasterBA)) {
         const mode = splitBtn.dataset.lbSplit;
-        const svg = document.querySelector("#lb-canvas svg");
-        if (svg) {
-          svg.setAttribute("viewBox", mode === "before" ? lbState.splitVbs[0] : mode === "after" ? lbState.splitVbs[1] : lbState.fullVb);
+        if (lbState.isRasterBA && window.KhamDuBA) {
+          window.KhamDuBA.applyLightboxSplit(mode);
+        } else if (lbState.splitVbs) {
+          const svg = document.querySelector("#lb-canvas svg");
+          if (svg) {
+            svg.setAttribute("viewBox", mode === "before" ? lbState.splitVbs[0] : mode === "after" ? lbState.splitVbs[1] : lbState.fullVb);
+          }
         }
         document.querySelectorAll("#lb-split-seg button").forEach(b => b.classList.toggle("active", b === splitBtn));
         return;
@@ -13351,14 +12241,17 @@ function closeDiagramLightbox() {
       const issuesList = sum.activeIssues || [];
 
       sheet.innerHTML = `
-        <div class="flex items-start justify-between gap-3 pb-3 border-b" style="border-color: var(--border);">
-          <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent);">KHAM DƯ · PHIẾU KHẢO SÁT NHÀ Ở THỰC ĐỊA</div>
-            <h1 class="font-editorial text-[22px] font-bold mt-0.5">${auditWiz.name}</h1>
-            <div class="text-[12.5px] mt-0.5" style="color: var(--text-secondary);">Ngày lập: ${todayStr} · Vận ${auditWiz.period} · Hướng ${auditWiz.deg}° (${sum.chart.sitting.name} Tọa – ${sum.chart.facing.name} Hướng)</div>
+        <div class="kd-a4-masthead">
+          <div class="flex items-start gap-3 min-w-0">
+            <span class="kd-a4-seal" aria-hidden="true">堪</span>
+            <div class="min-w-0">
+              <div class="text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--accent);">KHAM DƯ · PHIẾU KHẢO SÁT NHÀ Ở THỰC ĐỊA</div>
+              <h1 class="font-editorial text-[22px] font-bold mt-0.5" style="color: var(--text-primary);">${_esc(auditWiz.name)}</h1>
+              <div class="text-[12.5px] mt-0.5" style="color: var(--text-secondary);">Ngày lập: ${todayStr} · Vận ${auditWiz.period} · Hướng ${auditWiz.deg}° (${sum.chart.sitting.name} Tọa – ${sum.chart.facing.name} Hướng)</div>
+            </div>
           </div>
           <div class="text-right shrink-0">
-            <div class="tnum text-[28px] font-extrabold leading-none" style="color: ${sum.grade.color};">${sum.total}<span class="text-[13px] font-semibold">/100</span></div>
+            <div class="tnum text-[31px] font-extrabold leading-none" style="color: ${sum.grade.color};">${sum.total}<span class="text-[13px] font-semibold">/100</span></div>
             <div class="text-[11px] font-bold mt-1" style="color: ${sum.grade.color};">${sum.grade.label}</div>
           </div>
         </div>
@@ -13367,19 +12260,22 @@ function closeDiagramLightbox() {
           <div class="p-2.5 rounded-xl border" style="background: var(--bg-subtle); border-color: var(--border-hairline);">
             <div class="text-[10.5px] font-bold uppercase" style="color: var(--text-tertiary);">Loan Đầu (70%)</div>
             <div class="tnum text-[18px] font-extrabold mt-0.5" style="color: var(--accent);">${sum.loanScore}/70</div>
+            <div class="kd-a4-bar-track"><div class="kd-a4-bar-fill" style="width:${Math.round(Math.min(100, (sum.loanScore / 70) * 100))}%; background:#0F6A56;"></div></div>
           </div>
           <div class="p-2.5 rounded-xl border" style="background: var(--bg-subtle); border-color: var(--border-hairline);">
             <div class="text-[10.5px] font-bold uppercase" style="color: var(--text-tertiary);">Huyền Không (20%)</div>
             <div class="tnum text-[18px] font-extrabold mt-0.5" style="color: var(--accent);">${sum.hkScore}/20</div>
+            <div class="kd-a4-bar-track"><div class="kd-a4-bar-fill" style="width:${Math.round(Math.min(100, (sum.hkScore / 20) * 100))}%; background:#8C5F19;"></div></div>
           </div>
           <div class="p-2.5 rounded-xl border" style="background: var(--bg-subtle); border-color: var(--border-hairline);">
             <div class="text-[10.5px] font-bold uppercase" style="color: var(--text-tertiary);">Bát Trạch (10%)</div>
             <div class="tnum text-[18px] font-extrabold mt-0.5" style="color: ${sum.btIsGood ? "var(--good)" : "var(--warn)"};">${sum.btScore}/10 · ${sum.btStarName}</div>
+            <div class="kd-a4-bar-track"><div class="kd-a4-bar-fill" style="width:${Math.round(Math.min(100, (sum.btScore / 10) * 100))}%; background:${sum.btIsGood ? "#0F6A56" : "#B23A2E"};"></div></div>
           </div>
         </div>
 
         <div class="space-y-1.5">
-          <div class="text-[12px] font-bold uppercase tracking-wider" style="color: var(--accent);">1. Các lỗi Loan Đầu đã ghi nhận (${issuesList.length} lỗi)</div>
+          <div class="kd-a4-sec-title">1. Các lỗi Loan Đầu đã ghi nhận (${issuesList.length} lỗi)</div>
           ${issuesList.length ? `
             <ul class="space-y-1 text-[12.5px] pl-4 list-disc" style="color: var(--text-primary);">
               ${issuesList.map(i => `<li><strong>${i.shortLabel || i.group}:</strong> ${i.label}</li>`).join("")}
@@ -13388,7 +12284,7 @@ function closeDiagramLightbox() {
         </div>
 
         <div class="space-y-2 pt-2 border-t" style="border-color: var(--border-hairline);">
-          <div class="text-[12px] font-bold uppercase tracking-wider" style="color: var(--accent);">2. Kế hoạch Hành động Kiến trúc Lớp 1 (Ưu tiên từ 0 đồng)</div>
+          <div class="kd-a4-sec-title">2. Kế hoạch Hành động Kiến trúc Lớp 1 (Ưu tiên từ 0 đồng)</div>
           ${issuesList.length ? issuesList.map(i => {
             const plate = (typeof AUDIT_LOAN_DAU_PLATES !== "undefined" && AUDIT_LOAN_DAU_PLATES[i.id]) || null;
             return `
@@ -13405,17 +12301,17 @@ function closeDiagramLightbox() {
         </div>
 
         <div class="pr-issue-card space-y-1.5 pt-2 border-t" style="border-color: var(--border-hairline);">
-          <div class="text-[12px] font-bold uppercase tracking-wider" style="color: var(--accent);">3. Tóm tắt Tinh Bàn Huyền Không &amp; Bát Trạch</div>
+          <div class="kd-a4-sec-title">3. Tóm tắt Tinh Bàn Huyền Không &amp; Bát Trạch</div>
           <div class="p-2.5 rounded-lg border text-[12px] space-y-1" style="border-color: var(--border-hairline); background: var(--bg-subtle);">
             <div><strong>• Cách cục Vận ${auditWiz.period}:</strong> ${sum.chart.pattern} (Tọa ${sum.chart.sitting.name} – Hướng ${sum.chart.facing.name} ${auditWiz.deg}°)</div>
-            <div><strong>• Cung Tài khí:</strong> ${sum.wealth ? sum.wealth.dir : "Đang cập nhật"} ${sum.wealthIsQuiet ? "(trùng Ngũ Hoàng năm nay — giữ yên trước)" : "(ưu tiên sáng thoáng)"} · <strong>Cung Đinh khí:</strong> ${sum.health ? sum.health.dir : "Đang cập nhật"}</div>
+            <div><strong>• Cung Tài khí:</strong> ${sum.wealth ? describeNow(sum.wealth, "Hướng Tinh") : "Đang cập nhật"} ${sum.wealthIsQuiet ? "(trùng Ngũ Hoàng năm nay — giữ yên trước)" : "(ưu tiên sáng thoáng)"} · <strong>Cung Đinh khí:</strong> ${sum.health ? describeNow(sum.health, "Sơn Tinh") : "Đang cập nhật"}</div>
             <div><strong>• Bát Trạch (${sum.quai ? sum.quai.name : "Gia chủ"}):</strong> Hướng ${sum.facingDir} ứng sao <strong>${sum.btStarName}</strong> (${sum.btIsGood ? "Cát" : "Hung — hóa giải bằng bố trí nội thất, ưu tiên Loan Đầu"})</div>
             ${sum.quietPalace ? `<div><strong>• Ngũ Hoàng năm ${sum.annualYr}:</strong> Cung ${sum.quietPalace} — giữ yên tĩnh, tránh khoan đục lớn.</div>` : ""}
           </div>
         </div>
 
         <div class="pt-2 border-t text-[11px] flex items-center justify-between" style="border-color: var(--border-hairline); color: var(--text-tertiary);">
-          <span>Nguồn quy ước: Kham Dư v31.5 (70% Loan Đầu · 20% Huyền Không · 10% Bát Trạch)</span>
+          <span>Nguồn quy ước: Kham Dư v31.6 (70% Loan Đầu · 20% Huyền Không · 10% Bát Trạch)</span>
           <span>100% Offline · Không dùng vật phẩm mê tín</span>
         </div>
       `;
@@ -13492,16 +12388,9 @@ function closeDiagramLightbox() {
     // =========================================================================
     // v28.22: THƯ VIỆN 145 TRANH KIẾN TRÚC · VUỐT LIGHTBOX · CHIA SẺ BÁO CÁO
     // =========================================================================
-    const ART_GALLERY_CATALOG = [{"src": "assets/case-01.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Thân Đại (Thượng Hải)", "caption": "Mở lại khí khẩu chính hướng về sân rộng và dòng sông thoáng đãng giúp xoay cục, đón sinh khí thay vì nạp sát từ mặt sau bí gió.", "isBeforeAfter": false}, {"src": "assets/case-02.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Nhà Giáp Sơn Canh Hướng", "caption": "Dựng tường đá đặc kết hợp hàng tre và cây tán cao ở mặt hông phương Ly để hóa giải Lộ Xung, bảo toàn sân trong yên tĩnh.", "isBeforeAfter": false}, {"src": "assets/case-03.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Bưu cục Giao Kiếm Sát", "caption": "Tái cân bằng sảnh lớn bằng mái vòm gỗ dịu mắt, ánh sáng gián tiếp đều và chậu nước tĩnh trung tâm điều hòa trục khí xung đột.", "isBeforeAfter": false}, {"src": "assets/case-04.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Hiệu chụp ảnh đường Kiến Thiết", "caption": "Minh họa ngoại cục thực tế: ống khói cao mảnh vươn thẳng ở hậu cảnh phía Tốn được làm dịu bằng tán cây xanh và mái hiên che mặt tiền.", "isBeforeAfter": false}, {"src": "assets/case-05.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Nhà ông Hồ (1925)", "caption": "Che chắn đường đâm thẳng phía Nam bằng tường đá bình phong ngoài cổng, đồng thời bố trí cầu thang gỗ nép sát hông nhà thay vì xung thẳng cửa.", "isBeforeAfter": false}, {"src": "assets/case-06.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Nhà Trịnh – Trần (Ma Cao, 1932)", "caption": "Kiến trúc hai tầng ven biển có hàng hiên vòm tầng trệt và ban công tầng trên lệch nhẹ góc nhìn: cần đo tách riêng hai độ số khi kiêm hướng.", "isBeforeAfter": false}, {"src": "assets/case-07.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Gia đình Đường Sơn", "caption": "Nhà vệ sinh đặt gọn ở góc Tây Bắc (Tọa Hung): khô ráo, kín cửa, có cửa sổ thông gió trực tiếp ra ngoài giúp đè sát mà không ảnh hưởng sinh hoạt.", "isBeforeAfter": false}, {"src": "assets/case-08.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Cửa hàng Mỹ Trân", "caption": "Hình khối kiến trúc hài hòa 3 yếu tố: cột gỗ và cây xanh (Mộc), mái ngói dốc (Hỏa), và nền đá vuông vững chãi (Thổ) mở rộng đón khách góc phố.", "isBeforeAfter": false}, {"src": "assets/case-09.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Chung cư 2PN cửa đối thang máy", "caption": "Lập sảnh đệm huyền quan bằng vách lam gỗ thoáng, tủ giày thấp và cây lá to để chặn tầm nhìn từ hành lang và phá luồng gió xuyên ban công.", "isBeforeAfter": false}, {"src": "assets/case-10.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Nhà ống 4×16m cầu thang & hậu trạch", "caption": "Che nhịp cầu thang bằng vách lam gỗ lùi sâu khỏi cửa chính, đồng thời mở sân vườn giếng trời phía sau giúp đối lưu gió suốt chiều dài nhà.", "isBeforeAfter": false}, {"src": "assets/case-11.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Ban công hướng Tây chống nắng & 5–4", "caption": "Lắp hệ lam gỗ xoay kết hợp cây tán dày ngoài ban công và rèm hai lớp cản nhiệt bên trong, giữ phòng khách sáng dịu, mát mẻ buổi chiều.", "isBeforeAfter": false}, {"src": "assets/case-12.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Nhà phố góc ngã ba Phản Cung", "caption": "Dựng tường đá uốn cong cùng hàng tre xanh nhiều lớp bao bọc góc mặt tiền hướng Đông, mở cổng gỗ lệch trục vào sân vườn yên tĩnh.", "isBeforeAfter": false}, {"src": "assets/case-13.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Nhà ống thóp hậu vát xéo", "caption": "Vuông hóa không gian sống bằng cách biến dải xéo thành tủ âm tường, WC phụ và vườn sau thoáng sáng, giữ phòng khách – phòng ngủ vuông vức.", "isBeforeAfter": false}, {"src": "assets/case-14.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Văn phòng khởi nghiệp Vận 9", "caption": "Giải phóng kho giấy bừa bộn ở góc Đông Bắc (9–9) để chuyển thành khu tiếp khách và bàn giám đốc đón ánh sáng tự nhiên dồi dào.", "isBeforeAfter": false}, {"src": "assets/case-15.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Bàn thờ chung cư chuẩn tĩnh khí", "caption": "Dời bàn thờ rời khỏi vách WC và dầm xà sang tường đặc phẳng, trần gọn sạch và che nhẹ bằng vách lam gỗ thoáng tách phòng khách.", "isBeforeAfter": false}, {"src": "assets/case-16.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Bếp chữ L & tách cửa WC tầng 1", "caption": "Bố trí bếp nấu – chậu rửa theo hệ tủ chữ L có khoảng đệm khô cạnh cửa sổ vườn sau, dựng tường đệm xoay khuất cửa WC khỏi tầm nhìn.", "isBeforeAfter": false}, {"src": "assets/casediag-01-classic-thandai.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 01 · Thần Đài — Đối chiếu Trước → Sau", "caption": "Trước: Nhà cũ Cấn→Khôn mở khí khẩu Đoài bị gió lùa xung khắc · Sau: Dời sang nhà Canh→Giáp bố cục hình bình cổ gọn cổ, tụ khí êm bên trong.", "isBeforeAfter": true}, {"src": "assets/casediag-02-classic-loxung.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 02 · Lộ Xung hông Nam — Đối chiếu Trước → Sau", "caption": "Trước: Nhà Giáp→Canh mặt tiền hướng Tây bị đường thẳng đâm thẳng hông phương Ly (Nam) · Sau: Xây tường chắn kiên cố kết hợp hàng cây đệm hóa giải xung lực.", "isBeforeAfter": true}, {"src": "assets/casediag-03-classic-ongkhoi.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 03 · Ống khói Đông Nam — Đối chiếu Trước → Sau", "caption": "Trước: Ống khói nhà sau áp sát góc Đông Nam (3–7, V5) gây bức xạ nhiệt và nguy cơ hỏa hoạn · Sau: Dựng vách cách nhiệt chống cháy, tạo khe thoáng và thỏa thuận dời ống xả.", "isBeforeAfter": true}, {"src": "assets/casediag-04-classic-cauthang-dan.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 04 · Cầu thang phương Dần — Đối chiếu Trước → Sau", "caption": "Trước: Đường đâm thẳng cửa Nam, cầu thang góc Dần đổ thẳng ra cửa chính · Sau: Đổi hướng 3 bậc cuối lệch 90°, thêm vách lam Huyền Quan và cặp chậu cây đệm trước cửa.", "isBeforeAfter": true}, {"src": "assets/casediag-05-apt-xuyenduong.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 05 · Căn hộ Xuyên Đường — Đối chiếu Trước → Sau", "caption": "Trước: Cửa chính đối diện sảnh thang máy, gió thổi thẳng một mạch ra ban công gây Xuyên Đường · Sau: Đặt vách lam Huyền Quan đổi dòng khí uốn lượn êm ái quanh phòng khách.", "isBeforeAfter": true}, {"src": "assets/casediag-06-tube-stair.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 06 · Nhà ống cầu thang giữa — Đối chiếu Trước → Sau", "caption": "Trước: Cầu thang đặt giữa nhà đối diện cửa chính, hậu trạch bí tối thiếu đối lưu · Sau: Ép thang sát tường bên, thêm vách đệm cửa và mở giếng trời cuối nhà hút gió tự nhiên.", "isBeforeAfter": true}, {"src": "assets/casediag-07-west-heat.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 07 · Phòng ngủ nắng Tây — Đối chiếu Trước → Sau", "caption": "Trước: Nắng Tây chiếu gắt trực tiếp vào tường và đầu giường gây tích nhiệt khó ngủ · Sau: Dán phim cách nhiệt kèm rèm dày chắn Tây, dời giường sang tường Đông mát tĩnh.", "isBeforeAfter": true}, {"src": "assets/casediag-08-phancung.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 08 · Đường Phản Cung — Đối chiếu Trước → Sau", "caption": "Trước: Cửa chính đặt ngay đỉnh lồi đường cong Phản Cung hứng trọn xung lực xe cộ · Sau: Trồng hàng cây đệm kết hợp tường thấp bo cong đỉnh cung và dời cổng lệch sang góc kín gió.", "isBeforeAfter": true}, {"src": "assets/casediag-09-thophau.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 09 · Nhà đất thóp hậu — Đối chiếu Trước → Sau", "caption": "Trước: Đất hình thang thóp hậu khiến phòng méo góc, kê đồ chật hẹp · Sau: Vuông hóa không gian sinh hoạt 90°, dùng tủ âm tường lấp góc vát và mở giếng trời cuối nhà.", "isBeforeAfter": true}, {"src": "assets/casediag-10-office-23.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 10 · Văn phòng Đấu Ngưu Sát — Đối chiếu Trước → Sau", "caption": "Trước: Phòng họp đặt cung Tây (V2–LN3) dễ tranh cãi, còn cung Đông Bắc vượng khí (9–9) bị làm kho giấy · Sau: Chuyển khu Tây thành góc tĩnh đèn ấm, dời phòng họp chính sang Đông Bắc thoáng sáng.", "isBeforeAfter": true}, {"src": "assets/casediag-11-altar-wc.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 11 · Ban thờ áp tường WC — Đối chiếu Trước → Sau", "caption": "Trước: Ban thờ tựa trực tiếp vách nhà vệ sinh ẩm thấp và nằm dưới dầm ngang · Sau: Dời ban thờ sang mảng tường sạch vững chắc góc trên phải, ngăn cách hoàn toàn với khu ướt và dầm.", "isBeforeAfter": true}, {"src": "assets/casediag-12-kitchen-wc.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 12 · Bếp xung cửa WC — Đối chiếu Trước → Sau", "caption": "Trước: Cửa nhà vệ sinh mở thẳng vào bếp nấu và chậu rửa đặt quá sát bếp · Sau: Dời bếp sang nhánh tường phải lệch trục cửa WC, thêm tủ đệm chắn cửa và nới rộng khoảng sơ chế giữa bếp – chậu.", "isBeforeAfter": true}, {"src": "assets/casediag-13-classic-buucuc.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 13 · Bưu cục Đông Bắc (6–7) — Đối chiếu Trước → Sau", "caption": "Trước: Quầy tiền đặt góc khuất Đông Bắc (6–7) nhiều điểm mù an ninh, dễ sơ hở thất thoát · Sau: Đóng khung quầy kính an toàn, mở thoáng tầm nhìn từ sảnh chính và phân luồng xếp hàng rõ ràng.", "isBeforeAfter": true}, {"src": "assets/casediag-14-classic-trinhtran.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 14 · Nhà Trịnh Trấn đo độ chuẩn — Đối chiếu Trước → Sau", "caption": "Trước: Tầng 2 Tây Bắc êm ấm nhưng góc Đông Nam tầng 1 bị ép sát ngõ hẹp, dễ đo lệch kiêm hướng · Sau: Chỉnh khoảng lùi sân thoáng ngoài trời để đo độ chuẩn xác và cân bằng sinh khí cả hai tầng.", "isBeforeAfter": true}, {"src": "assets/casediag-15-classic-duongson.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 15 · Nhà Đường Sơn (WC Tây Bắc) — Đối chiếu Trước → Sau", "caption": "Trước: WC đặt cung Tây Bắc (Nhị Hắc V7) ẩm bí, dễ gây hoang mang theo tin đồn máy móc · Sau: Giữ WC tọa hung nhưng lắp quạt hút, giữ khô sạch kín cửa và ưu tiên phòng khách – phòng học thoáng sáng.", "isBeforeAfter": true}, {"src": "assets/casediag-16-classic-mytran.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 16 · Mỹ Trân & Mộ họ Tôn — Đối chiếu Trước → Sau", "caption": "Trước: Thế núi sắc nhọn kèm sơn đầu lấp ló phía sau (Thám Đầu Sơn) khiến cát hung xen kẽ · Sau: Khảo sát đồng bộ Loan Đầu – Lý Khí: thế đồi tròn ôm bọc tả hữu, thủy uốn êm trước Minh Đường thoáng rộng.", "isBeforeAfter": true}, {"src": "assets/ch-01.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 01", "caption": "Tàng Phong Đắc Thủy: lưng tựa lũy tre chắn gió bấc, hiên mở rộng đón gió nồm mát qua mặt nước tĩnh.", "isBeforeAfter": false}, {"src": "assets/ch-02.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 02", "caption": "Tứ Linh đô thị: hai nhà hai bên che chở cân đối (Thanh Long – Bạch Hổ), sau có điểm tựa xanh, trước mở đường thoáng.", "isBeforeAfter": false}, {"src": "assets/ch-03.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 03", "caption": "Tam tầng Minh Đường: trục nhìn nối liền phòng khách (Nội) → hiên sảnh (Trung) → sân vườn sáng nắng (Ngoại).", "isBeforeAfter": false}, {"src": "assets/ch-04.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 04", "caption": "Hóa giải Lộ Xung đô thị: tường đá thấp, tán cây xanh làm vùng đệm và cổng gỗ dịch lệch khỏi trục đường đâm.", "isBeforeAfter": false}, {"src": "assets/ch-05.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 05", "caption": "Dương Trạch Tam Yếu: trục liên kết hài hòa giữa Cửa chính (Môn), Phòng ngủ tựa tường vững (Chủ) và Gian bếp sáng sạch (Táo).", "isBeforeAfter": false}, {"src": "assets/ch-06.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 06", "caption": "Bát Trạch phương vị: phân chia mặt bằng theo 8 cung chuẩn xác trên bản vẽ trước khi đối chiếu Đông – Tây Tứ Mệnh.", "isBeforeAfter": false}, {"src": "assets/ch-07.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 07", "caption": "Hóa giải Mệnh–Trạch bất phối: giữ nguyên ngôi nhà sáng thoáng, chỉ xoay đầu giường tựa tường đặc và bố trí góc làm việc theo cung cát.", "isBeforeAfter": false}, {"src": "assets/ch-08.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 08", "caption": "Tam Nguyên Cửu Vận & Lạc Thư: kết hợp không gian Cửu Cung (3×3) với chu kỳ thời gian 180 năm để luận vượng suy của ngôi nhà.", "isBeforeAfter": false}, {"src": "assets/ch-09.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 09", "caption": "Đo 24 Sơn & Phân Kim: đặt la bàn cân bằng, song song chuẩn xác với ngưỡng cửa gỗ và cách xa khung sắt nhiễu từ.", "isBeforeAfter": false}, {"src": "assets/ch-10.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 10", "caption": "Nhà hướng Nam trong Vận 9: giữ mặt tiền Nam (Chính Thần) khô ráo sáng sủa, mở thoáng sân sau Bắc (Linh Thần) đón khí lành.", "isBeforeAfter": false}, {"src": "assets/ch-11.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 11", "caption": "Thành Môn quyết: mở cửa phụ lệch bên hông đúng cung cát dẫn khí êm ả vào nhà, kết hợp giữ yên tĩnh cung Thái Tuế lưu niên.", "isBeforeAfter": false}, {"src": "assets/ch-12.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 12", "caption": "Minh Tài Vị góc 45°: góc hai tường đặc yên tĩnh, sáng sủa với tủ gỗ gọn, đèn bàn ánh sáng ấm và chậu cây lá tròn khỏe mạnh.", "isBeforeAfter": false}, {"src": "assets/ch-13.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 13", "caption": "Bếp chữ L chuẩn công năng: tách riêng bếp nấu và chậu rửa bằng khoảng đệm khô ≥ 60 cm, mở cửa sổ đón gió sạch và ánh sáng tự nhiên.", "isBeforeAfter": false}, {"src": "assets/ch-14.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 14", "caption": "Đo Thước Lỗ Ban 52.2 cm đúng chuẩn: luôn đo kích thước lọt lòng (thông thủy) mép trong khung cửa, không đo phủ bì khuôn gỗ.", "isBeforeAfter": false}, {"src": "assets/ch-15.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 15", "caption": "Chung cư cao tầng: lấy logia ban công thoáng sáng làm Minh Đường chính, kết hợp rèm 2 lớp điều tiết gió và bức xạ nhiệt.", "isBeforeAfter": false}, {"src": "assets/ch-16.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 16", "caption": "Nhà ống & Giếng trời an toàn: mở giếng trời hút sáng giữa nhà đi kèm vách kính ngăn khói tách khu tầng 1 và cầu thang thoáng.", "isBeforeAfter": false}, {"src": "assets/ch-17.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 17", "caption": "Không gian Tĩnh Khí chuẩn kiến trúc: bàn thờ đứng tựa tường đặc yên tĩnh, che nhẹ bằng vách lam gỗ lọc sáng dịu, gọn gàng không khói bức.", "isBeforeAfter": false}, {"src": "assets/ch-18.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 18", "caption": "Trạch Nhật chính tông: đối chiếu Lịch tiết khí, 12 Trực Kiến Trừ và hướng tọa trên la bàn để chọn thời điểm thuận khí cho việc lớn.", "isBeforeAfter": false}, {"src": "assets/ch-19.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 19", "caption": "Tiểu Thái Cực cho phòng ngủ & studio 20 m²: dùng vách lam gỗ thoáng tách vùng nghỉ yên tĩnh khỏi bàn làm việc sáng tự nhiên và bếp gọn.", "isBeforeAfter": false}, {"src": "assets/ch-20.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 20", "caption": "Khảo sát thực địa 15 phút: kiểm tra trục thông gió, ánh sáng tự nhiên, tầm nhìn mở ra ban công và đối chiếu nhanh trên bản vẽ mặt bằng.", "isBeforeAfter": false}, {"src": "assets/ch-21.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 21", "caption": "Phong Thủy chính tông không mê tín: lấy nắng sớm, gió đối lưu, tỷ lệ kiến trúc cân đối và không gian thoáng sạch làm nền tảng bền vững.", "isBeforeAfter": false}, {"src": "assets/diag-01-tang-phong.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Mặt Cắt Vi Khí Hậu · Tàng Phong Tụ Khí", "caption": "Địa thế lưng tựa đồi cây chắn gió lạnh phía sau, mặt trước mở sân thoáng đón nắng ấm và dòng nước uốn lượn điều hòa vi khí hậu quanh năm.", "isBeforeAfter": false}, {"src": "assets/diag-02-dong-tay-tu-trach.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Sơ Đồ Bát Trạch · Đông Tứ Trạch & Tây Tứ Trạch", "caption": "Đối chiếu hai hệ trục định hướng không gian Đông – Tây Tứ Trạch trên mặt bằng nhà vườn, phân bố phòng sinh hoạt và khoảng đệm theo nhóm cung Cát.", "isBeforeAfter": false}, {"src": "assets/diag-03-lac-thu.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Lạc Thư Cửu Cung · Lượng Thiên Xích", "caption": "Bố cục 9 cung đối xứng xoay quanh sân thiên tỉnh Trung Cung, nền tảng xác định đường bay thuận – nghịch của Cửu Tinh trong Huyền Không.", "isBeforeAfter": false}, {"src": "assets/diag-04-phan-kim.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Kỹ Thuật Đo Hướng · Phân Kim 15° & 24 Sơn", "caption": "Xác định tâm nhà và kẻ tia chiếu 24 Sơn (mỗi sơn 15°) bằng La Kinh chuẩn Bắc từ để tránh rơi vào ranh giới Kiêm hướng hay Không Vong.", "isBeforeAfter": false}, {"src": "assets/diag-05-tu-linh-nha-pho.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Loan Đầu Đô Thị · Thế Tứ Linh Nhà Phố", "caption": "Chuyển dịch Tứ Linh cổ điển vào phố thị: khối nhà cao vững tựa lưng Huyền Vũ, hai nhà liền kề ôm hai bên Thanh Long – Bạch Hổ, mặt đường sáng thoáng Chu Tước.", "isBeforeAfter": false}, {"src": "assets/diag-06-ba-tang-minh-duong.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Không Gian Nạp Khí · Ba Tầng Minh Đường", "caption": "Ba lớp tụ khí nối tiếp từ trong ra ngoài: Nội Minh Đường (phòng khách sáng gọn), Trung Minh Đường (sân trước sạch thoáng) và Ngoại Minh Đường (phố cây, công viên).", "isBeforeAfter": false}, {"src": "assets/diag-07-hinh-sat-do-thi.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Loan Đầu Đô Thị · Nhận Diện Hình Sát & Đệm Xanh", "caption": "Các áp lực kiến trúc đô thị thường gặp (góc nhọn tòa nhà, khe hút gió giữa hai khối cao tầng, cầu vượt ôm cua) được làm dịu bằng hàng cây tán dày và hệ lam gỗ mặt tiền.", "isBeforeAfter": false}, {"src": "assets/diag-08-mon-chu-tao.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Dương Trạch Tam Yếu · Tam Giác Môn – Chủ – Táo", "caption": "Ba trục sinh khí trọng yếu của ngôi nhà: Cửa chính có khoảng đệm Huyền Quan, Phòng ngủ chủ tựa tường vững phía sau và Bếp nấu đặt kín đáo lệch trục nhìn trực diện.", "isBeforeAfter": false}, {"src": "assets/diag-09-nha-huong-nam-v9.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Huyền Không Vận 9 · Chính Thần (Nam) & Linh Thần (Bắc)", "caption": "Bố cục chuẩn cho nhà hướng Nam trong Hạ Nguyên Vận 9 (2024–43): giữ sân trước phương Nam khô ráo, sạch thoáng (tránh hồ nước lớn) và mở mặt nước tĩnh tại vườn sau phương Bắc.", "isBeforeAfter": false}, {"src": "assets/diag-10-thanh-mon-thai-tue.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Kỹ Pháp Huyền Không · Thành Môn & Khu Vực Tĩnh Thái Tuế", "caption": "Cổng phụ Thành Môn mở lệch 45° tại góc sinh khí bên cạnh mặt nước tĩnh để dẫn khí bổ trợ, đồng thời giữ hậu viện phương Thái Tuế yên tĩnh, tránh đào xới động thổ.", "isBeforeAfter": false}, {"src": "assets/diag-11-bep-ngu-guong.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Nội Thất Thực Hành · Bếp Nấu, Giường Ngủ & Gương Soi", "caption": "Khu bếp tách rõ bếp – chậu rửa bằng bàn soạn và máy hút mùi; phòng ngủ kê đầu giường tựa tường đặc dưới trần phẳng, gương soi giấu gọn bên hông tủ tránh chiếu thẳng giường.", "isBeforeAfter": false}, {"src": "assets/diag-12-huong-chung-cu.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Chung Cư Hiện Đại · Xác Định Hướng 3 Lớp", "caption": "Đọc khí căn hộ theo 3 cấp độ từ lớn đến nhỏ: cửa sảnh chính toàn tòa nhà, mặt thoáng ban công phòng khách và cửa ra vào từng căn hộ.", "isBeforeAfter": false}, {"src": "assets/diag-13-ban-tho-kien-truc.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Không Gian Thờ Cúng · Bàn Thờ Đúng Chuẩn Kiến Trúc", "caption": "Đặt ở tầng cao yên tĩnh, lưng tựa tường đặc chịu lực (tránh WC hay cửa kính phía sau), hai bên có vách thoáng nhẹ và ánh sáng gián tiếp dịu mắt.", "isBeforeAfter": false}, {"src": "assets/diag-14-minh-tai-vi.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Tài Vị Loan Đầu · Góc Chéo 45° Phòng Khách", "caption": "Góc tường đặc yên tĩnh nằm chéo 45° từ cửa chính mở vào là vị trí tụ khí tự nhiên: giữ sáng thoáng, sạch sẽ, không trổ cửa đi hay đặt đồ ồn động.", "isBeforeAfter": false}, {"src": "assets/diag-15-lo-ban.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Thước Lỗ Ban · Phân Biệt Lọt Lòng & Phủ Bì", "caption": "Đo đúng thông thủy là khoảng trống lọt lòng giữa hai mép trong khuôn cửa nơi người và khí đi qua, không tính phần dày khuôn gỗ hay khung tường xây.", "isBeforeAfter": false}, {"src": "assets/diag-16-gieng-troi-pccc.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Nhà Ống An Toàn · Giếng Trời & Tách Khói PCCC", "caption": "Kết hợp thông gió tự nhiên với an toàn thoát nạn: kho xe máy/xe điện tầng 1 tách vách ngăn cháy, cửa thang các tầng kín khói và ban công có lối mở thoát nhanh.", "isBeforeAfter": false}, {"src": "assets/diag-17-hoa-giai-4-buoc.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Ứng Dụng Bát Trạch · Hóa Giải Mệnh – Trạch 4 Bước", "caption": "Đi theo thứ tự ưu tiên ít tốn kém nhất: dựng đệm Huyền Quan, xoay lại vị trí giường ngủ/bàn làm việc, cân bằng vật liệu – ánh sáng tự nhiên trước khi tính đến cải tạo lớn.", "isBeforeAfter": false}, {"src": "assets/diag-18-trach-nhat-3-lop.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Trạch Nhật Thực Hành · 3 Lớp Lọc Ngày Cát", "caption": "Lọc ngày theo 3 tầng từ rộng đến hẹp: tiết khí – năm – tháng (tránh Ngũ Hoàng, Tam Sát), đối chiếu Can Chi tuổi gia chủ, rồi mới chọn trực và giờ hoàng đạo.", "isBeforeAfter": false}, {"src": "assets/diag-19-xem-nha-15-phut.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Thực Địa Nhanh · Quy Trình 15 Phút Xem Nhà", "caption": "Ưu tiên khảo sát thực tế 7 Đèn Đỏ trước: độ thông thoáng, ánh sáng ban ngày, dốc thoát nước, độ ẩm tường và hướng đo la bàn tại cửa chính trước khi chấm điểm chi tiết.", "isBeforeAfter": false}, {"src": "assets/diag-20-hoc-thuat-vs-ngo-nhan.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Phản Biện Khoa Học · Học Thuật vs Ngộ Nhận", "caption": "Bên trái: giải pháp kiến trúc lấy ánh sáng, gió mát và bố cục thông thoáng làm gốc. Bên phải: lạm dụng gương bát quái, vật phẩm bày kín lối đi gây tối bí và rối mắt.", "isBeforeAfter": false}, {"src": "assets/diag-21-studio-18-25m2.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Nhà Nhỏ Đô Thị · Căn Hộ Studio 18–25 m²", "caption": "Tách riêng khu vệ sinh và bếp nhỏ có hút mùi sát cửa, dùng kệ gỗ thoáng ngăn góc ngủ tựa tường đặc khỏi tầm nhìn trực diện và mở trọn sáng về phía ban công xanh.", "isBeforeAfter": false}, {"src": "assets/gl-am-duong.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Âm Dương", "caption": "Sự cân bằng động – tĩnh trong kiến trúc: hiên gỗ ngoài trời ngập nắng (Dương) chuyển tiếp hài hòa vào góc trà tĩnh dịu bóng râm (Âm).", "isBeforeAfter": false}, {"src": "assets/gl-huyen-quan.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Huyền Quan", "caption": "Sảnh đệm giữa cửa chính và phòng khách dùng sàn đá thấp, ghế gỗ và vách lam thoáng để giảm xung khí trực diện và giữ riêng tư.", "isBeforeAfter": false}, {"src": "assets/gl-la-kinh.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · La Kinh", "caption": "La bàn địa lý nhiều vòng đồng tâm dùng để đo chính xác độ số phương hướng tọa – hướng của ngôi nhà trên thực địa.", "isBeforeAfter": false}, {"src": "assets/gl-minh-duong.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Minh Đường", "caption": "Khoảng sân sáng, rộng và gọn gàng trước cửa chính giúp đón nắng gió hiền hòa, điều tiết nhịp khí trước khi vào nhà.", "isBeforeAfter": false}, {"src": "assets/gl-ngu-hanh.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Ngũ Hành Vật Liệu", "caption": "Năm thuộc tính vật liệu cơ bản: Mộc (gỗ), Hỏa (gạch nung & nến ấm), Thổ (đá vôi), Kim (đồng thau) và Thủy (nước tĩnh trong bát men ngọc).", "isBeforeAfter": false}, {"src": "assets/gl-phan-cung.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Phản Cung Sát", "caption": "Nhà nằm ở lưng ngoài khúc cua đường: lùi sân đệm, dựng tường đá uốn cong và trồng hàng tre dày nhiều lớp để chắn ồn và bụi giao thông.", "isBeforeAfter": false}, {"src": "assets/gl-tai-vi.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Minh Tài Vị", "caption": "Góc chéo 45° yên tĩnh tựa hai tường đặc vững chãi: giữ gọn gàng, sạch sáng, bày đèn bàn ấm áp và cây lá tròn xanh tốt.", "isBeforeAfter": false}, {"src": "assets/gl-tang-phong.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Tàng Phong Tụ Khí", "caption": "Thế đất lý tưởng được đồi núi uốn cong che gió dữ sau lưng và hai bên, phía trước có dòng nước êm uốn lượn tụ khí.", "isBeforeAfter": false}, {"src": "assets/gl-thong-thuy.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Thông Thủy & Phủ Bì", "caption": "Luôn phân biệt rõ kích thước lọt lòng sử dụng (thông thủy bên trong khuôn) với kích thước phủ bì (tính cả nẹp gỗ ngoài) khi đo thước Lỗ Ban.", "isBeforeAfter": false}, {"src": "assets/gl-tu-linh.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Tứ Linh (Tứ Tượng)", "caption": "Thế ghế bành tự nhiên: Huyền Vũ cao vững phía sau, Thanh Long bên trái nhỉnh hơn Bạch Hổ bên phải, trước mặt là Chu Tước minh đường thoáng đãng.", "isBeforeAfter": false}, {"src": "assets/hc-compare.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "So Sánh 2 Phương Án · Quy Tắc 70 / 20 / 10", "caption": "Đặt hai lựa chọn nhà ở cạnh nhau trên cùng hệ quy chiếu khách quan: 70% Loan Đầu nắng gió, 20% công năng mặt bằng và 10% Lý Khí trước khi quyết định mua hoặc thuê.", "isBeforeAfter": false}, {"src": "assets/ld-ban-tho-wc.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 10 · Bàn Thờ Tựa Lưng Tường Nhà Vệ Sinh", "caption": "Bàn thờ kê áp sát bức tường ngăn mỏng dùng chung với đường ống cấp thoát nước và bồn cầu phía sau, làm mất sự trang nghiêm và dễ thấm ẩm lâu dài.", "isBeforeAfter": false}, {"src": "assets/ld-bep-xung.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 07 · Bếp Xung Thủy – Hỏa & WC", "caption": "Bếp nấu kẹp sát giữa chậu rửa và tủ lạnh, lại mở gần cửa nhà vệ sinh, gây bất tiện thao tác, ẩm nóng xung khắc và ảnh hưởng vệ sinh thực phẩm.", "isBeforeAfter": false}, {"src": "assets/ld-giuong-xa.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 08 · Giường Dưới Xà Ngang & Thiếu Điểm Tựa", "caption": "Dầm bê tông lớn vắt ngang phía trên giường ngủ trong khi đầu giường tựa vào mảng kính cửa sổ thay vì tường đặc, gây cảm giác đè nén và bất an.", "isBeforeAfter": false}, {"src": "assets/ld-guong-giuong.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 09 · Gương Soi Chiếu Thẳng Giường Ngủ", "caption": "Tấm gương lớn đặt đối diện trực tiếp cuối giường phản chiếu toàn bộ vùng ngủ và ánh sáng ngoài cửa, dễ gây giật mình và rối loạn giấc ngủ ban đêm.", "isBeforeAfter": false}, {"src": "assets/ld-lo-xung.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 02 · Lộ Xung Sát", "caption": "Trục đường hoặc ngõ thẳng đâm trực diện vào cửa chính ở cuối ngã ba chữ T, mang theo luồng gió mạnh, ánh đèn pha và bụi ồn áp sát mặt tiền.", "isBeforeAfter": false}, {"src": "assets/ld-minh-duong-toi.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 03 · Minh Đường Tối & Chật", "caption": "Khoảng đệm trước cửa chính bị tủ giày, đồ đạc bừa bộn và tường chắn làm tối hẹp, cản trở ánh sáng tự nhiên và lối nạp khí vào nhà.", "isBeforeAfter": false}, {"src": "assets/ld-nang-on-tay.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 04 · Mặt Tiền Tây Nắng Gắt", "caption": "Mặt tiền kính mở thẳng hướng Tây không có lam gỗ hay ban công sâu che chắn, khiến bức xạ nhiệt chiều gắt và tiếng ồn đường phố dội thẳng vào phòng.", "isBeforeAfter": false}, {"src": "assets/ld-nha-ong-bi.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 05 · Nhà Ống Bí Khí", "caption": "Nhà ống chiều sâu lớn, ba mặt tường kín không có giếng trời hay cửa thoáng sau, tạo vùng khí tù ẩm tối kéo dài giữa thân nhà.", "isBeforeAfter": false}, {"src": "assets/ld-wc-doi-cua.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 06 · WC Đối Cửa Chính / Phòng Ăn", "caption": "Cửa nhà vệ sinh mở thẳng trục với cửa chính hoặc khu ăn uống, dễ làm uế khí và ẩm mùi thoát trực tiếp vào không gian sinh hoạt chung.", "isBeforeAfter": false}, {"src": "assets/ld-xuyen-duong.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 01 · Xuyên Đường Sát", "caption": "Cửa chính nhìn thẳng ra ban công hoặc cửa hậu tạo luồng gió lùa xuyên nhà, khiến sinh khí không kịp tụ lại tại Minh Đường nội thất.", "isBeforeAfter": false}, {"src": "assets/plan-w1.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Tuần 1 · Nền Tảng & Mắt Nhìn Loan Đầu", "caption": "Đi bộ quan sát địa hình, hướng nắng gió, thế bao bọc tự nhiên và khoảng Minh Đường quanh khu ở để rèn cặp mắt Loan Đầu thực địa.", "isBeforeAfter": false}, {"src": "assets/plan-w2.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Tuần 2 · Dương Trạch Tam Yếu, Bát Trạch & Lỗ Ban", "caption": "Nắm vững ba trục cốt lõi Môn – Táo – Chủ (Cửa chính, Bếp nấu, Phòng ngủ), thực hành đo Thước Lỗ Ban và tinh chỉnh không gian sống hằng ngày.", "isBeforeAfter": false}, {"src": "assets/plan-w3.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Tuần 3 · Huyền Không Phi Tinh Vận 9 & Tài Vị", "caption": "Đo tọa hướng chuẩn xác trên bản vẽ mặt bằng, lập Tinh Bàn Vận 9 (2024–43) và kích hoạt góc Tài Vị sáng thoáng nơi phòng khách.", "isBeforeAfter": false}, {"src": "assets/plan-w4.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Tuần 4 · Đô Thị Việt Nam, PCCC & Tự Khảo Sát", "caption": "Ứng dụng toàn diện vào nhà ống, chung cư, an toàn thoát nạn PCCC và hoàn thiện hồ sơ tự khảo sát 5 bước cho chính ngôi nhà của bạn.", "isBeforeAfter": false}, {"src": "assets/plate-m1.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Học phần 1", "caption": "Tranh nét mực kiến trúc: Nhà sân vườn tựa núi hướng thủy (Loan Đầu)", "isBeforeAfter": false}, {"src": "assets/plate-m2.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Học phần 2", "caption": "Tranh nét mực kiến trúc: Mặt cắt trục đo nhà sân vườn Á Đông (Bát Trạch)", "isBeforeAfter": false}, {"src": "assets/plate-m3.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Học phần 3", "caption": "Tranh nét mực kiến trúc: La bàn trắc địa bên bản vẽ mặt bằng (Huyền Không)", "isBeforeAfter": false}, {"src": "assets/plate-m4.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Học phần 4", "caption": "Tranh nét mực kiến trúc: Mặt đứng cửa gỗ và thước tỷ lệ (Thước Lỗ Ban)", "isBeforeAfter": false}, {"src": "assets/plate-m5.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Học phần 5", "caption": "Tranh nét mực kiến trúc: Mặt cắt nhà ống Việt Nam có giếng trời (Đô thị Việt)", "isBeforeAfter": false}, {"src": "assets/tab-glossary.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Từ Điển · 212 Thuật Ngữ Chính Tông", "caption": "Kho tra cứu thuật ngữ Phong Thủy kèm chữ Hán, chiết tự nguyên nghĩa và ứng dụng thực tế trong kiến trúc đương đại.", "isBeforeAfter": false}, {"src": "assets/tab-plan.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Lộ trình 30 Ngày · Tự Học Bài Bản", "caption": "4 tuần thực hành có hệ thống từ nền tảng Loan Đầu, Bát Trạch, Huyền Không đến tự lập hồ sơ khảo sát ngôi nhà của bạn.", "isBeforeAfter": false}, {"src": "assets/tool-khaosat.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Công cụ · Khảo Sát Thực Địa", "caption": "Bảng kiểm 39 hạng mục Loan Đầu & thực địa giúp đánh giá nhanh bất động sản theo trọng số khoa học 70/20/10.", "isBeforeAfter": false}, {"src": "assets/tool-loban.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Công cụ · Thước Lỗ Ban 3 Hệ", "caption": "Tra cứu kích thước lọt lòng (52.2 cm), dương trạch (42.9 cm) và nội thất – bàn thờ (38.8 cm) chuẩn tỷ lệ kiến trúc mộc.", "isBeforeAfter": false}, {"src": "assets/tool-matbang.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Công cụ · Mặt Bằng & Bố Trí", "caption": "Áp lưới Bát Quái lên mặt bằng nhà thực tế để cân đối phòng khách, bếp nấu, phòng ngủ và lõi thông gió trung tâm.", "isBeforeAfter": false}, {"src": "assets/tool-quaimenh.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Công cụ · Quái Mệnh & Bát Trạch", "caption": "Định hướng không gian theo Đông – Tây Tứ Mệnh: đối chiếu tọa hướng nhà với 4 cung Cát và bố cục sân vườn thông thoáng.", "isBeforeAfter": false}, {"src": "assets/tool-tinhban.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Công cụ · Tinh Bàn Huyền Không", "caption": "Lập Cửu Cung Phi Tinh 432 cách cục từ độ số La Kinh thực đo: phân tách Sơn tinh (tĩnh) và Hướng tinh (động) theo từng Vận.", "isBeforeAfter": false}, {"src": "assets/tool-trachnhat.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Công cụ · Trạch Nhật Chính Tông", "caption": "Chọn ngày lành nhập trạch, động thổ theo 12 Trực Kiến Trừ, Tiết Khí và loại trừ ngày xung tọa nhà hay Ngũ Hoàng.", "isBeforeAfter": false}, {"src": "assets/vb-bagua.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Nhập Môn · Bát Quái & 24 Sơn Trên La Kinh", "caption": "Đối chiếu 8 phương vị Bát Quái và 24 Sơn trên bản vẽ địa hình tổng thể để xác định chính xác tọa hướng ngôi nhà theo chuẩn Bắc từ.", "isBeforeAfter": false}, {"src": "assets/vb-elem.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Nhập Môn · Ngũ Hành Trong Vật Liệu Kiến Trúc", "caption": "Năm hành Mộc – Hỏa – Thổ – Kim – Thủy hiện diện trực tiếp qua vật liệu, ánh sáng và chất cảm không gian: gỗ tre, gạch nung, đất gốm, kim loại đá và mặt nước tĩnh.", "isBeforeAfter": false}, {"src": "assets/vb-star.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Nhập Môn · Cửu Cung & Đọc Tinh Bàn Huyền Không", "caption": "Chia mặt bằng thành 9 cung xoay quanh Trung Cung sáng thoáng để đọc cặp Sơn Tinh (nhân đinh, sức khỏe) và Hướng Tinh (tài lộc, sinh khí) theo từng phòng.", "isBeforeAfter": false}, {"src": "assets/vn-01.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 1", "caption": "Hóa giải đường đâm thẳng: lập tường bồn đá trồng hàng tre đệm, đặt cổng gỗ lệch trục và tạo khoảng hiên đệm sâu che cửa chính.", "isBeforeAfter": false}, {"src": "assets/vn-02.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 2", "caption": "Nhà ống thông khí tự nhiên: mở giếng trời trung tâm kèm mái chớp hút gió, vườn cây tầng 1 và cầu thang hở bậc dẫn khí lên trên.", "isBeforeAfter": false}, {"src": "assets/vn-03.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 3", "caption": "Chống nắng Tây 2 lớp: kết hợp tường gạch bông gió đất nung, hệ lam gỗ chắn nắng xoay và logia lùi sâu phủ cây xanh làm mát.", "isBeforeAfter": false}, {"src": "assets/vn-04.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 4", "caption": "Nhà hướng Nam Vận 9: mở cửa kính khung gỗ rộng ra sân Minh Đường thoáng sáng kết hợp mặt nước tĩnh điều hòa vi khí hậu.", "isBeforeAfter": false}, {"src": "assets/vn-05.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 5", "caption": "Nhà thấp hơn mặt đường: làm bậc chắn dốc kèm rãnh thu nước ngang trước hiên, nâng cốt sảnh đệm khô và sàn gỗ phòng khách.", "isBeforeAfter": false}, {"src": "assets/vn-06.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 6", "caption": "Tầng 1 để xe máy & xe điện an toàn: tách khu để xe bằng vách kính khung thép ngăn khói, lắp quạt thông gió cao và bình chữa cháy.", "isBeforeAfter": false}, {"src": "assets/vn-07.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 7", "caption": "Miền Bắc mùa nồm: đóng kín cửa kính gioăng kín, bật máy hút ẩm giữ sàn gỗ khô ráo và ưu tiên tường vôi thoáng khí.", "isBeforeAfter": false}, {"src": "assets/vn-08.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 8", "caption": "Căn hộ cửa đối thang máy: tạo sảnh đệm huyền quan bằng vách lam gỗ thoáng kết hợp tủ giày thấp, giữ kín đáo cho phòng khách.", "isBeforeAfter": false}, {"src": "assets/vn-09.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 9", "caption": "Căn hộ cửa thông ban công: đặt tủ gỗ bo tròn kèm cây lá to giảm luồng gió thẳng, kết hợp rèm voan hai lớp lọc nắng ở cửa ban công.", "isBeforeAfter": false}, {"src": "assets/vn-10.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 10", "caption": "Studio 18–25 m²: dùng bình phong khung tre vải thoáng tách giường ngủ khỏi góc làm việc sáng cửa sổ và bếp gọn gần cửa vào.", "isBeforeAfter": false}, {"src": "assets/vn-11.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 11", "caption": "Chung cư mini một thang: tách khu để xe bằng cửa kính khung thép ngăn khói, mở giếng trời thoát khói đỉnh thang và bố trí thang thoát hiểm ngoài trời.", "isBeforeAfter": false}, {"src": "assets/vn-12.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 12", "caption": "Bếp và WC sát nhau: xoay bếp chữ L ra sát cửa sổ thoáng khí, dựng tường đệm đặc che tầm nhìn thẳng và giữ cửa WC đóng kín có thông gió.", "isBeforeAfter": false}, {"src": "assets/vndiag-01-lo-xung.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Hóa Giải Lộ Xung Ngã Ba", "caption": "Trái (Trước): cửa chính mở thẳng trục đường đâm trực diện. Phải (Sau): dựng bồn gạch trồng tre tán dày chắn xung lực, nâng bậc đệm và dịch cổng gỗ lệch trục.", "isBeforeAfter": true}, {"src": "assets/vndiag-02-nha-ong-bi.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Mở Sáng & Thông Gió Nhà Ống", "caption": "Trái (Trước): nhà ống 4 tầng kín mít, tối ẩm ở khu cầu thang giữa. Phải (Sau): mở giếng trời kính lấy sáng giữa nhà kèm cây xanh và ô thoát khí sau, thông thoáng mọi tầng.", "isBeforeAfter": true}, {"src": "assets/vndiag-03-huong-tay.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Chống Nóng Mặt Tiền Hướng Tây", "caption": "Trái (Trước): mảng kính lớn hướng Tây phơi nắng chiều gay gắt làm phòng nóng bức. Phải (Sau): bổ sung lô-gia sâu, lam gỗ che nắng đứng và mảng xanh ban công hạ nhiệt rõ rệt.", "isBeforeAfter": true}, {"src": "assets/vndiag-04-huong-nam-v9.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Cân Bằng Nhà Hướng Nam Vận 9", "caption": "Trái (Trước): đặt hồ nước lớn ngay sân trước phương Nam (Chính Thần hạ thủy), sân sau bừa bộn. Phải (Sau): giữ sân Nam lát đá khô thoáng, dời hồ sen tĩnh ra vườn Bắc (Linh Thần).", "isBeforeAfter": true}, {"src": "assets/vndiag-05-thap-hon-duong.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Xử Lý Nền Nhà Thấp Hơn Mặt Đường", "caption": "Trái (Trước): nước mưa từ mặt đường cao tràn thẳng vào nền nhà trũng gây ẩm mốc. Phải (Sau): làm rãnh thu nước có song chắn trước cửa, nâng gờ bậc và cốt nền khô ráo.", "isBeforeAfter": true}, {"src": "assets/vndiag-06-tang-1-xe-dien.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Tầng 1 Để & Sạc Xe Điện An Toàn PCCC", "caption": "Trái (Trước): sạc xe điện ngay dưới cầu thang hở kèm đồ dễ cháy chất quanh. Phải (Sau): tách riêng kho xe bằng vách ngăn cháy, lắp bình chữa cháy cạnh cửa và cửa thang kín khói.", "isBeforeAfter": true}, {"src": "assets/vndiag-07-mien-bac-nom.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Kiểm Soát Nồm Ẩm Miền Bắc", "caption": "Trái (Trước): mở toang cửa khi trời nồm khiến hơi ẩm ngưng tụ ướt sũng nền gạch và tường. Phải (Sau): đóng kín cửa kính ngăn ẩm ngoài trời và chạy máy hút ẩm giữ sàn khô thoáng.", "isBeforeAfter": true}, {"src": "assets/vndiag-08-cua-thang-may.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Cửa Căn Hộ Đối Diện Thang Máy", "caption": "Trái (Trước): cửa thang máy mở thẳng tầm nhìn và tiếng ồn vào sofa phòng khách. Phải (Sau): dựng vách lam gỗ thoáng kết hợp tủ giày tạo khoảng đệm Huyền Quan kín đáo, êm dịu.", "isBeforeAfter": true}, {"src": "assets/vndiag-09-cua-ban-cong.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Hóa Giải Cửa Chính Thông Ban Công", "caption": "Trái (Trước): cửa chính mở thẳng ra cửa kính ban công tạo luồng gió lùa xuyên tâm. Phải (Sau): đặt tủ thấp kèm vách lam gỗ thoáng tạo Huyền Quan và rèm voan làm dịu dòng khí.", "isBeforeAfter": true}, {"src": "assets/vndiag-10-studio-nha-tro.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Tối Ưu Phòng Studio & Nhà Trọ Nhỏ", "caption": "Trái (Trước): giường kê đối thẳng cửa mở, sát khu bếp và đồ đạc phơi bừa bộn. Phải (Sau): tách góc ngủ tựa tường đặc sau kệ sách gỗ thoáng, dọn lối đi sạch và đặt bàn học gần cửa sổ.", "isBeforeAfter": true}, {"src": "assets/vndiag-11-ccmn-mot-thang.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · An Toàn PCCC Chung Cư Mini 1 Thang", "caption": "Trái (Trước): bãi xe tầng 1 thông thẳng thang bộ hở lên các tầng ngủ, ban công bịt chuồng cọp kín. Phải (Sau): ngăn cháy kho xe, lắp cửa ngăn khói từng tầng, mở ô thoát nạn ban công và sân thượng.", "isBeforeAfter": true}, {"src": "assets/vndiag-12-bep-wc-sat.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Hóa Giải Bếp Nấu Sát Nhà Vệ Sinh", "caption": "Trái (Trước): bếp nấu đặt ngay cạnh cửa WC mở toang, bám khói dầu và thiếu thông gió. Phải (Sau): lắp máy hút mùi công suất đủ, dựng vách gỗ chắn và gắn tay co tự đóng kèm quạt hút cho WC.", "isBeforeAfter": true}, {"src": "assets/vq-01.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Bản vẽ Trắc nghiệm 01 · Mặt bằng căn hộ", "caption": "Quan sát trục thông từ cửa chính căn hộ ra ban công kính phía đối diện và bố cục nội thất hai bên.", "isBeforeAfter": false}, {"src": "assets/vq-02.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Bản vẽ Trắc nghiệm 02 · Mặt tiền ngã ba chữ T", "caption": "Quan sát trục đường thẳng hướng vào mặt tiền ngôi nhà hai tầng ở cuối ngã ba và khoảng đệm trước cửa.", "isBeforeAfter": false}, {"src": "assets/vq-03.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Bản vẽ Trắc nghiệm 03 · Mặt cắt phòng ngủ", "caption": "Quan sát kết cấu trần phía trên đầu giường ngủ và vị trí tấm gương đứng ở bức tường đối diện.", "isBeforeAfter": false}, {"src": "assets/vq-04.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Bản vẽ Trắc nghiệm 04 · Khu bếp & nhà vệ sinh", "caption": "Quan sát vị trí bếp nấu, độ mở cửa nhà vệ sinh ngay sát cạnh và hệ thống thông gió khu vực nấu nướng.", "isBeforeAfter": false}, {"src": "assets/vq-05.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Bản vẽ Trắc nghiệm 05 · Nhà hướng Nam Vận 9", "caption": "Quan sát tổng thể sân trước hướng Nam và khoảng sân sau hướng Bắc của ngôi nhà trong chu kỳ Vận 9.", "isBeforeAfter": false}, {"src": "assets/vq-06.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Bản vẽ Trắc nghiệm 06 · Mặt cắt nhà ống 3 tầng", "caption": "Quan sát khu để xe tầng 1, trục giếng trời thông tầng qua cầu thang lên các phòng ngủ và khung ban công mặt tiền.", "isBeforeAfter": false}];
 
     function showKdToast(msg) {
-      if (typeof showToast === "function") { showToast(msg, "info"); return; }
-      const el = document.getElementById("kd-toast");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(window._kdToastTimer);
-      window._kdToastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      if (typeof showToast === "function") showToast(msg, "info");
     }
 
     function buildAuditShareText() {
@@ -13509,12 +12398,12 @@ function closeDiagramLightbox() {
       const todayStr = new Date().toLocaleDateString("vi-VN");
       const issues = (sum.activeIssues || []);
       const lines = [
-        `KHAM DƯ v31.5 · TÓM TẮT KHẢO SÁT NHÀ Ở`,
+        `KHAM DƯ v31.6 · TÓM TẮT KHẢO SÁT NHÀ Ở`,
         `Nhà: ${auditWiz.name} (${todayStr})`,
         `Vận ${auditWiz.period} · Hướng ${auditWiz.deg}° (${sum.chart.sitting.name} Tọa – ${sum.chart.facing.name} Hướng)`,
         `Tổng điểm: ${sum.total}/100 (${sum.grade.label})`,
         `- Loan Đầu: ${sum.loanScore}/70 · Huyền Không: ${sum.hkScore}/20 (${sum.chart.pattern}) · Bát Trạch: ${sum.btScore}/10 (${sum.btStarName})`,
-        `Cung Tài khí: ${sum.wealth ? sum.wealth.dir : "—"} · Cung Đinh khí: ${sum.health ? sum.health.dir : "—"}`
+        `Cung Tài khí: ${sum.wealth ? describeNow(sum.wealth, "Hướng Tinh") : "—"} · Cung Đinh khí: ${sum.health ? describeNow(sum.health, "Sơn Tinh") : "—"}`
       ];
       if (sum.quietPalace) lines.push(`Ngũ Hoàng năm ${sum.annualYr}: Cung ${sum.quietPalace} (giữ yên tĩnh)`);
       if (issues.length) {
@@ -13654,8 +12543,8 @@ function closeDiagramLightbox() {
         grid.innerHTML = agState.filtered.map((it, i) => `
           <button type="button" class="ag-card" data-ag-idx="${i}">
             <div class="relative">
-              <img src="${it.src.replace(/^(?:\.\/)?assets\//, './assets/thumbs/')}" width="480" height="270" alt="${window.KhamDuSanitize ? window.KhamDuSanitize.escAttr(it.title) : it.title.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" />
-              <span class="absolute bottom-1.5 left-1.5 text-[9.5px] font-bold px-1.5 py-0.5 rounded" style="background: rgba(246,243,236,0.9); color: #1F6E56;">${it.catLabel}</span>
+              <img src="${it.src.replace(/^(?:\.\/)?assets\//, './assets/thumbs/')}" width="480" height="270" alt="${window.KhamDuSanitize ? window.KhamDuSanitize.escAttr(it.title) : it.title.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./${it.src.replace(/^\.\//,'')}';}" />
+              <span class="ag-cat-badge absolute bottom-1.5 left-1.5 text-[9.5px] font-bold px-1.5 py-0.5 rounded">${it.catLabel}</span>
             </div>
             <div class="p-2">
               <div class="text-[11.5px] font-bold leading-snug line-clamp-2" style="color: var(--text-primary);">${it.title}</div>
@@ -14081,7 +12970,7 @@ function closeDiagramLightbox() {
       // Editorial Header
       ctx.fillStyle = "#0F6A56";
       ctx.font = "bold 20px Georgia, serif";
-      ctx.fillText(`KHAM DƯ v31.5 · Tọa ${chart.sitting.name} Hướng ${chart.facing.name} (${chart.deg.toFixed(1)}°) · Vận ${chart.period}`, pad, 34);
+      ctx.fillText(`KHAM DƯ v31.6 · Tọa ${chart.sitting.name} Hướng ${chart.facing.name} (${chart.deg.toFixed(1)}°) · Vận ${chart.period}`, pad, 34);
       ctx.fillStyle = "#5C564C";
       ctx.font = "600 14px -apple-system, BlinkMacSystemFont, sans-serif";
       const modeLbl = state.fpOverlay === "la-kinh" ? "La Kinh 24 Sơn" : state.fpOverlay === "bat-trach" ? "Bát Trạch" : "Cửu Cung Huyền Không";
@@ -14136,7 +13025,7 @@ function closeDiagramLightbox() {
       const knownFc = Array.isArray(state.flashKnown) ? state.flashKnown.length : 0;
 
       const lines = [
-        `# Sổ tay Cá nhân · Kham Dư v31.5`,
+        `# Sổ tay Cá nhân · Kham Dư v31.6`,
         ``,
         `- **Ngày xuất:** ${todayStr}`,
         `- **Tiến độ đọc:** ${doneCh}/${ARTICLES.length} chương`,
@@ -14179,13 +13068,13 @@ function closeDiagramLightbox() {
         lines.push(`_(Chưa tô sáng trích dẫn nào)_`);
       }
       lines.push(`---`);
-      lines.push(`_Xuất từ ứng dụng Kham Dư v31.5 · 100% Offline_`);
+      lines.push(`_Xuất từ ứng dụng Kham Dư v31.6 · 100% Offline_`);
       return lines.join("\n");
     }
 
     function encodeSyncCode() {
       const payload = {
-        v: "31.5",
+        v: "31.6",
         ts: Date.now(),
         readDone: state.readDone || [],
         bookmarks: state.bookmarks || [],
@@ -14423,6 +13312,7 @@ function closeDiagramLightbox() {
 
     function getArticleEstimatedMins(art) {
       if (!art) return 6;
+      if (Number.isFinite(Number(art.readMinutes)) && Number(art.readMinutes) > 0) return Number(art.readMinutes);
       const m = String(art.readTime || art.time || "").match(/(\d+)/);
       return m ? parseInt(m[1], 10) : 6;
     }
@@ -14526,7 +13416,7 @@ function closeDiagramLightbox() {
         const rec = map[aid];
         if (!rec || rec.pct < 5) return;
         if (card.querySelector(".kd-resume-badge")) return;
-        const titleEl = card.querySelector("h3, .font-semibold, .font-bold");
+        const titleEl = card.querySelector("h3") || card.querySelector(".flex-1 .font-semibold, .flex-1 .font-bold");
         if (titleEl) {
           const badge = document.createElement("span");
           badge.className = "kd-resume-badge";
@@ -14669,7 +13559,7 @@ function closeDiagramLightbox() {
         const dy = e.touches[0].clientY - startY;
         if (dy > 0) {
           curDy = dy;
-          activeSheet.style.transform = `translateY(${dy}px)`;
+          activeSheet.style.transform = `translate(-50%, ${dy}px)`;
         }
       }, { passive: true });
 
@@ -14703,6 +13593,7 @@ function closeDiagramLightbox() {
         decorateLibraryResumeBadges();
       }
       initPlateShimmerV26();
+      if (window.KhamDuUI31 && window.KhamDuUI31.refreshScrollFades) window.KhamDuUI31.refreshScrollFades();
 
       // Bind Saved -> Highlights card actions
       document.querySelectorAll(".hl-jump-btn").forEach(btn => {

@@ -159,7 +159,7 @@
     if (b11 - a11 > 365) {
       const leapOff = getLeapMonthOffset(a11, tz);
       let leapMonth = leapOff - 2;
-      if (leapMonth < 0) leapMonth += 12;
+      if (leapMonth <= 0) leapMonth += 12;
       if (leap !== 0 && lunarMonth !== leapMonth) {
         return null; // Năm này không có tháng nhuận đó
       }
@@ -188,13 +188,19 @@
 
   function getLeapMonthOfYear(lunarYear, timeZone) {
     const tz = timeZone === undefined ? TZ : timeZone;
-    const a11 = getLunarMonth11(lunarYear - 1, tz);
-    const b11 = getLunarMonth11(lunarYear, tz);
-    if (b11 - a11 <= 365) return 0;
-    const leapOff = getLeapMonthOffset(a11, tz);
-    let leapMonth = leapOff - 2;
-    if (leapMonth < 0) leapMonth += 12;
-    return leapMonth === 0 ? 12 : leapMonth;
+    const prev11 = getLunarMonth11(lunarYear - 1, tz);
+    const curr11 = getLunarMonth11(lunarYear, tz);
+    if (curr11 - prev11 > 365) {
+      const leapOff = getLeapMonthOffset(prev11, tz);
+      if (leapOff >= 3 && leapOff <= 12) return leapOff - 2;
+    }
+    const next11 = getLunarMonth11(lunarYear + 1, tz);
+    if (next11 - curr11 > 365) {
+      const leapOffNext = getLeapMonthOffset(curr11, tz);
+      if (leapOffNext === 1) return 11;
+      if (leapOffNext === 2) return 12;
+    }
+    return 0;
   }
 
   const api = { solarToLunar, lunarToSolar, formatLunarDayShort, formatLunarFull, getLeapMonthOfYear, jdFromDate, jdToDate };

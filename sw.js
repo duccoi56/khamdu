@@ -1,5 +1,5 @@
-// Kham Dư v31.5 — Service Worker 2 tầng cache độc lập (Shell + 145 Tranh bất biến)
-const SHELL_CACHE = 'kham-du-v31-5-offline';
+// Kham Dư v31.6 — Service Worker 2 tầng cache độc lập (Shell + 145 Tranh bất biến)
+const SHELL_CACHE = 'kham-du-v31-6-offline';
 const MEDIA_CACHE = 'kham-du-plates-v4';
 
 // Tầng 1: Core Shell gọn nhẹ (bỏ icon-1024.png ~91 KB khỏi precache)
@@ -13,11 +13,15 @@ const CORE_ASSETS = [
   './js/lunar-vn.js',
   './js/a11y-enhancer.js',
   './js/ui-v31.js',
+  './js/before-after.js',
   './css/editorial-v31.css',
   './data/glossary.js',
   './data/articles.js',
   './data/study-data.js',
   './data/cases-and-compare.js',
+  './data/star-combos.js',
+  './data/plates-catalog.js',
+  './data/gallery-catalog.js',
   './manifest.webmanifest',
   './favicon.ico',
   './icons/favicon-32.png',
@@ -180,6 +184,7 @@ const IMAGE_ASSETS = [
 ];
 
 const ALL_IMAGES = [...HERO_PLATES, ...IMAGE_ASSETS];
+const THUMB_ASSETS = ALL_IMAGES.map((p) => p.replace('./assets/', './assets/thumbs/'));
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
@@ -230,6 +235,7 @@ self.addEventListener('fetch', (e) => {
   }
 
   const isPlate = url.pathname.includes('/assets/') && url.pathname.endsWith('.webp');
+  const isThumb = isPlate && url.pathname.includes('/assets/thumbs/');
   const targetCacheName = isPlate ? MEDIA_CACHE : SHELL_CACHE;
 
   e.respondWith(
@@ -243,7 +249,16 @@ self.addEventListener('fetch', (e) => {
             }
             return res;
           })
-          .catch(() => new Response('', { status: 503, statusText: 'Offline' }));
+          .catch(async () => {
+            if (isThumb) {
+              const fileName = url.pathname.split('/assets/thumbs/')[1];
+              if (fileName) {
+                const fullHit = await cache.match('./assets/' + fileName);
+                if (fullHit) return fullHit;
+              }
+            }
+            return new Response('', { status: 503, statusText: 'Offline' });
+          });
       })
     )
   );
@@ -251,9 +266,12 @@ self.addEventListener('fetch', (e) => {
 
 async function countCachedImages(cache) {
   let cached = 0;
-  for (const asset of ALL_IMAGES) {
-    const hit = await cache.match(asset);
-    if (hit) cached++;
+  for (let i = 0; i < ALL_IMAGES.length; i++) {
+    const [hitFull, hitThumb] = await Promise.all([
+      cache.match(ALL_IMAGES[i]),
+      cache.match(THUMB_ASSETS[i])
+    ]);
+    if (hitFull && hitThumb) cached++;
   }
   return cached;
 }
@@ -277,21 +295,37 @@ self.addEventListener('message', (e) => {
     e.waitUntil((async () => {
       const cache = await caches.open(MEDIA_CACHE);
       let done = 0;
-      const missing = [];
-      for (const asset of ALL_IMAGES) {
-        if (await cache.match(asset)) done++;
-        else missing.push(asset);
+      const missingPairs = [];
+      for (let i = 0; i < ALL_IMAGES.length; i++) {
+        const full = ALL_IMAGES[i];
+        const thumb = THUMB_ASSETS[i];
+        const [hitFull, hitThumb] = await Promise.all([
+          cache.match(full),
+          cache.match(thumb)
+        ]);
+        if (hitFull && hitThumb) done++;
+        else missingPairs.push({ full, thumb, needFull: !hitFull, needThumb: !hitThumb });
       }
       reply({ type: 'PREFETCH_PROGRESS', done, total: ALL_IMAGES.length });
       const BATCH = 6;
-      for (let i = 0; i < missing.length; i += BATCH) {
-        const chunk = missing.slice(i, i + BATCH);
-        await Promise.allSettled(chunk.map(async (asset) => {
-          const res = await fetch(asset, { cache: 'reload' });
-          if (res && res.ok) {
-            await cache.put(asset, res.clone());
-            done++;
+      for (let i = 0; i < missingPairs.length; i += BATCH) {
+        const chunk = missingPairs.slice(i, i + BATCH);
+        await Promise.allSettled(chunk.map(async (pair) => {
+          let fullOk = !pair.needFull;
+          let thumbOk = !pair.needThumb;
+          const jobs = [];
+          if (pair.needFull) {
+            jobs.push(fetch(pair.full, { cache: 'reload' }).then(async (res) => {
+              if (res && res.ok) { await cache.put(pair.full, res.clone()); fullOk = true; }
+            }).catch(() => {}));
           }
+          if (pair.needThumb) {
+            jobs.push(fetch(pair.thumb, { cache: 'reload' }).then(async (res) => {
+              if (res && res.ok) { await cache.put(pair.thumb, res.clone()); thumbOk = true; }
+            }).catch(() => {}));
+          }
+          await Promise.all(jobs);
+          if (fullOk && thumbOk) done++;
         }));
         reply({ type: 'PREFETCH_PROGRESS', done, total: ALL_IMAGES.length });
       }

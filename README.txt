@@ -1,4 +1,4 @@
-KHAM DƯ — CẨM NANG & CÔNG CỤ PHONG THỦY CHÍNH TÔNG (v31.5 · 145 TRANH KIẾN TRÚC · 100% OFFLINE)
+KHAM DƯ — CẨM NANG & CÔNG CỤ PHONG THỦY CHÍNH TÔNG (v31.6 · 145 TRANH KIẾN TRÚC · 100% OFFLINE)
 ======================================================================================================
 
 Điểm mới ở bản v27.0 (Gói Vá QA 1 & 2):
@@ -8,7 +8,7 @@ KHAM DƯ — CẨM NANG & CÔNG CỤ PHONG THỦY CHÍNH TÔNG (v31.5 · 145 TRA
 - Nâng cấp Service Worker (lọc riêng yêu cầu GET + fallback offline về ./index.html) và chống kéo cuộn nền trên iOS Safari (.ios-sheet overscroll-behavior: contain).
 - Đồng bộ phiên bản v27.0 trong tệp sao lưu JSON và tài liệu hướng dẫn.
 
-Tổng quan toàn bộ tính năng hiện có (v31.5):
+Tổng quan toàn bộ tính năng hiện có (v31.6):
 - 21 Chương học chuyên sâu (kèm hộp Ghi nhớ nhanh và trích dẫn ẩn 3 lớp Kinh điển · Drive · Hiệu đính).
 - 212 Thuật ngữ chuẩn chữ Hán phồn thể (212/212 thuật ngữ đủ trường & gắn thẻ chạm-giải-nghĩa trực tiếp trong bài; 0 mục mồ côi; đã đối chiếu trực tiếp 12/36 tập Drive).
 - 64 câu Mini-Quiz (đảo phương án ngẫu nhiên, cân bằng độ dài) + Bài kiểm tra cuối khóa 20 câu + 47 Thẻ Ghi Nhớ (Flashcards, 0 thẻ bị cắt, ≤ 160 ký tự) có bộ lọc "Chỉ ôn chưa thuộc".
@@ -16,7 +16,13 @@ Tổng quan toàn bộ tính năng hiện có (v31.5):
 - 6 Công cụ tính toán thực chiến (Quái Mệnh Lập Xuân, Thước Lỗ Ban 52.2/42.9/38.8 cm, Tinh Bàn 24 Sơn + Thế Quái + Lưu Niên 2025–2035, Áp Mặt Bằng, Trạch Nhật 2025–2030, Khảo sát Loan Đầu 39 mục (13 mục × 3 loại nhà, đủ 3 mức chi phí)) + Trợ lý 5 Bước + Bảng Tra Nhanh 1 Trang + 3 Sơ đồ Trực quan Nhập môn + Lộ trình 30 Ngày.
 
 Hướng dẫn mở nhanh:
-- Mở trực tiếp tệp index.html trên trình duyệt, hoặc triển khai thư mục kham-du-v31.5 lên máy chủ tĩnh/HTTPS và chọn "Thêm vào Màn hình chính" (Add to Home Screen) trên iPhone/iPad để dùng như ứng dụng offline 100%.
+- Mở trực tiếp tệp index.html trên trình duyệt, hoặc triển khai thư mục kham-du-v31.6 lên máy chủ tĩnh/HTTPS và chọn "Thêm vào Màn hình chính" (Add to Home Screen) trên iPhone/iPad để dùng như ứng dụng offline 100%.
+
+
+=== v31.6 (Đợt 1 + Đợt 2 + Đợt 3: Kiểm toán toàn diện, Nâng cấp Thị giác, Slider Án lệ & Tách mô-đun) ===
+- Vá lỗi cốt lõi (Đợt 1): Sửa tháng 11 nhuận năm 2033 & biên tháng 12 nhuận trong Lịch Âm (js/lunar-vn.js, 0 lỗi 1901–2099); cache đầy đủ 145 ảnh thumbnail + fallback offline trong Service Worker (sw.js); bổ sung đủ utility CSS còn thiếu (nút đóng 44×44px, Flashcard 210px, banner PWA căn giữa); nâng chuẩn tương phản WCAG AA Dark/OLED (--accent-solid 5.26:1, OLED --bad 6.35:1, đồng bộ Lightbox Giấy gốc); sửa badge "Đang đọc X%" đè tiêu đề mobile, ẩn visibility/aria-hidden cho .ios-sheet đóng, xóa trùng lặp Toast & Progress Bar, cập nhật readMinutes thực tế 21 chương.
+- Trải nghiệm Đọc & Điều hướng (Đợt 2): Hợp nhất Command Palette ⌘K / Ctrl+K / / (8 phạm vi, tìm 8 công cụ, phím ↑↓/Enter/Esc, focus trap); thêm Desktop hover popover cho 212 thuật ngữ (#kd-term-popover); neo thanh tiến độ sát y=0 trong Zen Mode; Drop Cap thông minh không tách chữ khỏi nút thuật ngữ (Ch 13); Toast xuống dưới navbar; 6 tab Công cụ gọn 1 hàng trên Desktop; Lịch Trạch Nhật Mobile hiện đủ tên 12 Trực; hiệu ứng mờ mép .kd-scroll-fade.
+- Nâng cấp Cao cấp & Kiến trúc (Đợt 3): Slider kéo so sánh Trước → Sau tương tác cho 16 sơ đồ Án lệ (js/before-after.js) + nút chuyển Song song + Lightbox cắt riêng nửa Trước/Sau; đưa dải 4 Lối tắt Thực địa & ô Lọc nhanh 21 chương lên ngay đầu Thư viện; nâng cấp mỹ thuật Bản in Báo cáo Khảo sát A4 WYSIWYG giấy ngà có dấu triện Chu Sa & thanh điểm 70/20/10 (cả Dark/OLED & bản tải .html); tách ~126 KB dữ liệu tĩnh sang data/star-combos.js, data/plates-catalog.js, data/gallery-catalog.js (index.html giảm từ 942 KB còn ~815 KB).
 
 
 === v27.4 (Hoàn thiện Gói 1 + Gói 2 + Gói 3) ===

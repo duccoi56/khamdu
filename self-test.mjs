@@ -54,6 +54,10 @@ const MODULE_FILES = [
   "data/articles.js",
   "data/study-data.js",
   "data/cases-and-compare.js",
+  "data/star-combos.js",
+  "data/plates-catalog.js",
+  "data/gallery-catalog.js",
+  "js/before-after.js",
 ];
 const moduleContents = MODULE_FILES.map(f => fs.readFileSync(path.join(__dirname, f), "utf8"));
 const fullText = html + "\n" + moduleContents.join("\n");
@@ -542,6 +546,88 @@ check("16. Chống hồi quy 6 lỗi kiểm toán sâu (v31.1)", () => {
   // 16e. textarea #hp-note đã thoát ký tự HTML
   assert(html.includes('id="hp-note"') && html.includes("_esc(f.note"), "textarea #hp-note chưa thoát ký tự HTML");
   return "0 NaN% · 145 thumbs regex OK · ⌘K Term/Lightbox OK · 0 trùng navbar · TTS & hp-note OK";
+});
+
+// 17. Chống hồi quy toàn bộ lỗi Đợt 1 + Đợt 2 (v31.6)
+check("17. Kiểm định Đợt 1 + Đợt 2 (v31.6): Lịch âm 2033, ⌘K hợp nhất, OLED, Zen, THUMB_ASSETS & WCAG", () => {
+  // 17a. Lịch âm 2033 (tháng 11 nhuận) & biên tháng 12 nhuận
+  const sbLun = { module: { exports: {} }, exports: {} };
+  vm.createContext(sbLun);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "js/lunar-vn.js"), "utf8"), sbLun);
+  const L = sbLun.module.exports;
+  assert(L.getLeapMonthOfYear(2033) === 11, `Năm 2033 phải nhuận tháng 11 (nhận ${L.getLeapMonthOfYear(2033)})`);
+  assert(L.getLeapMonthOfYear(2034) === 0, `Năm 2034 không có tháng nhuận (nhận ${L.getLeapMonthOfYear(2034)})`);
+  const s2034 = L.lunarToSolar(15, 11, 2033, 1);
+  assert(s2034 && s2034.d === 5 && s2034.m === 1 && s2034.y === 2034, `15/11 nhuận 2033 lệch: ${JSON.stringify(s2034)}`);
+
+  // 17b. Không còn xung đột Cmd/Ctrl+K trong index.html
+  assert(html.includes("KhamDuUI31.openGlobalSearch()"), "openSpotlight chưa ủy quyền sang KhamDuUI31.openGlobalSearch");
+  assert(!/e\.key\.toLowerCase\(\)\s*===\s*["']k["']/.test(html), "index.html vẫn còn listener Cmd/Ctrl+K trùng lặp");
+
+  // 17c. OLED parity & Zen mode progress bar
+  const oledIdx = html.indexOf('[data-theme="oled"] {');
+  const rootIdx = html.indexOf(':root {');
+  assert(oledIdx > rootIdx, '[data-theme="oled"] { phải đứng sau :root {');
+  const oledBlock = html.slice(oledIdx, html.indexOf("}", oledIdx) + 1);
+  assert(oledBlock.includes("--bad:") && oledBlock.includes("--ink-seal:") && oledBlock.includes("--shadow-sheet:"), '[data-theme="oled"] thiếu biến --bad / --ink-seal / --shadow-sheet');
+  assert(html.includes('_curTh === "oled"'), "Lightbox chưa bật nút Giấy gốc cho OLED");
+  assert(!html.includes('id="read-progress-wrap"') && !html.includes('id="kd-toast"'), "Vẫn còn #read-progress-wrap hoặc #kd-toast thừa");
+
+  // 17d. Nhãn Đang đọc, thời lượng đọc, SW thumbnails
+  assert(html.includes('card.querySelector("h3")'), "decorateLibraryResumeBadges chưa ưu tiên h3");
+  assert(html.includes("art.readMinutes"), "getArticleEstimatedMins chưa ưu tiên art.readMinutes");
+  assert(sw.includes("THUMB_ASSETS") && sw.includes("/assets/thumbs/"), "sw.js chưa cache 145 thumbnails trong MEDIA_CACHE");
+
+  // 17e. CSS utilities, WCAG accent-solid, Zen bar, Popover & Tool Search
+  const cssTxt = fs.readFileSync(path.join(__dirname, "css/editorial-v31.css"), "utf8");
+  for (const tok of [".w-11", ".min-h-\\[210px\\]", ".bg-transparent", "--accent-solid", "#kd-term-popover", "body.zen-mode.in-article-view #read-progress-track"]) {
+    assert(cssTxt.includes(tok), `editorial-v31.css thiếu ${tok}`);
+  }
+  const sbUi = { ARTICLES, GLOSSARY, CASE_STUDIES };
+  vm.createContext(sbUi);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "js/sanitize.js"), "utf8"), sbUi);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "js/search-vn.js"), "utf8"), sbUi);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "js/ui-v31.js"), "utf8"), sbUi);
+  const toolGroups = sbUi.KhamDuUI31.buildGlobalSearchResults("la kinh", "tools");
+  assert(toolGroups.length === 1 && toolGroups[0].items.some(it => it.type === "tool" && it.id === "compass"), "Tìm kiếm công cụ 'la kinh' thất bại");
+  return "Lịch âm 2033 OK · ⌘K hợp nhất OK · OLED/Zen/Toast sạch · THUMB_ASSETS · WCAG & Hover Popover OK";
+});
+
+// 18. Kiểm định Đợt 3 (v31.6): Tách mô-đun ~126 KB, Slider Trước/Sau 16 Án lệ, Lối tắt trên đầu Thư viện & Bản in A4
+check("18. Kiểm định Đợt 3 (v31.6): Tách mô-đun, Slider Trước/Sau, Lối tắt Thư viện & Bản in A4", () => {
+  const newMods = ["data/star-combos.js", "data/plates-catalog.js", "data/gallery-catalog.js", "js/before-after.js"];
+  for (const f of newMods) {
+    assert(fs.existsSync(path.join(__dirname, f)), `Thiếu tệp mới ${f}`);
+    assert(html.includes(`./${f}`), `index.html thiếu thẻ nạp ./${f}`);
+    assert(sw.includes(`./${f}`), `sw.js CORE_ASSETS thiếu ./${f}`);
+  }
+  const htmlSizeKb = Math.round(Buffer.byteLength(html, "utf8") / 1024);
+  assert(htmlSizeKb < 860, `index.html sau khi tách mô-đun vẫn lớn (${htmlSizeKb} KB >= 860 KB)`);
+
+  // Slider Trước/Sau + mũi tên Bắc
+  const r0 = mainJs.indexOf("function renderCaseDiagramSVG(type)");
+  const r1 = mainJs.indexOf("\n    // ====", r0);
+  const sbD = {};
+  vm.createContext(sbD);
+  vm.runInContext(mainJs.slice(r0, r1) + "\nthis.R = renderCaseDiagramSVG;", sbD);
+  const baHtml = sbD.R("apt-xuyenduong");
+  assert(baHtml.includes("kd-ba-stage") && baHtml.includes("kd-ba-range") && baHtml.includes("kd-ba-mode-btn"), "renderCaseDiagramSVG chưa xuất slider Trước/Sau");
+  assert((baHtml.match(/class="north-arrow"/g) || []).length >= 2, "renderCaseDiagramSVG thiếu mũi tên Bắc");
+
+  // Lối tắt thực địa nằm phía trên danh sách chương
+  const libStart = html.indexOf("function renderReadLibrary()");
+  const libEnd = html.indexOf("function renderArticleDetail()", libStart);
+  const libFn = html.slice(libStart, libEnd);
+  assert(libFn.indexOf("kd-quick-tools-bar") > 0 && libFn.indexOf("kd-quick-tools-bar") < libFn.indexOf("activeModules.map"), "kd-quick-tools-bar chưa đưa lên trên danh sách chương");
+
+  // Lightbox raster split, badge guard, wealth/health describeNow & Bản in A4
+  assert(html.includes("lbState.isRasterBA") && html.includes("KhamDuBA.applyLightboxSplit"), "Lightbox chưa kích hoạt cắt Trước/Sau cho ảnh raster");
+  assert(html.includes(".lb-canvas > svg"), "CSS Lightbox phải dùng .lb-canvas > svg để không phóng to mũi tên Bắc");
+  assert(!html.includes("sum.wealth.dir") && !html.includes("sum.health.dir"), "Vẫn còn lỗi sum.wealth.dir / sum.health.dir gây chữ undefined");
+  const cssTxt = fs.readFileSync(path.join(__dirname, "css/editorial-v31.css"), "utf8");
+  assert(cssTxt.includes("@page") && cssTxt.includes(".kd-a4-masthead") && cssTxt.includes(".kd-ba-stage"), "editorial-v31.css thiếu CSS Slider hoặc Bản in A4");
+  assert(cssTxt.includes(".lb-canvas .case-north-badge") && cssTxt.includes("top: auto !important"), "editorial-v31.css thiếu bảo vệ .case-north-badge hoặc top: auto !important cho .kd-ba-north");
+  return `index.html ${htmlSizeKb} KB · 4 mô-đun mới · Slider Trước/Sau · Lối tắt đầu Thư viện · A4 WYSIWYG OK`;
 });
 
 console.log(`\n=== KẾT QUẢ: ${passed}/${passed + failed} ĐẠT${failed ? ` · ${failed} LỖI` : " · SẴN SÀNG PHÁT HÀNH"} ===`);

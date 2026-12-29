@@ -1,10 +1,10 @@
-// Kham Dư v30.0 — Bộ kiểm thử E2E tự động (Playwright)
+// Kham Dư v31.6 — Bộ kiểm thử E2E tự động (Playwright)
 // Chạy cục bộ: npm run test:e2e
 import { test, expect } from "@playwright/test";
 
 const BASE = process.env.KD_BASE_URL || "http://localhost:4173";
 
-test.describe("Kham Dư v30.0 — Kiểm thử E2E đa thiết bị", () => {
+test.describe("Kham Dư v31.6 — Kiểm thử E2E đa thiết bị", () => {
   test("1. Mở trang chủ, nạp đủ 9 mô-đun JS & không có lỗi console", async ({ page }) => {
     const errors = [];
     page.on("pageerror", (err) => errors.push(String(err)));
