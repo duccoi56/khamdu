@@ -1,8 +1,8 @@
-// Kham Dư v31.1 — Service Worker 2 tầng cache độc lập (Shell + 145 Tranh bất biến)
-const SHELL_CACHE = 'kham-du-v31-1-offline';
+// Kham Dư v31.2 — Service Worker 2 tầng cache độc lập (Shell + 145 Tranh bất biến)
+const SHELL_CACHE = 'kham-du-v31-2-offline';
 const MEDIA_CACHE = 'kham-du-plates-v2';
 
-// Tầng 1: Core Shell gọn nhẹ (bỏ icon-1024.png nặng 1.15 MB khỏi precache)
+// Tầng 1: Core Shell gọn nhẹ (bỏ icon-1024.png ~91 KB khỏi precache)
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -2,14 +2,13 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <!-- Kham Dư v31.1 -->
+  <!-- Kham Dư v31.2 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Kham Dư" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0F6A56" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230F766E'/%3E%3Ccircle cx='90' cy='90' r='64' fill='none' stroke='%23D4AF37' stroke-width='3' stroke-dasharray='6 4'/%3E%3Ctext x='90' y='112' text-anchor='middle' font-size='78' font-weight='700' fill='%23FFFFFF' font-family='serif'%3E%E5%A0%AA%3C/text%3E%3C/svg%3E" />
   <title>Kham Dư — Cẩm Nang Đọc, Tra Cứu &amp; Ứng Dụng Phong Thủy</title>
   <style id="offline-tailwind">
     /* 100% Offline Preflight & Compiled Utility Engine (Zero CDN) */
@@ -323,7 +322,8 @@
       opacity: 0;
       pointer-events: none;
     }
-    #ios-navbar, #ios-tabbar {
+    body.in-article-view #ios-navbar,
+    body.in-article-view #ios-tabbar {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
     }
     #kd-zen-exit-btn {
@@ -780,10 +780,16 @@
       font-family: var(--font-ui);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      min-height: 100%;
     }
-    body {
+    #app-main {
       overflow-x: clip;
+    }
+    /* iOS Safari GPU layer stability for fixed chrome */
+    #ios-navbar, #ios-tabbar {
+      -webkit-transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
     }
 
     /* Frosted Paper Navigation & Tab Bar */
@@ -1607,13 +1613,13 @@
     }
   </style>
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" type="image/x-icon" href="favicon.ico" />
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png" />
-  <link rel="apple-touch-startup-image" href="icons/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
-  <link rel="apple-touch-startup-image" href="icons/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" />
-  <link rel="apple-touch-startup-image" href="icons/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" />
-  <link rel="stylesheet" href="./css/editorial-v31.css" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=31.2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=31.2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=31.2" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1170x2532.png?v=31.2" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1179x2556.png?v=31.2" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1290x2796.png?v=31.2" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="stylesheet" href="./css/editorial-v31.css?v=31.2" />
 </head>
 <body data-theme="light" data-font="sans">
 
@@ -1629,7 +1635,7 @@
   </div>
 
   <!-- Sticky iOS Navigation Bar -->
-  <header id="ios-navbar" class="ios-glass fixed top-0 left-0 right-0 z-40 border-b transition-colors" style="border-color: var(--border-hairline); padding-top: env(safe-area-inset-top, 0px);">
+  <header id="ios-navbar" class="ios-glass fixed top-0 left-0 right-0 z-40 border-b" style="border-color: var(--border-hairline); padding-top: env(safe-area-inset-top, 0px);">
     <div class="max-w-2xl mx-auto px-4 h-[52px] flex items-center justify-between gap-2">
       <div class="flex items-center min-w-[76px]">
         <button id="nav-back-btn" class="hidden items-center gap-0.5 text-[16px] font-medium -ml-1.5 px-1.5 py-1 rounded-lg active:opacity-60" style="color: var(--accent);">
@@ -1781,7 +1787,7 @@
         <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent);">Luyện mắt thực chiến</div>
         <h2 id="vq-sheet-title" class="font-editorial text-[18px] font-bold tracking-tight">Nhìn Bản vẽ · Đoán Lỗi &amp; Hóa giải</h2>
       </div>
-      <button type="button" class="close-sheet-btn w-11 h-11 rounded-full flex items-center justify-center" style="background: var(--bg-subtle); color: var(--text-secondary);" aria-label="Đóng">
+      <button type="button" class="sheet-close-btn w-11 h-11 rounded-full flex items-center justify-center" style="background: var(--bg-subtle); color: var(--text-secondary);" aria-label="Đóng">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
@@ -1796,7 +1802,7 @@
         <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent);">Công cụ chốt mua / thuê</div>
         <h2 id="hc-sheet-title" class="font-editorial text-[18px] font-bold tracking-tight">So sánh 2 Phương án Nhà ở</h2>
       </div>
-      <button type="button" class="close-sheet-btn w-11 h-11 rounded-full flex items-center justify-center" style="background: var(--bg-subtle); color: var(--text-secondary);" aria-label="Đóng">
+      <button type="button" class="sheet-close-btn w-11 h-11 rounded-full flex items-center justify-center" style="background: var(--bg-subtle); color: var(--text-secondary);" aria-label="Đóng">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
@@ -1861,7 +1867,7 @@
       <div class="ios-segmented grid-cols-3">
         <button type="button" class="ios-seg-btn fc-deck-btn active" data-deck="terms">30 Nhập môn</button>
         <button type="button" class="ios-seg-btn fc-deck-btn" data-deck="stars">9 Sao Vận 9</button>
-        <button type="button" class="ios-seg-btn fc-deck-btn" data-deck="bagua">8 Quái · 24 Sơn</button>
+        <button type="button" class="ios-seg-btn fc-deck-btn" data-deck="bagua">24 Sơn</button>
       </div>
     </div>
     <div id="flashcard-body" class="px-5 py-3 overflow-y-auto space-y-3"></div>
@@ -1921,7 +1927,7 @@
     <div class="px-5 pt-3 pb-1">
       <div class="ios-segmented grid-cols-3">
         <button type="button" class="ios-seg-btn vb-tab-btn active" data-vbtab="elem">Ngũ Hành</button>
-        <button type="button" class="ios-seg-btn vb-tab-btn" data-vbtab="bagua">Bát Quái · 24 Sơn</button>
+        <button type="button" class="ios-seg-btn vb-tab-btn" data-vbtab="bagua">Bát Quái</button>
         <button type="button" class="ios-seg-btn vb-tab-btn" data-vbtab="star">Đọc Tinh Bàn</button>
       </div>
     </div>
@@ -3155,7 +3161,7 @@
       let y = parseInt(year, 10);
       const m = parseInt(month, 10) || 6;
       const d = parseInt(day, 10) || 15;
-      if (isNaN(y) || y < 1900 || y > 2100) return null;
+      if (isNaN(y) || y < 1900 || y > 2099) return null;
       const lx = getLapXuanVN(y);
       const beforeLapXuan = (m < lx.month) || (m === lx.month && d < lx.day);
       const onLapXuanDay = (m === lx.month && d === lx.day);
@@ -4972,6 +4978,8 @@
     // 7. APPEARANCE & SHEETS
     // =========================================================================
     function applyAppearance() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.documentElement.style.colorScheme = (state.theme === "dark" || state.theme === "oled") ? "dark" : "light";
       document.body.setAttribute("data-theme", state.theme);
       const _tcMap = { light: "#F6F3EC", sepia: "#F2E9D5", dark: "#131413", oled: "#000000" };
       const _tcMeta = document.querySelector('meta[name="theme-color"]');
@@ -5265,11 +5273,11 @@
               <p class="text-[13.5px] mt-0.5" style="color: var(--text-secondary);">${topic.subtitle}</p>
             </div>
 
-            <div class="ios-segmented grid-cols-4">
-              <button type="button" class="ios-seg-btn cmp-mode-btn ${mode === "all" ? "active" : ""}" data-mode="all">Cả 3 phái</button>
-              <button type="button" class="ios-seg-btn cmp-mode-btn ${mode === "loan-dau" ? "active" : ""}" data-mode="loan-dau">Loan Đầu</button>
-              <button type="button" class="ios-seg-btn cmp-mode-btn ${mode === "bat-trach" ? "active" : ""}" data-mode="bat-trach">Bát Trạch</button>
-              <button type="button" class="ios-seg-btn cmp-mode-btn ${mode === "huyen-khong" ? "active" : ""}" data-mode="huyen-khong">Huyền Không</button>
+            <div class="ios-segmented flex overflow-x-auto no-scrollbar">
+              <button type="button" class="ios-seg-btn cmp-mode-btn shrink-0 px-2.5 ${mode === "all" ? "active" : ""}" data-mode="all">Cả 3</button>
+              <button type="button" class="ios-seg-btn cmp-mode-btn shrink-0 px-2.5 ${mode === "loan-dau" ? "active" : ""}" data-mode="loan-dau">Loan Đầu</button>
+              <button type="button" class="ios-seg-btn cmp-mode-btn shrink-0 px-2.5 ${mode === "bat-trach" ? "active" : ""}" data-mode="bat-trach">Bát Trạch</button>
+              <button type="button" class="ios-seg-btn cmp-mode-btn shrink-0 px-2.5 ${mode === "huyen-khong" ? "active" : ""}" data-mode="huyen-khong">Huyền Không</button>
             </div>
 
             <div class="space-y-3">
@@ -6288,7 +6296,7 @@
               <!-- Overlay Mode Switcher -->
               <div class="ios-segmented grid-cols-3">
                 <button type="button" class="ios-seg-btn fp-overlay-btn ${mode === "huyen-khong" ? "active" : ""}" data-mode="huyen-khong">Cửu Cung HK</button>
-                <button type="button" class="ios-seg-btn fp-overlay-btn ${mode === "la-kinh" ? "active" : ""}" data-mode="la-kinh">La Kinh 24 Sơn</button>
+                <button type="button" class="ios-seg-btn fp-overlay-btn ${mode === "la-kinh" ? "active" : ""}" data-mode="la-kinh">La Kinh</button>
                 <button type="button" class="ios-seg-btn fp-overlay-btn ${mode === "bat-trach" ? "active" : ""}" data-mode="bat-trach">Bát Trạch</button>
               </div>
             </div>
@@ -7747,7 +7755,7 @@
                 ${state.confirmResetStep ? "Chạm thêm 1 lần nữa để xác nhận xóa toàn bộ" : "Đặt lại dữ liệu ứng dụng"}
               </button>
             </div>
-            <p class="text-center text-[11.5px] pt-1" style="color: var(--text-tertiary);">Kham Dư v31.1 · Kiểm định toàn diện (${ARTICLES.length} Chương · ${Object.values(CHAPTER_QUIZZES).reduce((s, q) => s + q.length, 0)} Quiz · ${Object.keys(GLOSSARY).length} Thuật ngữ · 47 Flashcards) · 100% Offline</p>
+            <p class="text-center text-[11.5px] pt-1" style="color: var(--text-tertiary);">Kham Dư v31.2 · Kiểm định toàn diện (${ARTICLES.length} Chương · ${Object.values(CHAPTER_QUIZZES).reduce((s, q) => s + q.length, 0)} Quiz · ${Object.keys(GLOSSARY).length} Thuật ngữ · 47 Flashcards) · 100% Offline</p>
           </div>
         `;
       }
@@ -7791,7 +7799,7 @@
                 <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm" style="background: var(--accent-soft); color: var(--accent);">Aa</span>
                 <div>
                   <div class="text-[15px] font-semibold">Tùy chỉnh cỡ chữ, nền đọc &amp; trích dẫn</div>
-                  <div class="text-[12.5px]" style="color: var(--text-tertiary);">Đang dùng: ${state.theme === "light" ? "Sáng" : state.theme === "sepia" ? "Giấy ấm" : "Tối"} · ${state.fontSize}pt</div>
+                  <div class="text-[12.5px]" style="color: var(--text-tertiary);">Đang dùng: ${state.theme === "light" ? "Sáng" : state.theme === "sepia" ? "Giấy cổ" : state.theme === "oled" ? "OLED" : "Tối"} · ${state.fontSize}pt</div>
                 </div>
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4" style="color: var(--text-tertiary);"></i>
@@ -7844,17 +7852,6 @@
           }
         });
       });
-
-      // Quick resume
-      const resumeBtn = document.getElementById("quick-resume-btn");
-      if (resumeBtn) {
-        resumeBtn.addEventListener("click", () => {
-          const next = ARTICLES.find(a => !state.readDone.includes(a.id)) || ARTICLES[0];
-          state.articleId = next.id;
-          render();
-          window.scrollTo(0, 0);
-        });
-      }
 
       // Read library search (diacritic-insensitive, preserves focus)
       const rSearch = document.getElementById("read-search-input");
@@ -8445,7 +8442,7 @@
       function buildBackupJSON() {
         return JSON.stringify({
           app: "Kham Du - Phong Thuy Chinh Tong",
-          version: "31.1",
+          version: "31.2",
           exportedAt: new Date().toISOString(),
           data: state
         }, null, 2);
@@ -8647,6 +8644,9 @@
     document.getElementById("close-appearance-sheet").addEventListener("click", () => closeAllSheets());
     document.getElementById("close-term-sheet").addEventListener("click", () => closeAllSheets());
     document.getElementById("sheet-backdrop").addEventListener("click", () => closeAllSheets());
+    document.addEventListener("click", (e) => {
+      if (e.target.closest(".sheet-close-btn")) closeAllSheets();
+    });
 
     document.querySelectorAll(".theme-opt").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -8714,6 +8714,40 @@
       }
       lastScrollY = y;
     }, { passive: true });
+
+    // iOS Safari / PWA safeguard: keep fixed navbar & tabbar pinned when keyboard or visualViewport shifts
+    (function initIOSFixedChromeGuard() {
+      const nb = document.getElementById("ios-navbar");
+      const tb = document.getElementById("ios-tabbar");
+      if (!nb && !tb) return;
+      const syncVV = () => {
+        if (document.body.classList.contains("zen-mode") && document.body.classList.contains("in-article-view")) return;
+        const vv = window.visualViewport;
+        if (!vv || Math.abs(vv.scale - 1) > 0.02) return;
+        const off = Math.round(vv.offsetTop || 0);
+        if (nb) nb.style.top = off > 1 ? off + "px" : "0px";
+        if (tb && !tb.classList.contains("focus-hidden")) {
+          const bottomGap = Math.round(window.innerHeight - vv.height - (vv.offsetTop || 0));
+          tb.style.bottom = bottomGap > 2 ? bottomGap + "px" : "0px";
+        }
+      };
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", syncVV, { passive: true });
+        window.visualViewport.addEventListener("scroll", syncVV, { passive: true });
+      }
+      document.addEventListener("focusout", (e) => {
+        const tag = e.target && e.target.tagName;
+        if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") {
+          setTimeout(() => {
+            if (nb) nb.style.top = "0px";
+            if (tb) tb.style.bottom = "0px";
+            if (window.visualViewport && Math.abs(window.visualViewport.offsetTop || 0) > 1) {
+              window.scrollTo(window.scrollX, window.scrollY);
+            }
+          }, 80);
+        }
+      });
+    })();
 
     // Delegated Quick TOC smooth scroll
     document.addEventListener("click", (e) => {
@@ -12624,7 +12658,7 @@ function closeDiagramLightbox() {
         </div>
 
         <div class="pt-2 border-t text-[11px] flex items-center justify-between" style="border-color: var(--border-hairline); color: var(--text-tertiary);">
-          <span>Nguồn quy ước: Kham Dư v31.1 (70% Loan Đầu · 20% Huyền Không · 10% Bát Trạch)</span>
+          <span>Nguồn quy ước: Kham Dư v31.2 (70% Loan Đầu · 20% Huyền Không · 10% Bát Trạch)</span>
           <span>100% Offline · Không dùng vật phẩm mê tín</span>
         </div>
       `;
@@ -12718,7 +12752,7 @@ function closeDiagramLightbox() {
       const todayStr = new Date().toLocaleDateString("vi-VN");
       const issues = (sum.activeIssues || []);
       const lines = [
-        `KHAM DƯ v31.1 · TÓM TẮT KHẢO SÁT NHÀ Ở`,
+        `KHAM DƯ v31.2 · TÓM TẮT KHẢO SÁT NHÀ Ở`,
         `Nhà: ${auditWiz.name} (${todayStr})`,
         `Vận ${auditWiz.period} · Hướng ${auditWiz.deg}° (${sum.chart.sitting.name} Tọa – ${sum.chart.facing.name} Hướng)`,
         `Tổng điểm: ${sum.total}/100 (${sum.grade.label})`,
@@ -13258,7 +13292,7 @@ function closeDiagramLightbox() {
       // Editorial Header
       ctx.fillStyle = "#0F6A56";
       ctx.font = "bold 20px Georgia, serif";
-      ctx.fillText(`KHAM DƯ v31.1 · Tọa ${chart.sitting.name} Hướng ${chart.facing.name} (${chart.deg.toFixed(1)}°) · Vận ${chart.period}`, pad, 34);
+      ctx.fillText(`KHAM DƯ v31.2 · Tọa ${chart.sitting.name} Hướng ${chart.facing.name} (${chart.deg.toFixed(1)}°) · Vận ${chart.period}`, pad, 34);
       ctx.fillStyle = "#5C564C";
       ctx.font = "600 14px -apple-system, BlinkMacSystemFont, sans-serif";
       const modeLbl = state.fpOverlay === "la-kinh" ? "La Kinh 24 Sơn" : state.fpOverlay === "bat-trach" ? "Bát Trạch" : "Cửu Cung Huyền Không";
@@ -13313,7 +13347,7 @@ function closeDiagramLightbox() {
       const knownFc = Array.isArray(state.flashKnown) ? state.flashKnown.length : 0;
 
       const lines = [
-        `# Sổ tay Cá nhân · Kham Dư v31.1`,
+        `# Sổ tay Cá nhân · Kham Dư v31.2`,
         ``,
         `- **Ngày xuất:** ${todayStr}`,
         `- **Tiến độ đọc:** ${doneCh}/${ARTICLES.length} chương`,
@@ -13356,13 +13390,13 @@ function closeDiagramLightbox() {
         lines.push(`_(Chưa tô sáng trích dẫn nào)_`);
       }
       lines.push(`---`);
-      lines.push(`_Xuất từ ứng dụng Kham Dư v31.1 · 100% Offline_`);
+      lines.push(`_Xuất từ ứng dụng Kham Dư v31.2 · 100% Offline_`);
       return lines.join("\n");
     }
 
     function encodeSyncCode() {
       const payload = {
-        v: "31.1",
+        v: "31.2",
         ts: Date.now(),
         readDone: state.readDone || [],
         bookmarks: state.bookmarks || [],
