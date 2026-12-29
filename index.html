@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <!-- Kham Dư v31.3 -->
+  <!-- Kham Dư v31.4 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -1613,13 +1613,13 @@
     }
   </style>
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=31.3" />
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=31.3" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=31.3" />
-  <link rel="apple-touch-startup-image" href="icons/splash-1170x2532.png?v=31.3" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
-  <link rel="apple-touch-startup-image" href="icons/splash-1179x2556.png?v=31.3" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" />
-  <link rel="apple-touch-startup-image" href="icons/splash-1290x2796.png?v=31.3" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" />
-  <link rel="stylesheet" href="./css/editorial-v31.css?v=31.3" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=31.4" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=31.4" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=31.4" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1170x2532.png?v=31.4" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1179x2556.png?v=31.4" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1290x2796.png?v=31.4" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="stylesheet" href="./css/editorial-v31.css?v=31.4" />
 </head>
 <body data-theme="light" data-font="sans">
 
@@ -2119,6 +2119,29 @@
         </button>
       </div>
 
+      <!-- 3-Reading Circular Mean Panel (Magnetic Interference Guard) -->
+      <div class="p-3 rounded-xl space-y-2 border" style="background: var(--bg-card); border-color: var(--border-hairline);">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-[12px] font-bold" style="color: var(--text-primary);">Đo 3 lần lấy trung bình (lọc nhiễu sắt thép)</div>
+          <button type="button" id="compass-readings-reset" class="text-[11.5px] font-semibold active:opacity-60" style="color: var(--text-tertiary);">Xóa</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" class="compass-rec-btn py-2 px-1.5 rounded-xl text-center border active:scale-95 transition-transform" data-slot="0" style="background: var(--bg-subtle); border-color: var(--border-hairline);">
+            <div class="text-[10.5px] font-semibold" style="color: var(--text-tertiary);">Lần 1</div>
+            <div id="compass-slot-0" class="text-[13px] font-bold mt-0.5" style="color: var(--text-primary);">Chạm ghi</div>
+          </button>
+          <button type="button" class="compass-rec-btn py-2 px-1.5 rounded-xl text-center border active:scale-95 transition-transform" data-slot="1" style="background: var(--bg-subtle); border-color: var(--border-hairline);">
+            <div class="text-[10.5px] font-semibold" style="color: var(--text-tertiary);">Lần 2</div>
+            <div id="compass-slot-1" class="text-[13px] font-bold mt-0.5" style="color: var(--text-primary);">Chạm ghi</div>
+          </button>
+          <button type="button" class="compass-rec-btn py-2 px-1.5 rounded-xl text-center border active:scale-95 transition-transform" data-slot="2" style="background: var(--bg-subtle); border-color: var(--border-hairline);">
+            <div class="text-[10.5px] font-semibold" style="color: var(--text-tertiary);">Lần 3</div>
+            <div id="compass-slot-2" class="text-[13px] font-bold mt-0.5" style="color: var(--text-primary);">Chạm ghi</div>
+          </button>
+        </div>
+        <div id="compass-avg-banner" class="hidden text-[12px] font-medium px-2.5 py-2 rounded-lg leading-snug"></div>
+      </div>
+
       <!-- Manual Test / Fine-tune + Magnetic Declination -->
       <div class="p-3 rounded-xl space-y-2.5" style="background: var(--bg-subtle);">
         <div>
@@ -2371,6 +2394,7 @@
   <script src="./js/storage-idb.js"></script>
   <script src="./js/search-vn.js"></script>
   <script src="./js/srs-sm2.js"></script>
+  <script src="./js/lunar-vn.js"></script>
   <script src="./js/a11y-enhancer.js"></script>
   <script src="./js/ui-v31.js"></script>
   <script src="./data/glossary.js"></script>
@@ -2414,6 +2438,8 @@
       fpNorthOffset: 0,       // screen angle of True North (0=Top, 90=Right, 180=Bottom)
       fpOpacity: 0.85,
       fpScale: 0.92,
+      fpImgRot: 0,            // -180..+180 deg rotation for skewed floorplan photo
+      fpImgMirror: false,     // horizontal mirror flip for floorplan photo
       tnYear: 2026,
       tnMonth: 12,
       tnDay: 26,
@@ -2553,6 +2579,8 @@
           fpNorthOffset: state.fpNorthOffset,
           fpOpacity: state.fpOpacity,
           fpScale: state.fpScale,
+          fpImgRot: Number(state.fpImgRot) || 0,
+          fpImgMirror: !!state.fpImgMirror,
           tnYear: state.tnYear,
           tnMonth: state.tnMonth,
           tnDay: state.tnDay,
@@ -6609,14 +6637,29 @@
                       <span>Độ đậm lưới</span>
                       <span id="fp-op-val">${Math.round((state.fpOpacity || 0.85) * 100)}%</span>
                     </div>
-                    <input id="fp-op-slider" type="range" min="25" max="100" step="5" value="${Math.round((state.fpOpacity || 0.85) * 100)}" class="w-full" />
+                    <input id="fp-op-slider" type="range" min="20" max="100" step="5" value="${Math.round((state.fpOpacity || 0.85) * 100)}" class="w-full accent-emerald-700" />
                   </div>
                   <div>
                     <div class="flex justify-between text-[12px] font-semibold mb-1">
                       <span>Tỷ lệ La Kinh</span>
                       <span id="fp-scale-val">${Math.round((state.fpScale || 0.92) * 100)}%</span>
                     </div>
-                    <input id="fp-scale-slider" type="range" min="55" max="125" step="5" value="${Math.round((state.fpScale || 0.92) * 100)}" class="w-full" />
+                    <input id="fp-scale-slider" type="range" min="50" max="180" step="5" value="${Math.round((state.fpScale || 0.92) * 100)}" class="w-full accent-emerald-700" />
+                  </div>
+                </div>
+
+                <!-- Rotate & Mirror Floorplan Photo -->
+                <div class="pt-2.5 border-t space-y-2" style="border-color: var(--border-hairline);">
+                  <div class="flex items-center justify-between text-[12px] font-semibold">
+                    <span>Xoay ảnh mặt bằng (chỉnh nghiêng)</span>
+                    <span id="fp-img-rot-val" style="color: var(--accent);">${(Number(state.fpImgRot) || 0).toFixed(1)}°</span>
+                  </div>
+                  <input id="fp-img-rot-slider" type="range" min="-180" max="180" step="0.5" value="${Number(state.fpImgRot) || 0}" class="w-full accent-emerald-700" aria-label="Xoay ảnh mặt bằng" />
+                  <div class="grid grid-cols-4 gap-1.5">
+                    <button type="button" class="fp-img-rot-quick py-1.5 rounded-lg text-[11.5px] font-semibold border active:opacity-75" data-rot="-90" style="background: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-hairline);">−90°</button>
+                    <button type="button" class="fp-img-rot-quick py-1.5 rounded-lg text-[11.5px] font-semibold border active:opacity-75" data-rot="0" style="background: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-hairline);">0°</button>
+                    <button type="button" class="fp-img-rot-quick py-1.5 rounded-lg text-[11.5px] font-semibold border active:opacity-75" data-rot="90" style="background: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-hairline);">+90°</button>
+                    <button type="button" id="fp-mirror-btn" class="py-1.5 rounded-lg text-[11.5px] font-semibold border active:opacity-75" style="background: ${state.fpImgMirror ? "var(--accent)" : "var(--bg-subtle)"}; color: ${state.fpImgMirror ? "#FFFFFF" : "var(--text-primary)"}; border-color: ${state.fpImgMirror ? "var(--accent)" : "var(--border-hairline)"};">Lật ngang</button>
                   </div>
                 </div>
               </div>
@@ -6770,10 +6813,14 @@
                   const isSel = dr.d === selDayNum;
                   const bg = isSel ? "var(--accent)" : dr.rating === "good" ? "var(--accent-soft)" : dr.rating === "bad" ? "var(--danger-soft)" : dr.rating === "ok" ? "var(--bg-card)" : "var(--bg-subtle)";
                   const fg = isSel ? "#FFFFFF" : dr.rating === "good" ? "var(--accent)" : dr.rating === "bad" ? "var(--danger)" : "var(--text-primary)";
+                  const lun = window.KhamDuLunar ? window.KhamDuLunar.solarToLunar(dr.d, tnM, tnY) : null;
+                  const lunShort = lun ? (lun.d === 1 ? `${lun.d}/${lun.m}${lun.leap ? "*" : ""}` : String(lun.d)) : "";
+                  const lunMark = lun && (lun.d === 1 || lun.d === 15);
                   return `
                     <button type="button" class="tn-day-pick py-1.5 px-0.5 rounded-xl text-center transition-all active:scale-95" data-day="${dr.d}" style="background: ${bg}; color: ${fg}; border: ${isSel ? "1.5px solid var(--accent)" : dr.rating === "ok" ? "1px solid var(--accent-mid)" : "0.5px solid var(--border-hairline)"};">
                       <div class="text-[13px] font-bold leading-tight">${dr.d}</div>
-                      <div class="text-[9px] font-semibold opacity-85 truncate">${dr.truc.name}</div>
+                      ${lunShort ? `<div class="text-[9.5px] font-semibold leading-tight" style="color: ${isSel ? "rgba(255,255,255,0.9)" : (lunMark ? "var(--gold)" : "var(--text-tertiary)")};">${lunShort}</div>` : ""}
+                      <div class="text-[8.5px] font-semibold opacity-80 truncate">${dr.truc.name}</div>
                     </button>
                   `;
                 }).join("")}
@@ -6784,15 +6831,20 @@
                 <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--bg-muted);"></span>Cân nhắc</span>
                 <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--danger);"></span>Kỵ</span>
               </div>
-              <p class="text-[11.5px] leading-relaxed m-0" style="color: var(--text-tertiary);">App xét 12 Trực, xung tọa, xung tuổi, Tuế Phá, Nguyệt Phá và Tam Sát. App chưa xét các thần sát khác theo tháng như Nguyệt Yếm, Kiếp Sát, Thiên Đức, nên việc lớn vẫn cần xem kỹ thêm.</p>
+              <p class="text-[11.5px] leading-relaxed m-0" style="color: var(--text-tertiary);">Số nhỏ dưới ngày dương là ngày Âm lịch (UTC+7 Việt Nam, tô vàng ngày Mùng 1 &amp; Rằm, dấu * là tháng nhuận). App xét 12 Trực, xung tọa, xung tuổi, Tuế Phá, Nguyệt Phá và Tam Sát; việc lớn vẫn nên đối chiếu thêm thần sát tháng.</p>
             </div>
 
             <!-- Selected Day Detail Card -->
+            ${(() => {
+              const selLun = window.KhamDuLunar ? window.KhamDuLunar.solarToLunar(selInfo.d, tnM, tnY) : null;
+              const selLunTxt = selLun ? window.KhamDuLunar.formatLunarFull(selLun) : "";
+              return `
             <div class="ios-card p-4 space-y-2.5">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <div>
                   <div class="text-[12px] font-semibold" style="color: var(--text-tertiary);">Ngày ${String(selInfo.d).padStart(2,"0")}/${String(tnM).padStart(2,"0")}/${tnY} · Tháng tiết khí ${selInfo.solarMonthName}</div>
-                  <h3 class="text-[17.5px] font-bold">Ngày ${selInfo.canChi} · Trực ${selInfo.truc.name}</h3>
+                  ${selLunTxt ? `<div class="text-[12.5px] font-bold mt-0.5" style="color: var(--gold);">Âm lịch: ${selLunTxt}</div>` : ""}
+                  <h3 class="text-[17.5px] font-bold mt-0.5">Ngày ${selInfo.canChi} · Trực ${selInfo.truc.name}</h3>
                 </div>
                 <span class="px-2.5 py-1 rounded-full text-[12px] font-bold" style="background: ${["good", "ok"].includes(selInfo.rating) ? "var(--accent-soft)" : selInfo.rating === "bad" ? "var(--danger-soft)" : "var(--gold-soft)"}; color: ${["good", "ok"].includes(selInfo.rating) ? "var(--accent)" : selInfo.rating === "bad" ? "var(--danger)" : "var(--gold)"};">
                   ${selInfo.rating === "good" ? "Ngày Cát · Nên dùng" : selInfo.rating === "ok" ? "Dùng được" : selInfo.rating === "bad" ? "Ngày Kỵ · Nên tránh" : selInfo.yearBlocked && ["good", "ok"].includes(selInfo.dayRating) ? "Ngày sạch · Năm phạm tọa" : "Cân nhắc"}
@@ -6812,9 +6864,45 @@
               ${buildCitationHTML({
                 classic: "Hiệp Kỷ Biện Phương Thư (Khâm Định, đời Thanh): quyển 4 (xếp loại 12 Trực), quyển 10–11 (nên và kỵ theo từng việc), quyển 2, 3, 34 (Song Sơn, Tuế Phá, Tam Sát).",
                 drive: "Tuyển tập số 19 · Bài 86; Tuyển tập số 21 · Bài 15; Tuyển tập số 26 · Bài 32, Bài 37 & Bài 62.",
-                revision: "12 Trực chấm theo từng việc: Cát là Trực quyển 11 ghi nên, Dùng được là Trực thuộc nhóm tốt ở quyển 4. Mãn với động thổ thì quyển 4 kỵ (Thổ Ôn) còn quyển 10 cho sửa nhà, app theo bên thận trọng. Năm phạm tọa theo Hiệp Kỷ quyển 34 ('Thái Tuế khả tọa bất khả hướng, Tam Sát khả hướng bất khả tọa') và quyển 3 (nơi Tuế Phá không được hưng tạo, dời chỗ). Quy 24 Sơn về 12 Chi theo Song Sơn, quyển 2. Mức chặn hay chỉ cảnh báo là quy ước của app. Tính Can Chi Ngày từ số ngày Julian (JDN) và Tháng Tiết Khí từ kinh độ Mặt Trời thiên văn, không phụ thuộc bảng tra tĩnh."
+                revision: "12 Trực chấm theo từng việc: Cát là Trực quyển 11 ghi nên, Dùng được là Trực thuộc nhóm tốt ở quyển 4. Mãn với động thổ thì quyển 4 kỵ (Thổ Ôn) còn quyển 10 cho sửa nhà, app theo bên thận trọng. Năm phạm tọa theo Hiệp Kỷ quyển 34 ('Thái Tuế khả tọa bất khả hướng, Tam Sát khả hướng bất khả tọa') và quyển 3 (nơi Tuế Phá không được hưng tạo, dời chỗ). Quy 24 Sơn về 12 Chi theo Song Sơn, quyển 2. Mức chặn hay chỉ cảnh báo là quy ước của app. Tính Can Chi Ngày từ số ngày Julian (JDN), Tháng Tiết Khí từ kinh độ Mặt Trời và Âm lịch Việt Nam (UTC+7) theo thuật toán thiên văn Hồ Ngọc Đức — 100% offline."
               }, "tool-trachnhat")}
             </div>
+
+            <!-- Offline Solar <-> Lunar Quick Converter -->
+            <details class="ios-card p-4" id="lunar-conv-card">
+              <summary class="cursor-pointer font-bold text-[15px] select-none flex items-center justify-between gap-2" style="color: var(--text-primary);">
+                <span>Đổi nhanh Dương lịch ↔ Âm lịch (Offline)</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap shrink-0" style="background: var(--gold-soft); color: var(--gold);">UTC+7 VN</span>
+              </summary>
+              <div class="pt-3 space-y-3">
+                <div class="grid grid-cols-3 gap-2">
+                  <div>
+                    <label class="block text-[11px] font-semibold mb-1" style="color: var(--text-secondary);">Ngày</label>
+                    <input id="lc-day" type="number" min="1" max="31" value="${selInfo.d}" class="w-full px-2.5 py-2 rounded-xl text-[15px] font-bold outline-none" style="background: var(--bg-subtle); color: var(--text-primary); border: 0.5px solid var(--border-hairline);" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold mb-1" style="color: var(--text-secondary);">Tháng</label>
+                    <input id="lc-month" type="number" min="1" max="12" value="${tnM}" class="w-full px-2.5 py-2 rounded-xl text-[15px] font-bold outline-none" style="background: var(--bg-subtle); color: var(--text-primary); border: 0.5px solid var(--border-hairline);" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold mb-1" style="color: var(--text-secondary);">Năm</label>
+                    <input id="lc-year" type="number" min="1900" max="2100" value="${tnY}" class="w-full px-2.5 py-2 rounded-xl text-[15px] font-bold outline-none" style="background: var(--bg-subtle); color: var(--text-primary); border: 0.5px solid var(--border-hairline);" />
+                  </div>
+                </div>
+                <label class="inline-flex items-center gap-2 text-[12.5px] font-medium cursor-pointer" style="color: var(--text-secondary);">
+                  <input id="lc-leap" type="checkbox" class="accent-emerald-700 w-4 h-4" />
+                  <span>Là tháng nhuận (chỉ dùng khi đổi Âm → Dương)</span>
+                </label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="lc-to-lunar-btn" class="py-2 rounded-xl text-[13px] font-semibold text-white active:opacity-80" style="background: var(--accent);">Dương → Âm</button>
+                  <button type="button" id="lc-to-solar-btn" class="py-2 rounded-xl text-[13px] font-semibold active:opacity-80" style="background: var(--gold-soft); color: var(--gold);">Âm → Dương</button>
+                </div>
+                <div id="lc-result" class="p-3 rounded-xl text-[13.5px] font-semibold" style="background: var(--bg-subtle); color: var(--text-primary);">
+                  ${selLunTxt ? `${String(selInfo.d).padStart(2,"0")}/${String(tnM).padStart(2,"0")}/${tnY} (Dương) = ${selLunTxt}` : "Chọn ngày để chuyển đổi"}
+                </div>
+              </div>
+            </details>`;
+            })()}
           </div>
         `;
       } else {
@@ -8000,7 +8088,7 @@
                 ${state.confirmResetStep ? "Chạm thêm 1 lần nữa để xác nhận xóa toàn bộ" : "Đặt lại dữ liệu ứng dụng"}
               </button>
             </div>
-            <p class="text-center text-[11.5px] pt-1" style="color: var(--text-tertiary);">Kham Dư v31.3 · Kiểm định toàn diện (${ARTICLES.length} Chương · ${Object.values(CHAPTER_QUIZZES).reduce((s, q) => s + q.length, 0)} Quiz · ${Object.keys(GLOSSARY).length} Thuật ngữ · 47 Flashcards) · 100% Offline</p>
+            <p class="text-center text-[11.5px] pt-1" style="color: var(--text-tertiary);">Kham Dư v31.4 · Kiểm định toàn diện (${ARTICLES.length} Chương · ${Object.values(CHAPTER_QUIZZES).reduce((s, q) => s + q.length, 0)} Quiz · ${Object.keys(GLOSSARY).length} Thuật ngữ · 47 Flashcards) · 100% Offline</p>
           </div>
         `;
       }
@@ -8711,7 +8799,7 @@
       function buildBackupJSON() {
         return JSON.stringify({
           app: "Kham Du - Phong Thuy Chinh Tong",
-          version: "31.3",
+          version: "31.4",
           exportedAt: new Date().toISOString(),
           data: state
         }, null, 2);
@@ -8823,6 +8911,44 @@
           saveState(); render();
         });
       });
+      const lcToLunar = document.getElementById("lc-to-lunar-btn");
+      const lcToSolar = document.getElementById("lc-to-solar-btn");
+      const lcRes = document.getElementById("lc-result");
+      const readLcInput = () => ({
+        d: parseInt(document.getElementById("lc-day")?.value || "1", 10),
+        m: parseInt(document.getElementById("lc-month")?.value || "1", 10),
+        y: parseInt(document.getElementById("lc-year")?.value || "2026", 10),
+        leap: !!document.getElementById("lc-leap")?.checked
+      });
+      if (lcToLunar && lcRes && window.KhamDuLunar) {
+        lcToLunar.addEventListener("click", () => {
+          const { d, m, y } = readLcInput();
+          const dt = new Date(y, m - 1, d);
+          if (y < 1900 || y > 2100 || m < 1 || m > 12 || dt.getMonth() !== m - 1 || dt.getDate() !== d) {
+            lcRes.textContent = "Ngày Dương lịch không hợp lệ (hỗ trợ năm 1900–2100).";
+            return;
+          }
+          const lun = window.KhamDuLunar.solarToLunar(d, m, y);
+          lcRes.textContent = `${String(d).padStart(2,"0")}/${String(m).padStart(2,"0")}/${y} (Dương) = ${window.KhamDuLunar.formatLunarFull(lun)}`;
+        });
+      }
+      if (lcToSolar && lcRes && window.KhamDuLunar) {
+        lcToSolar.addEventListener("click", () => {
+          const { d, m, y, leap } = readLcInput();
+          if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 30) {
+            lcRes.textContent = "Ngày Âm lịch không hợp lệ (ngày 1–30, tháng 1–12, năm 1900–2100).";
+            return;
+          }
+          const sol = window.KhamDuLunar.lunarToSolar(d, m, y, leap ? 1 : 0);
+          if (!sol) {
+            lcRes.textContent = leap
+              ? `Năm Âm ${y} không có tháng ${m} nhuận (hoặc tháng đó chỉ 29 ngày).`
+              : `Tháng ${m} Âm năm ${y} không có ngày ${d} (tháng thiếu 29 ngày).`;
+            return;
+          }
+          lcRes.textContent = `${d <= 10 ? "Mùng " + d : d} tháng ${m}${leap ? " (nhuận)" : ""} năm ${y} (Âm) = ${String(sol.d).padStart(2,"0")}/${String(sol.m).padStart(2,"0")}/${sol.y} (Dương)`;
+        });
+      }
 
       const v9RepBtn = document.getElementById("van9-export-report-btn");
       if (v9RepBtn) v9RepBtn.addEventListener("click", () => openSurveyReport(null));
@@ -9692,10 +9818,17 @@
 
       const w = cssW, h = cssH;
 
-      // 1. Background image or sample blueprint
+      // 1. Background image or sample blueprint (supports rotation & horizontal mirror)
+      ctx.fillStyle = "#F8F7F4";
+      ctx.fillRect(0, 0, w, h);
+      const imgRotRad = ((Number(state.fpImgRot) || 0) * Math.PI) / 180;
+      const imgFlipX = state.fpImgMirror ? -1 : 1;
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      if (imgRotRad) ctx.rotate(imgRotRad);
+      if (imgFlipX < 0) ctx.scale(-1, 1);
+      ctx.translate(-w / 2, -h / 2);
       if (window._fpCustomImg) {
-        ctx.fillStyle = "#F8F7F4";
-        ctx.fillRect(0, 0, w, h);
         const img = window._fpCustomImg;
         const scale = Math.min(w / img.naturalWidth, h / img.naturalHeight);
         const dw = img.naturalWidth * scale;
@@ -9704,6 +9837,7 @@
       } else {
         drawSampleBlueprint(ctx, w, h, state.fpSample || "apartment");
       }
+      ctx.restore();
 
       // 2. Compute Feng Shui geometry
       const cx = (state.fpCenterX ?? 0.5) * w;
@@ -10074,6 +10208,33 @@
         sSlider.addEventListener("change", saveState);
       }
 
+      const rImgSlider = document.getElementById("fp-img-rot-slider");
+      if (rImgSlider) {
+        rImgSlider.addEventListener("input", () => {
+          state.fpImgRot = parseFloat(rImgSlider.value) || 0;
+          const lbl = document.getElementById("fp-img-rot-val");
+          if (lbl) lbl.textContent = `${state.fpImgRot.toFixed(1)}°`;
+          drawFloorPlanCanvas();
+        });
+        rImgSlider.addEventListener("change", saveState);
+      }
+      document.querySelectorAll(".fp-img-rot-quick").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const v = parseFloat(btn.dataset.rot) || 0;
+          state.fpImgRot = v === 0 ? 0 : ((((Number(state.fpImgRot) || 0) + v + 180) % 360 + 360) % 360) - 180;
+          saveState();
+          render();
+        });
+      });
+      const mirBtn = document.getElementById("fp-mirror-btn");
+      if (mirBtn) {
+        mirBtn.addEventListener("click", () => {
+          state.fpImgMirror = !state.fpImgMirror;
+          saveState();
+          render();
+        });
+      }
+
       const pSel = document.getElementById("fp-period-select");
       if (pSel) {
         pSel.addEventListener("change", () => {
@@ -10413,8 +10574,66 @@
       hasSample: false,
       accuracy: null,
       handler: null,
-      eventName: null
+      eventName: null,
+      readings: [null, null, null]
     };
+
+    function calcCompassStats(arr) {
+      const vals = (arr || []).filter(v => typeof v === "number" && isFinite(v));
+      if (!vals.length) return null;
+      let sx = 0, sy = 0;
+      vals.forEach(d => {
+        const r = (d * Math.PI) / 180;
+        sx += Math.cos(r);
+        sy += Math.sin(r);
+      });
+      const meanRaw = ((Math.atan2(sy, sx) * 180) / Math.PI + 360) % 360;
+      const mean = (Math.round(meanRaw * 2) / 2) % 360;
+      let maxSpread = 0;
+      for (let i = 0; i < vals.length; i++) {
+        for (let j = i + 1; j < vals.length; j++) {
+          const diff = Math.abs(((vals[i] - vals[j] + 540) % 360) - 180);
+          if (diff > maxSpread) maxSpread = diff;
+        }
+      }
+      return { count: vals.length, mean, maxSpread: Math.round(maxSpread * 10) / 10 };
+    }
+
+    function updateCompassReadingsUI() {
+      for (let i = 0; i < 3; i++) {
+        const el = document.getElementById(`compass-slot-${i}`);
+        const v = compassRuntime.readings[i];
+        if (!el) continue;
+        const btn = el.closest(".compass-rec-btn");
+        if (typeof v === "number") {
+          el.textContent = `${v.toFixed(1)}°`;
+          el.style.color = "var(--accent)";
+          if (btn) btn.style.borderColor = "var(--accent)";
+        } else {
+          el.textContent = "Chạm ghi";
+          el.style.color = "var(--text-primary)";
+          if (btn) btn.style.borderColor = "var(--border-hairline)";
+        }
+      }
+      const banner = document.getElementById("compass-avg-banner");
+      if (!banner) return;
+      const st = calcCompassStats(compassRuntime.readings);
+      if (!st || st.count < 2) {
+        banner.classList.add("hidden");
+        return;
+      }
+      banner.classList.remove("hidden");
+      const info = getMountainByDeg(st.mean);
+      if (st.maxSpread > 3) {
+        banner.style.background = "var(--warn-soft, var(--gold-soft))";
+        banner.style.color = "var(--danger)";
+        banner.textContent = `⚠ Lệch ${st.maxSpread.toFixed(1)}° giữa ${st.count} lần đo — nghi nhiễu sắt thép/thang máy! Hãy lùi xa 1–2m rồi đo lại. (Trung bình tạm: ${st.mean.toFixed(1)}°)`;
+      } else {
+        banner.style.background = "var(--accent-soft)";
+        banner.style.color = "var(--accent)";
+        banner.textContent = `✓ Ổn định (lệch ${st.maxSpread.toFixed(1)}°) · Trung bình ${st.count} lần: ${st.mean.toFixed(1)}° — Tọa ${info.sitting.name} Hướng ${info.facing.name}`;
+      }
+    }
 
     // v28.20: Tinh Bàn lập theo Bắc từ, tức đúng số đọc trên La Kinh.
     // Độ từ thiên chỉ dùng để quy đổi sang góc trên bản đồ (Bắc thật), không cộng vào số chốt.
@@ -10572,6 +10791,7 @@
         if (window.lucide) lucide.createIcons({ nodes: [freezeBtn] });
       }
       updateCompassUI();
+      updateCompassReadingsUI();
       openSheet("compass-sheet");
     }
 
@@ -10620,9 +10840,32 @@
       });
 
       const lockFsBtn = document.getElementById("compass-lock-fs-btn");
+      document.querySelectorAll(".compass-rec-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const slot = parseInt(btn.dataset.slot, 10);
+          if (slot >= 0 && slot <= 2) {
+            const d = (Math.round(getCompassDeg() * 2) / 2) % 360;
+            compassRuntime.readings[slot] = d;
+            updateCompassReadingsUI();
+            if (typeof triggerHaptic === "function") triggerHaptic(8);
+          }
+        });
+      });
+      const recResetBtn = document.getElementById("compass-readings-reset");
+      if (recResetBtn) {
+        recResetBtn.addEventListener("click", () => {
+          compassRuntime.readings = [null, null, null];
+          updateCompassReadingsUI();
+        });
+      }
+      const getEffectiveLockDeg = () => {
+        const st = calcCompassStats(compassRuntime.readings);
+        if (st && st.count >= 2) return { deg: st.mean, label: ` (TB ${st.count} lần)` };
+        return { deg: (Math.round(getCompassDeg() * 2) / 2) % 360, label: "" };
+      };
       if (lockFsBtn) {
         lockFsBtn.addEventListener("click", () => {
-          const deg = (Math.round(getCompassDeg() * 2) / 2) % 360;
+          const { deg, label } = getEffectiveLockDeg();
           const info = getMountainByDeg(deg);
           state.fsDeg = deg;
           state.tab = "tools";
@@ -10631,14 +10874,14 @@
           stopCompassSensor();
           closeAllSheets();
           render();
-          showToast(`Đã chốt ${deg.toFixed(1)}° (Tọa ${info.sitting.name} Hướng ${info.facing.name}) vào Tinh Bàn`);
+          showToast(`Đã chốt ${deg.toFixed(1)}°${label} (Tọa ${info.sitting.name} Hướng ${info.facing.name}) vào Tinh Bàn`);
         });
       }
 
       const lockFpBtn = document.getElementById("compass-lock-fp-btn");
       if (lockFpBtn) {
         lockFpBtn.addEventListener("click", () => {
-          const deg = (Math.round(getCompassDeg() * 2) / 2) % 360;
+          const { deg, label } = getEffectiveLockDeg();
           state.fsDeg = deg;
           state.tab = "tools";
           state.toolSubTab = "floorplan";
@@ -10646,7 +10889,7 @@
           stopCompassSensor();
           closeAllSheets();
           render();
-          showToast(`Đã chốt ${deg.toFixed(1)}° sang Áp Mặt Bằng`);
+          showToast(`Đã chốt ${deg.toFixed(1)}°${label} sang Áp Mặt Bằng`);
         });
       }
     })();
@@ -12937,7 +13180,7 @@ function closeDiagramLightbox() {
         </div>
 
         <div class="pt-2 border-t text-[11px] flex items-center justify-between" style="border-color: var(--border-hairline); color: var(--text-tertiary);">
-          <span>Nguồn quy ước: Kham Dư v31.3 (70% Loan Đầu · 20% Huyền Không · 10% Bát Trạch)</span>
+          <span>Nguồn quy ước: Kham Dư v31.4 (70% Loan Đầu · 20% Huyền Không · 10% Bát Trạch)</span>
           <span>100% Offline · Không dùng vật phẩm mê tín</span>
         </div>
       `;
@@ -13031,7 +13274,7 @@ function closeDiagramLightbox() {
       const todayStr = new Date().toLocaleDateString("vi-VN");
       const issues = (sum.activeIssues || []);
       const lines = [
-        `KHAM DƯ v31.3 · TÓM TẮT KHẢO SÁT NHÀ Ở`,
+        `KHAM DƯ v31.4 · TÓM TẮT KHẢO SÁT NHÀ Ở`,
         `Nhà: ${auditWiz.name} (${todayStr})`,
         `Vận ${auditWiz.period} · Hướng ${auditWiz.deg}° (${sum.chart.sitting.name} Tọa – ${sum.chart.facing.name} Hướng)`,
         `Tổng điểm: ${sum.total}/100 (${sum.grade.label})`,
@@ -13603,7 +13846,7 @@ function closeDiagramLightbox() {
       // Editorial Header
       ctx.fillStyle = "#0F6A56";
       ctx.font = "bold 20px Georgia, serif";
-      ctx.fillText(`KHAM DƯ v31.3 · Tọa ${chart.sitting.name} Hướng ${chart.facing.name} (${chart.deg.toFixed(1)}°) · Vận ${chart.period}`, pad, 34);
+      ctx.fillText(`KHAM DƯ v31.4 · Tọa ${chart.sitting.name} Hướng ${chart.facing.name} (${chart.deg.toFixed(1)}°) · Vận ${chart.period}`, pad, 34);
       ctx.fillStyle = "#5C564C";
       ctx.font = "600 14px -apple-system, BlinkMacSystemFont, sans-serif";
       const modeLbl = state.fpOverlay === "la-kinh" ? "La Kinh 24 Sơn" : state.fpOverlay === "bat-trach" ? "Bát Trạch" : "Cửu Cung Huyền Không";
@@ -13658,7 +13901,7 @@ function closeDiagramLightbox() {
       const knownFc = Array.isArray(state.flashKnown) ? state.flashKnown.length : 0;
 
       const lines = [
-        `# Sổ tay Cá nhân · Kham Dư v31.3`,
+        `# Sổ tay Cá nhân · Kham Dư v31.4`,
         ``,
         `- **Ngày xuất:** ${todayStr}`,
         `- **Tiến độ đọc:** ${doneCh}/${ARTICLES.length} chương`,
@@ -13701,13 +13944,13 @@ function closeDiagramLightbox() {
         lines.push(`_(Chưa tô sáng trích dẫn nào)_`);
       }
       lines.push(`---`);
-      lines.push(`_Xuất từ ứng dụng Kham Dư v31.3 · 100% Offline_`);
+      lines.push(`_Xuất từ ứng dụng Kham Dư v31.4 · 100% Offline_`);
       return lines.join("\n");
     }
 
     function encodeSyncCode() {
       const payload = {
-        v: "31.3",
+        v: "31.4",
         ts: Date.now(),
         readDone: state.readDone || [],
         bookmarks: state.bookmarks || [],
