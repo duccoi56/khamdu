@@ -5,12 +5,11 @@
   <!-- Kham Dư v31.1 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Kham Dư" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0F6A56" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230F766E'/%3E%3Ccircle cx='90' cy='90' r='64' fill='none' stroke='%23D4AF37' stroke-width='3' stroke-dasharray='6 4'/%3E%3Ctext x='90' y='112' text-anchor='middle' font-size='78' font-weight='700' fill='%23FFFFFF' font-family='serif'%3E%E5%A0%AA%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230F766E'/%3E%3Ccircle cx='90' cy='90' r='64' fill='none' stroke='%23D4AF37' stroke-width='3' stroke-dasharray='6 4'/%3E%3Ctext x='90' y='112' text-anchor='middle' font-size='78' font-weight='700' fill='%23FFFFFF' font-family='serif'%3E%E5%A0%AA%3C/text%3E%3C/svg%3E" />
   <title>Kham Dư — Cẩm Nang Đọc, Tra Cứu &amp; Ứng Dụng Phong Thủy</title>
   <style id="offline-tailwind">
     /* 100% Offline Preflight & Compiled Utility Engine (Zero CDN) */
@@ -278,6 +277,7 @@
     @media (min-width: 640px) {
       .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:inline { display: inline; }
     }
   
     /* ===== v28.26 UI/UX & READING EXPERIENCE SUITE ===== */
@@ -370,23 +370,21 @@
       transform: translateY(0);
     }
     body.zen-mode.in-article-view #kd-reading-pill-wrap,
-    #ios-tabbar.focus-hidden ~ #kd-reading-pill-wrap {
+    body.tabbar-hidden #kd-reading-pill-wrap {
       bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
     }
     #kd-reading-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 12px;
+      padding: 8px 13px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
-      background: var(--bg-glass);
+      background: var(--bg-elevated);
       color: var(--text-primary);
       border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
       cursor: pointer;
     }
     #kd-reading-pill:active { transform: scale(0.96); }
@@ -582,7 +580,14 @@
       "sparkles": `<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>`,
       "trash-2": `<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>`,
       "pause": `<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>`,
+      "award": `<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/>`,
+      "columns-2": `<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/>`,
+      "eye": `<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>`,
+      "images": `<path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/>`,
+      "list": `<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>`,
+      "maximize-2": `<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/>`,
       "play": `<polygon points="6 3 20 12 6 21 6 3"/>`,
+      "share-2": `<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>`,
       "smartphone": `<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>`,
       "square": `<rect width="18" height="18" x="3" y="3" rx="2"/>`,
       "volume-2": `<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>`,
@@ -775,8 +780,10 @@
       font-family: var(--font-ui);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
       min-height: 100%;
+    }
+    body {
+      overflow-x: clip;
     }
 
     /* Frosted Paper Navigation & Tab Bar */
@@ -997,12 +1004,12 @@
       margin: 0;
       border: none;
       background: transparent;
-      color: var(--gold);
+      color: var(--text-primary);
       font: inherit;
       font-weight: 500;
       line-height: inherit;
       border-radius: 3px;
-      border-bottom: 1.5px dotted rgba(158, 110, 30, 0.68);
+      border-bottom: 1.5px dotted var(--accent);
       -webkit-box-decoration-break: clone;
       box-decoration-break: clone;
       cursor: pointer;
@@ -1231,7 +1238,7 @@
       transition: filter .2s ease, transform .25s ease;
     }
     body[data-theme="sepia"] .chapter-hero-img { filter: sepia(0.14) contrast(0.99); }
-    body[data-theme="dark"] .chapter-hero-img { filter: brightness(0.76) sepia(0.08) contrast(1.04) saturate(0.92); }
+    body[data-theme="dark"] .chapter-hero-img, body[data-theme="oled"] .chapter-hero-img { filter: brightness(0.88) contrast(1.04); }
     body[data-theme="dark"] .chapter-hero-plate { border-color: rgba(246, 243, 236, 0.14); }
     body[data-theme="dark"] .lb-canvas.lb-raw-paper img { filter: none !important; }
     .ba-tag {
@@ -1317,7 +1324,7 @@
       transition: filter .2s ease;
     }
     body[data-theme="sepia"] .module-plate-img { filter: sepia(0.16) contrast(0.98); }
-    body[data-theme="dark"] .module-plate-img { filter: brightness(0.76) contrast(1.06) saturate(0.88); }
+    body[data-theme="dark"] .module-plate-img, body[data-theme="oled"] .module-plate-img { filter: brightness(0.88) contrast(1.04); }
     .module-plate-tag {
       position: absolute; right: 8px; bottom: 8px;
       padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
@@ -1410,7 +1417,7 @@
       transform: translate(-50%, 102%);
       width: 100%;
       max-width: 640px;
-      max-height: 84vh;
+      max-height: 88vh;
       background: var(--bg-surface);
       border-top-left-radius: 24px;
       border-top-right-radius: 24px;
@@ -1603,6 +1610,9 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" />
   <link rel="stylesheet" href="./css/editorial-v31.css" />
 </head>
 <body data-theme="light" data-font="sans">
@@ -1737,7 +1747,7 @@
       <input id="ag-search-input" type="search" placeholder="Tìm nhanh tên chương, án lệ, tình huống, lỗi Loan Đầu…" class="w-full px-3 py-2 rounded-xl text-[13px] border outline-none" style="background: var(--bg-subtle); border-color: var(--border); color: var(--text-primary);" />
       <div id="ag-cat-pills" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar"></div>
     </div>
-    <div id="ag-grid-wrap" class="flex-1 overflow-y-auto px-4 py-3" style="background: var(--bg-page);">
+    <div id="ag-grid-wrap" class="flex-1 overflow-y-auto px-4 py-3" style="background: var(--bg-canvas);">
       <div id="ag-count-line" class="text-[11.5px] font-semibold mb-2.5" style="color: var(--text-tertiary);"></div>
       <div id="ag-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pb-6"></div>
     </div>
@@ -1754,7 +1764,7 @@
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
-    <div id="sr-body" class="flex-1 overflow-y-auto px-4 py-4 space-y-3" style="background: var(--bg-page);"></div>
+    <div id="sr-body" class="flex-1 overflow-y-auto px-4 py-4 space-y-3" style="background: var(--bg-canvas);"></div>
   </div>
   <!-- v28.23: Thanh thông báo bản cập nhật PWA mới -->
   <div id="pwa-update-banner" class="fixed left-1/2 -translate-x-1/2 z-[9998] hidden items-center gap-2.5 px-3.5 py-2.5 rounded-2xl shadow-lg border" style="bottom: calc(80px + env(safe-area-inset-bottom, 0px)); background: var(--bg-card); border-color: var(--accent); max-width: 92vw;">
@@ -2157,7 +2167,7 @@
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
-    <div class="px-5 py-4 overflow-y-auto space-y-5">
+    <div class="px-5 py-3 overflow-y-auto space-y-3.5">
       <!-- Theme Picker -->
       <div>
         <div class="text-[12.5px] font-semibold uppercase tracking-wider mb-2.5" style="color: var(--text-tertiary);">Nền đọc (Chuẩn Apple Books)</div>
@@ -2199,7 +2209,7 @@
         <div>
           <div class="text-[12.5px] font-semibold uppercase tracking-wider mb-2" style="color: var(--text-tertiary);">Kiểu chữ</div>
           <div class="ios-segmented grid-cols-2">
-            <button class="ios-seg-btn font-opt active" data-font-val="sans">SF / Sans</button>
+            <button class="ios-seg-btn font-opt active" data-font-val="sans">Sans</button>
             <button class="ios-seg-btn font-opt" data-font-val="serif" style="font-family: 'New York', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;">Sách cổ</button>
           </div>
         </div>
@@ -2940,7 +2950,7 @@
       "nha-huong-nam-v9": {
         src: "assets/diag-09-nha-huong-nam-v9.webp",
         badge: "Huyền Không Vận 9 · Chính Thần (Nam) & Linh Thần (Bắc)",
-        caption: "Bố cục chuẩn cho nhà hướng Nam trong Hạ Nguyên Vận 9 (2024–2043): giữ sân trước phương Nam khô ráo, sạch thoáng (tránh hồ nước lớn) và mở mặt nước tĩnh tại vườn sau phương Bắc."
+        caption: "Bố cục chuẩn cho nhà hướng Nam trong Hạ Nguyên Vận 9 (2024–43): giữ sân trước phương Nam khô ráo, sạch thoáng (tránh hồ nước lớn) và mở mặt nước tĩnh tại vườn sau phương Bắc."
       },
       "thanh-mon-thai-tue": {
         src: "assets/diag-10-thanh-mon-thai-tue.webp",
@@ -3519,7 +3529,7 @@
         han: "雙九當運",
         tone: "good",
         elem: "Hỏa – Hỏa đương vận",
-        meaning: "Hai sao Cửu Tử cùng tụ trong Vận 9 (2024–2043): khí vận rực rỡ nhất cho danh tiếng, sáng tạo, hỷ sự và bước ngoặt sự nghiệp. Tuy nhiên Hỏa quá mạnh dễ gây nóng nảy, mất ngủ hoặc khô mắt nếu không gian bí nóng.",
+        meaning: "Hai sao Cửu Tử cùng tụ trong Vận 9 (2024–43): khí vận rực rỡ nhất cho danh tiếng, sáng tạo, hỷ sự và bước ngoặt sự nghiệp. Tuy nhiên Hỏa quá mạnh dễ gây nóng nảy, mất ngủ hoặc khô mắt nếu không gian bí nóng.",
         remedy: "Tận dụng làm không gian sinh hoạt chính/phòng khách; cân bằng bằng thông gió tự nhiên, ánh sáng dịu và điểm xuyết tông màu be/gỗ nhẹ (Thổ tiết Hỏa ôn hòa)."
       }
     };
@@ -5142,17 +5152,17 @@
       document.getElementById("nav-bookmark-btn").classList.toggle("hidden", !isArticle);
       const zenNav = document.getElementById("nav-zen-btn");
       if (zenNav) zenNav.classList.toggle("hidden", !isArticle);
-      document.getElementById("read-progress-wrap").classList.toggle("hidden", !isArticle);
+      document.getElementById("read-progress-wrap").classList.add("hidden");
 
       if (isArticle) {
         const art = ARTICLES.find(a => a.id === state.articleId);
-        document.getElementById("nav-inline-title").textContent = art ? art.number : "Đọc";
+        document.getElementById("nav-inline-title").textContent = art ? art.number.replace("Chương ", "Ch. ") : "Đọc";
         const isSaved = state.bookmarks.includes(state.articleId);
         const bmBtn = document.getElementById("nav-bookmark-btn");
         bmBtn.innerHTML = `<i data-lucide="bookmark" class="w-5 h-5" ${isSaved ? 'fill="currentColor"' : ''}></i>`;
         if (window.lucide) lucide.createIcons({ nodes: [bmBtn] });
       } else {
-        const titles = { read: "Thư viện Đọc", tools: "Ứng dụng Thực hành", glossary: "Từ điển Thuật ngữ", plan: "Kế hoạch & Lộ trình", saved: "Đã lưu & Ghi chú" };
+        const titles = { read: "Thư viện", tools: "Công cụ", glossary: "Từ điển", plan: "Lộ trình", saved: "Hồ sơ" };
         document.getElementById("nav-inline-title").textContent = titles[state.tab] || "Kham Dư";
       }
 
@@ -5301,95 +5311,65 @@
       // Group filtered articles by module
       const activeModules = MODULES.filter(m => m.id !== "Tất cả" && filtered.some(a => a.module === m.id));
 
+      const heroArt = (state.lastArticleId && ARTICLES.find(a => a.id === state.lastArticleId))
+        || ARTICLES.find(a => !state.readDone.includes(a.id))
+        || ARTICLES[0];
+      const _r = heroArt && state.articleScroll ? state.articleScroll[heroArt.id] : null;
+      const heroPct = typeof _r === "number" ? Math.min(99, Math.round(_r)) : (_r && Number.isFinite(_r.pct) ? Math.min(99, Math.round(_r.pct)) : 0);
+      const heroPlate = heroArt && typeof CHAPTER_HERO_PLATES !== "undefined" ? CHAPTER_HERO_PLATES[heroArt.id] : null;
+      const overallPct = ARTICLES.length ? Math.round((doneCount / ARTICLES.length) * 100) : 0;
+
       return `
-        <div class="view-fade space-y-5">
-          <div class="pt-1">
-            <div class="text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--accent);">Kham Dư</div>
+        <div class="view-fade space-y-4">
+          <!-- Đợt 2: Lớp 1 — Tiêu đề gọn kiểu Apple Books (gộp tiến độ vào 1 dòng meta) -->
+          <div class="pt-0.5">
             <h1 class="text-[31px] font-bold tracking-tight leading-tight">Thư viện</h1>
-            <p class="text-[14px] mt-1" style="color: var(--text-secondary);">${MODULES.length - 1} học phần · ${ARTICLES.length} chương · ${Object.keys(GLOSSARY).length} thuật ngữ</p>
+            <p class="text-[13px] mt-1 tnum" style="color: var(--text-secondary);">${ARTICLES.length} chương · ${Object.keys(GLOSSARY).length} thuật ngữ · ${doneCount}/${ARTICLES.length} đã đọc (${overallPct}%)</p>
           </div>
 
-          <!-- v4.0 Read Sub-Navigation: Thư viện | Án lệ | Đối chiếu -->
+          <!-- Đợt 2: Lớp 2 — Segmented gọn 1 dòng -->
           <div class="ios-segmented grid-cols-3">
-            <button type="button" class="ios-seg-btn read-sub-btn ${state.readSubTab === "chapters" ? "active" : ""}" data-sub="chapters">Thư viện (${ARTICLES.length})</button>
+            <button type="button" class="ios-seg-btn read-sub-btn ${state.readSubTab === "chapters" ? "active" : ""}" data-sub="chapters">Chương (${ARTICLES.length})</button>
             <button type="button" class="ios-seg-btn read-sub-btn ${state.readSubTab === "cases" ? "active" : ""}" data-sub="cases">Án lệ (${CASE_STUDIES.length})</button>
             <button type="button" class="ios-seg-btn read-sub-btn ${state.readSubTab === "compare" ? "active" : ""}" data-sub="compare">Đối chiếu (${SCHOOL_COMPARE.length})</button>
           </div>
 
-          ${(() => {
-            const lastArt = state.lastArticleId ? ARTICLES.find(a => a.id === state.lastArticleId) : null;
-            if (!lastArt) return "";
-            return `
-              <button type="button" class="article-open-card w-full ios-card px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left active:opacity-80" data-article-id="${lastArt.id}" style="border-left: 3px solid var(--accent);">
-                <div class="min-w-0">
-                  <div class="text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--accent);">Đọc tiếp · ${lastArt.number}${(() => { const _r = state.articleScroll && state.articleScroll[lastArt.id]; const _p = typeof _r === "number" ? _r : (_r && Number.isFinite(_r.pct) ? _r.pct : 0); return _p > 0 ? ` · ${Math.min(99, Math.round(_p))}%` : ""; })()}</div>
-                  <div class="text-[13.5px] font-bold truncate mt-0.5" style="color: var(--text-primary);">${lastArt.title}</div>
-                </div>
-                <span class="text-[12px] font-semibold shrink-0 px-2.5 py-1 rounded-lg" style="background: var(--accent-soft); color: var(--accent);">Mở tiếp →</span>
-              </button>
-            `;
-          })()}
-
-          <!-- v31.0 Dải Công cụ Thực địa 1 chạm -->
-          <div class="kd-quick-tools-bar" aria-label="Công cụ thực địa nhanh">
-            <button type="button" class="kd-quick-tool-pill" data-kd-tool="compass">
-              <span>La Kinh</span>
-              <span class="kd-qt-badge">Đo độ</span>
-            </button>
-            <button type="button" class="kd-quick-tool-pill" data-kd-tool="fs">
-              <span>Tinh Bàn</span>
-              <span class="kd-qt-badge">24 Sơn</span>
-            </button>
-            <button type="button" class="kd-quick-tool-pill" data-kd-tool="audit">
-              <span>Khám Nhà</span>
-              <span class="kd-qt-badge">PDF A4</span>
-            </button>
-            <button type="button" class="kd-quick-tool-pill" data-kd-tool="gallery">
-              <span>145 Tranh</span>
-              <span class="kd-qt-badge">Bản vẽ</span>
-            </button>
-          </div>
-
-          <!-- v16.0 Beginner Visual Map 1-line Entry -->
-          <button type="button" class="open-vb-btn w-full ios-card px-3.5 py-2.5 flex items-center justify-between gap-2 text-left active:opacity-80" data-vbtab="elem" style="border: 1px solid var(--accent-mid); background: var(--accent-soft);">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background: var(--accent); color: #FFFFFF;">
-                <i data-lucide="compass" class="w-4 h-4"></i>
-              </span>
-              <div class="min-w-0">
-                <div class="text-[13px] font-bold truncate" style="color: var(--accent);">Mới học từ đầu? Mở Bản đồ Trực quan</div>
-                <div class="text-[11px] truncate" style="color: var(--text-secondary);">Ngũ Hành · Bát Quái 24 Sơn · Cách đọc 1 ô Tinh Bàn</div>
-              </div>
-            </div>
-            <i data-lucide="chevron-right" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
-          </button>
-
           ${state.readSubTab === "cases" ? renderCasesView() : state.readSubTab === "compare" ? renderCompareView() : `
-          <!-- Progress Banner Card -->
-          <div class="ios-card p-4 flex items-center justify-between gap-4">
-            <div class="flex-1">
-              <div class="text-[12px] font-semibold uppercase tracking-wider" style="color: var(--accent);">Tiến độ học thuật</div>
-              <div class="text-[17px] font-bold mt-0.5">${doneCount} / ${ARTICLES.length} chương chuyên sâu</div>
-              <div class="w-full h-2 rounded-full mt-2 overflow-hidden" style="background: var(--bg-muted);">
-                <div class="h-full rounded-full transition-all duration-300" style="width:${Math.round((doneCount / ARTICLES.length) * 100)}%; background: var(--accent);"></div>
+          <!-- Đợt 2: Lớp 3 — Hero duy nhất "Đọc tiếp" có tranh tan vào giấy dó -->
+          ${heroArt ? `
+            <button type="button" class="kd-hero-resume article-open-card" data-article-id="${heroArt.id}">
+              ${heroPlate ? `<img src="${heroPlate.src}" alt="" class="kd-hero-thumb" loading="eager" decoding="async" onerror="this.style.display='none'" />` : ""}
+              <div class="flex-1 min-w-0 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent);">${state.lastArticleId ? "Đọc tiếp" : "Bắt đầu"} · ${heroArt.number.replace("Chương ", "Ch. ")}</span>
+                    ${heroPct > 0 ? `<span class="text-[11px] font-bold tnum" style="color: var(--gold);">${heroPct}%</span>` : ""}
+                  </div>
+                  <div class="font-editorial text-[16px] font-bold leading-snug line-clamp-2 mt-0.5" style="color: var(--text-primary);">${heroArt.title}</div>
+                </div>
+                <div class="pt-2 space-y-1">
+                  ${heroPct > 0 ? `<div class="h-1 w-full rounded-full overflow-hidden" style="background: var(--bg-muted);"><div class="h-full rounded-full" style="width:${heroPct}%; background: var(--accent);"></div></div>` : ""}
+                  <div class="text-[12px] font-semibold flex items-center justify-between" style="color: var(--text-secondary);">
+                    <span>${heroArt.readMinutes} phút · ${heroArt.level}</span>
+                    <span style="color: var(--accent);">Mở →</span>
+                  </div>
+                </div>
               </div>
-            </div>
-            <button type="button" id="quick-resume-btn" class="px-3.5 py-2.5 rounded-xl text-[13.5px] font-semibold text-white shrink-0 active:opacity-80" style="background: var(--accent);">
-              ${doneCount === 0 ? "Bắt đầu đọc" : "Đọc tiếp"}
             </button>
-          </div>
+          ` : ""}
 
-          <!-- iOS Search Bar for Library -->
-          <div class="relative">
-            <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2" style="color: var(--text-tertiary);"></i>
-            <input id="read-search-input" type="search" value="${_esc(state.readSearch)}" placeholder="Tìm chương (ví dụ: Vận 9, 24 Sơn, Lỗ Ban, Thiên Trảm...)" class="w-full pl-10 pr-4 py-2.5 rounded-xl text-[15px] outline-none" style="background: var(--bg-surface); color: var(--text-primary); border: 0.5px solid var(--border-hairline);" />
-          </div>
+          ${doneCount === 0 ? `
+            <button type="button" class="open-vb-btn w-full px-1 py-0.5 flex items-center justify-between gap-2 text-left text-[12.5px] font-semibold active:opacity-70" data-vbtab="elem" style="color: var(--accent);">
+              <span>Mới học từ đầu? Mở Bản đồ Ngũ Hành &amp; Bát Quái trực quan</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 shrink-0"></i>
+            </button>
+          ` : ""}
 
-          <!-- 4-Module Filter Pills -->
-          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Đợt 2: Lớp 4 — Lọc học phần gọn (chạm vào là lọc ngay, để lộ Chương 01 trong fold đầu) -->
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             ${MODULES.map(m => {
               const active = state.readFilter === m.id;
-              return `<button type="button" class="read-filter-btn px-3 py-1.5 rounded-full text-[12.5px] font-medium shrink-0 transition-all" data-cat="${m.id}" style="background: ${active ? "var(--accent)" : "var(--bg-surface)"}; color: ${active ? "#FFFFFF" : "var(--text-secondary)"}; border: 0.5px solid ${active ? "var(--accent)" : "var(--border-hairline)"};">${m.label}</button>`;
+              return `<button type="button" class="read-filter-btn px-3 py-1.5 rounded-full text-[12px] font-semibold shrink-0 transition-all" data-cat="${m.id}" style="background: ${active ? "var(--accent)" : "var(--bg-surface)"}; color: ${active ? "#FFFFFF" : "var(--text-secondary)"}; border: 0.5px solid ${active ? "var(--accent)" : "var(--border-hairline)"};">${m.label}</button>`;
             }).join("")}
           </div>
 
@@ -5401,7 +5381,7 @@
               <section class="space-y-2.5">
                 <div class="px-1 space-y-1">
                   <div class="flex items-center justify-between">
-                    <h2 class="text-[12.5px] font-bold uppercase tracking-wider" style="color: var(--text-tertiary);">${mod.short}</h2>
+                    <h2 class="text-[12px] font-bold uppercase tracking-wider" style="color: var(--text-tertiary);">${mod.short}</h2>
                     <span class="tnum text-[12px] font-semibold" style="color: var(--accent);">${modDone}/${modArts.length}</span>
                   </div>
                   <div class="mod-progress-track" aria-hidden="true"><div class="mod-progress-fill" style="width: ${modArts.length ? Math.round(modDone * 100 / modArts.length) : 0}%;"></div></div>
@@ -5417,14 +5397,14 @@
                         <div class="tnum text-[13px] font-semibold pt-0.5 shrink-0 w-7 text-center" style="color: ${isDone ? "var(--accent)" : "var(--text-tertiary)"};">${numOnly}</div>
                         <div class="min-w-0 flex-1">
                           <div class="flex items-center justify-between gap-2 mb-0.5">
-                            <span class="text-[11.5px] font-semibold tracking-wide" style="color: var(--text-tertiary);">${art.level} · ${art.readMinutes} phút · ${art.sections.length} mục</span>
+                            <span class="text-[12px] font-medium" style="color: var(--text-tertiary);">${art.level} · ${art.readMinutes} phút</span>
                             <div class="flex items-center gap-1.5 shrink-0">
                               ${isDone ? `<i data-lucide="check-circle-2" class="w-4 h-4" style="color: var(--accent);" aria-label="Đã đọc"></i>` : ""}
                               ${isSaved ? `<i data-lucide="bookmark" class="w-4 h-4" style="color: var(--gold);" fill="currentColor" aria-label="Đã lưu"></i>` : ""}
                             </div>
                           </div>
-                          <h3 class="font-editorial text-[17.5px] font-bold leading-snug">${art.title}</h3>
-                          <p class="text-[13.5px] mt-1 leading-relaxed line-clamp-2" style="color: var(--text-secondary);">${art.summary}</p>
+                          <h3 class="font-editorial text-[16.5px] font-bold leading-snug">${art.title}</h3>
+                          <p class="text-[13px] mt-0.5 leading-relaxed line-clamp-2" style="color: var(--text-secondary);">${art.summary}</p>
                         </div>
                         <i data-lucide="chevron-right" class="w-4 h-4 mt-1.5 shrink-0" style="color: var(--text-tertiary);"></i>
                       </article>
@@ -5435,9 +5415,36 @@
             `;
           }).join("") : `
             <div class="ios-card p-8 text-center" style="color: var(--text-tertiary);">
-              Không tìm thấy chương nào phù hợp với “${state.readSearch}”.
+              Không tìm thấy chương nào phù hợp với “${_esc(state.readSearch)}”.
             </div>
           `}
+
+          <!-- Tìm nhanh chương + Lối tắt thực địa (đặt gọn dưới danh sách, giữ fold đầu tinh gọn) -->
+          <div class="pt-2 space-y-3">
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2" style="color: var(--text-tertiary);"></i>
+              <input id="read-search-input" type="search" value="${_esc(state.readSearch)}" placeholder="Lọc nhanh tên chương…" class="w-full pl-10 pr-4 py-2.5 rounded-xl outline-none" style="background: var(--bg-surface); color: var(--text-primary); border: 0.5px solid var(--border-hairline);" />
+            </div>
+            <div class="text-[11.5px] font-bold uppercase tracking-wider px-1" style="color: var(--text-tertiary);">Lối tắt thực địa</div>
+            <div class="kd-quick-tools-bar" aria-label="Công cụ thực địa nhanh">
+              <button type="button" class="kd-quick-tool-pill" data-kd-tool="compass">
+                <span>La Kinh</span>
+                <span class="kd-qt-badge">Đo độ</span>
+              </button>
+              <button type="button" class="kd-quick-tool-pill" data-kd-tool="fs">
+                <span>Tinh Bàn</span>
+                <span class="kd-qt-badge">24 Sơn</span>
+              </button>
+              <button type="button" class="kd-quick-tool-pill" data-kd-tool="audit">
+                <span>Khám Nhà</span>
+                <span class="kd-qt-badge">PDF A4</span>
+              </button>
+              <button type="button" class="kd-quick-tool-pill" data-kd-tool="gallery">
+                <span>145 Tranh</span>
+                <span class="kd-qt-badge">Bản vẽ</span>
+              </button>
+            </div>
+          </div>
           `}
         </div>
       `;
@@ -5484,9 +5491,9 @@
             <h1 class="article-title">${art.title}</h1>
             <p class="text-[15.5px] mt-2.5 leading-relaxed" style="color: var(--text-secondary);">${art.subtitle}</p>
             ${state.hideReadTip ? "" : `
-              <div id="read-tip-banner" class="mt-3.5 px-3.5 py-2 rounded-lg text-[12.5px] flex items-center justify-between gap-2" style="background: var(--gold-soft); color: var(--gold);">
-                <span>Chạm <strong>từ gạch chân</strong> để tra nghĩa · Chạm nút <strong>Nguồn</strong> để đối chiếu.</span>
-                <button type="button" id="dismiss-read-tip-btn" class="w-9 h-9 -mr-1.5 rounded-full flex items-center justify-center shrink-0 active:opacity-60" aria-label="Ẩn gợi ý">
+              <div id="read-tip-banner" class="mt-2.5 flex items-center justify-between gap-2 text-[12px] italic" style="color: var(--text-tertiary);">
+                <span>Chạm từ gạch chân để tra nghĩa · Chạm Nguồn để đối chiếu.</span>
+                <button type="button" id="dismiss-read-tip-btn" class="w-8 h-8 -mr-2 rounded-full flex items-center justify-center shrink-0 active:opacity-60" aria-label="Ẩn gợi ý">
                   <i data-lucide="x" class="w-3.5 h-3.5"></i>
                 </button>
               </div>
@@ -5515,6 +5522,10 @@
                 <button type="button" id="tts-next-btn" class="tts-active-ctrl hidden w-7 h-7 rounded-lg flex items-center justify-center active:opacity-60" style="background: var(--bg-subtle); color: var(--text-secondary);" aria-label="Mục tiếp theo">
                   <i data-lucide="chevron-right" class="w-4 h-4"></i>
                 </button>
+                <button type="button" id="open-qtoc-inline-btn" class="px-2.5 h-8 rounded-lg text-[12px] font-semibold flex items-center gap-1 active:opacity-60" style="background: var(--bg-subtle); color: var(--text-primary); border: 0.5px solid var(--border-hairline);" aria-label="Mở Mục lục chương">
+                  <i data-lucide="list" class="w-3.5 h-3.5" style="color: var(--accent);"></i>
+                  <span>Mục lục</span>
+                </button>
               </div>
             </div>
             <div id="tts-extra-row" class="hidden flex items-center justify-between gap-2 pt-0.5">
@@ -5527,14 +5538,6 @@
                 `).join("")}
               </div>
             </div>
-          </div>
-
-          <!-- v10.0 Quick TOC (Mục lục nhảy nhanh) -->
-          <div class="article-mobile-toc flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2.5" style="max-width: 66ch; margin-left: auto; margin-right: auto;">
-            
-            ${art.sections.map((sec, sIdx) => `
-              <button type="button" class="quick-toc-btn px-2.5 py-1 rounded-full text-[12px] font-semibold shrink-0 active:opacity-70" data-sec-target="art-sec-${sIdx}" style="background: var(--bg-subtle); color: var(--text-secondary); border: 0.5px solid var(--border);">${sIdx + 1}. ${sec.heading.replace(/^\d+\.\s*/, "").slice(0, 26)}${sec.heading.length > 26 ? "…" : ""}</button>
-            `).join("")}
           </div>
 
           <div class="article-prose pt-1">
@@ -5673,7 +5676,7 @@
     // TAB 2: INTERACTIVE TOOLS
     // -------------------------------------------------------------------------
     function renderToolsTab() {
-      const sub = state.toolSubTab;
+      const sub = state.toolSubTab === "fs" ? "van9" : (state.toolSubTab === "compass" ? "quai" : state.toolSubTab);
       let content = "";
 
       if (sub === "quai") {
@@ -5754,7 +5757,7 @@
                   <input id="quai-month-input" type="number" min="1" max="12" value="${state.quaiMonth}" class="w-full px-3 py-2 rounded-xl text-[15px] font-semibold outline-none" style="background: var(--bg-subtle); color: var(--text-primary); border: 0.5px solid var(--border-hairline);" />
                 </div>
                 <div>
-                  <label for="quai-year-input" class="block text-[11.5px] font-semibold mb-1" style="color: var(--text-secondary);">Năm Dương lịch</label>
+                  <label for="quai-year-input" class="block text-[11.5px] font-semibold mb-1" style="color: var(--text-secondary);">Năm sinh</label>
                   <input id="quai-year-input" type="number" min="1900" max="2099" value="${state.quaiYear}" class="w-full px-3 py-2 rounded-xl text-[15px] font-semibold outline-none" style="background: var(--bg-subtle); color: var(--text-primary); border: 0.5px solid var(--border-hairline);" />
                 </div>
               </div>
@@ -5982,15 +5985,15 @@
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0" style="background: var(--accent-soft); color: var(--accent);">Thẩm Thị</span>
               </div>
 
-              <div class="grid grid-cols-2 gap-3">
+              <div class="grid gap-2.5" style="grid-template-columns: 1.75fr 1fr; align-items: end;">
                 <div>
-                  <label for="fs-period-select" class="block text-[11.5px] font-semibold mb-1" style="color: var(--text-secondary);">Vận ngôi nhà</label>
+                  <label for="fs-period-select" class="block text-[11.5px] font-semibold mb-1 whitespace-nowrap" style="color: var(--text-secondary);">Vận ngôi nhà</label>
                   <select id="fs-period-select" class="w-full px-3 py-2 rounded-xl text-[14px] font-semibold outline-none" style="background: var(--bg-subtle); color: var(--text-primary); border: 0.5px solid var(--border-hairline);">
                     ${[
-                      [9, "Vận 9 (2024–2043)"],
-                      [8, "Vận 8 (2004–2023)"],
-                      [7, "Vận 7 (1984–2003)"],
-                      [6, "Vận 6 (1964–1983)"],
+                      [9, "Vận 9 (2024–43)"],
+                      [8, "Vận 8 (2004–23)"],
+                      [7, "Vận 7 (1984–03)"],
+                      [6, "Vận 6 (1964–83)"],
                       [5, "Vận 5 (1944–1963)"],
                       [4, "Vận 4 (1924–1943)"],
                       [3, "Vận 3 (1904–1923)"],
@@ -6000,7 +6003,7 @@
                   </select>
                 </div>
                 <div>
-                  <label for="fs-deg-input" class="block text-[11.5px] font-semibold mb-1" style="color: var(--text-secondary);">Độ Hướng La Kinh (°)</label>
+                  <label for="fs-deg-input" class="block text-[11.5px] font-semibold mb-1 whitespace-nowrap" style="color: var(--text-secondary);">Độ La Kinh (°)</label>
                   <input id="fs-deg-input" type="number" min="0" max="359.5" step="0.5" value="${chart.deg}" class="w-full px-3 py-2 rounded-xl text-[15px] font-bold outline-none" style="background: var(--bg-subtle); color: var(--accent); border: 0.5px solid var(--border-hairline);" />
                 </div>
               </div>
@@ -6203,7 +6206,7 @@
             <div class="ios-card p-4 space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <div>
-                  <div class="text-[11.5px] font-bold uppercase tracking-wider" style="color: var(--danger);">Tra cứu trọn 20 năm Vận 9 (2024–2043)</div>
+                  <div class="text-[11.5px] font-bold uppercase tracking-wider" style="color: var(--danger);">Tra cứu trọn 20 năm Vận 9 (2024–43)</div>
                   <h3 class="text-[16.5px] font-bold">Bảng Sát khí &amp; Cát tinh Lưu Niên</h3>
                 </div>
                 <button type="button" id="toggle-annual-table-btn" class="px-2.5 py-1 rounded-full text-[12px] font-semibold" style="background: var(--bg-subtle); color: var(--text-secondary);">${state.showAnnualTable ? "Thu gọn" : "Mở rộng"}</button>
@@ -6666,39 +6669,25 @@
       }
 
       return `
-        <div class="view-fade space-y-4">
-          <div class="pt-1">
+        <div class="view-fade space-y-3.5">
+          <!-- Đợt 2: Header + Hồ sơ nhà 1 dòng không lặp tên -->
+          <div class="pt-0.5 flex items-center justify-between gap-2">
             <h1 class="text-[31px] font-bold tracking-tight leading-tight">Công cụ</h1>
+            ${(() => {
+              const profiles = Array.isArray(state.homeProfiles) ? state.homeProfiles : [];
+              const matchedHome = profiles.find(p => Number(p.deg) === Number(state.fsDeg) && Number(p.period) === Number(state.fsPeriod));
+              if (!profiles.length) return "";
+              return `
+                <select id="quick-load-home-select" class="px-3 py-1.5 rounded-full font-medium border outline-none shrink-0 truncate" style="background: var(--bg-subtle); border-color: var(--border-hairline); color: var(--text-primary); max-width: 172px; text-overflow: ellipsis;" aria-label="Đổi nhanh Hồ sơ Nhà">
+                  <option value="">Đổi hồ sơ nhà…</option>
+                  ${profiles.map(p => `<option value="${p.id}" ${matchedHome && matchedHome.id === p.id ? "selected" : ""}>${_esc(p.name)}</option>`).join("")}
+                </select>
+              `;
+            })()}
           </div>
 
-          <!-- v10.0 Active Home Context Pill -->
-          ${(() => {
-            const curMt = getMountainByDeg(state.fsDeg || 0);
-            const profiles = Array.isArray(state.homeProfiles) ? state.homeProfiles : [];
-            const matchedHome = profiles.find(p => Number(p.deg) === Number(state.fsDeg) && Number(p.period) === Number(state.fsPeriod));
-            return `
-              <div class="ios-card px-3.5 py-2.5 flex items-center justify-between gap-2" style="border: 1px solid var(--border);">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background: var(--accent-soft); color: var(--accent);">
-                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
-                  </span>
-                  <div class="min-w-0">
-                    <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-tertiary);">Đang khảo sát</div>
-                    <div class="text-[12.5px] font-bold truncate" style="color: var(--text-primary);">${matchedHome ? matchedHome.name : `Tọa ${curMt.sitting.name} Hướng ${curMt.facing.name} (${Number(state.fsDeg || 0).toFixed(1)}°) · Vận ${state.fsPeriod}`}</div>
-                  </div>
-                </div>
-                ${profiles.length ? `
-                  <select id="quick-load-home-select" class="px-2.5 py-1.5 rounded-lg text-[12px] font-semibold border outline-none shrink-0" style="background: var(--bg-subtle); border-color: var(--border); color: var(--accent); max-width: 128px;" aria-label="Đổi nhanh Hồ sơ Nhà">
-                    <option value="">Đổi hồ sơ...</option>
-                    ${profiles.map(p => `<option value="${p.id}" ${matchedHome && matchedHome.id === p.id ? "selected" : ""}>${_esc(p.name)}</option>`).join("")}
-                  </select>
-                ` : ""}
-              </div>
-            `;
-          })()}
-
-          <!-- v10.0 Crisp 3×2 iOS Tool Grid (Zero Hidden Overflow on iPhone) -->
-          <div class="grid grid-cols-3 gap-2">
+          <!-- Đợt 2: Thanh công cụ cuộn ngang 1 hàng (đưa công cụ đo lên ngay màn hình đầu) -->
+          <div class="kd-tool-rail" role="tablist" aria-label="Chọn công cụ">
             ${[
               ["quai", "Quái Mệnh", "compass"],
               ["loban", "Lỗ Ban", "ruler"],
@@ -6709,48 +6698,52 @@
             ].map(([k, lbl, ic]) => {
               const active = sub === k;
               return `
-                <button type="button" class="tool-seg-btn tool-tile-btn px-2 py-2.5 rounded-xl text-[12.5px] font-semibold flex flex-col items-center justify-center gap-1" data-sub="${k}" style="background: ${active ? "var(--accent)" : "var(--bg-card)"}; color: ${active ? "#FFFFFF" : "var(--text-primary)"}; border: 1px solid ${active ? "var(--accent)" : "var(--border)"}; box-shadow: ${active ? "0 3px 10px rgba(15, 106, 86, 0.22)" : "var(--shadow-card)"};">
-                  <i data-lucide="${ic}" class="w-4 h-4" style="color: ${active ? "#FFFFFF" : "var(--accent)"};"></i>
-                  <span class="leading-tight">${lbl}</span>
+                <button type="button" role="tab" aria-selected="${active}" class="tool-seg-btn" data-sub="${k}" style="background: ${active ? "var(--accent)" : "var(--bg-surface)"}; color: ${active ? "#FFFFFF" : "var(--text-primary)"}; border: 1px solid ${active ? "var(--accent)" : "var(--border-hairline)"};">
+                  <i data-lucide="${ic}" class="w-4 h-4 shrink-0" style="color: ${active ? "#FFFFFF" : "var(--accent)"};"></i>
+                  <span>${lbl}</span>
                 </button>
               `;
             }).join("")}
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button type="button" class="open-audit-wizard-btn w-full py-2.5 px-3 rounded-xl text-[12.5px] font-bold flex items-center justify-between gap-2 active:opacity-80 border" style="background: var(--accent-soft); border-color: var(--accent-mid); color: var(--accent);">
-              <span class="flex items-center gap-2 min-w-0">
-                <i data-lucide="compass" class="w-4 h-4 shrink-0"></i>
-                <span class="truncate">5 Bước Tự Khảo sát Nhà mình</span>
-              </span>
-              <span class="text-[11px] shrink-0">Bắt đầu →</span>
-            </button>
-            <button type="button" class="open-vb-btn w-full py-2.5 px-3 rounded-xl text-[12.5px] font-semibold flex items-center justify-between gap-2 active:opacity-80 border" data-vbtab="elem" style="background: var(--bg-card); border-color: var(--border); color: var(--text-primary);">
-              <span class="flex items-center gap-2 min-w-0">
-                <i data-lucide="layers" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
-                <span class="truncate">Bản đồ Nhập môn Trực quan</span>
-              </span>
-              <span class="text-[11px] font-bold shrink-0" style="color: var(--accent);">Xem →</span>
-            </button>
-          </div>
-          <button type="button" id="open-house-compare-btn" class="w-full py-2.5 px-3.5 rounded-xl text-[12.5px] font-semibold flex items-center justify-between gap-2 active:opacity-80 border" style="background: var(--bg-card); border-color: var(--border); color: var(--text-primary);">
-            <span class="flex items-center gap-2 min-w-0">
-              <i data-lucide="columns-2" class="w-4 h-4 shrink-0" style="color: var(--gold);"></i>
-              <span class="truncate">So sánh 2 Phương án Nhà ở (70/20/10)</span>
-            </span>
-            <span class="text-[11px] font-bold shrink-0" style="color: var(--gold);">So sánh →</span>
-          </button>
-          <button type="button" id="open-art-gallery-btn" class="w-full py-2.5 px-3.5 rounded-xl text-[12.5px] font-semibold flex items-center justify-between gap-2 active:opacity-80 border" style="background: var(--bg-card); border-color: var(--border); color: var(--text-primary);">
-            <span class="flex items-center gap-2 min-w-0">
-              <i data-lucide="images" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
-              <span class="truncate">Thư viện Tranh Kiến trúc (145 bản vẽ)</span>
-            </span>
-            <span class="text-[11px] font-bold shrink-0" style="color: var(--accent);">Duyệt →</span>
-          </button>
-
-          ${renderFeatureHeroPlate(sub)}
-
+          <!-- Công cụ chính hiển thị NGAY -->
           ${content}
+
+          <!-- Tranh minh họa & Tiện ích chuyên sâu phẳng bên dưới (bỏ xếp chồng trên đỉnh) -->
+          <div class="pt-2 space-y-3">
+            ${renderFeatureHeroPlate(sub)}
+            <div class="text-[11.5px] font-bold uppercase tracking-wider px-1" style="color: var(--text-tertiary);">Tiện ích bổ trợ</div>
+            <div class="kd-util-group">
+              <button type="button" class="open-audit-wizard-btn kd-util-row">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="compass" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+                  <span class="truncate">5 bước tự khảo sát nhà</span>
+                </span>
+                <span class="text-[12px] font-semibold shrink-0" style="color: var(--accent);">Mở →</span>
+              </button>
+              <button type="button" class="open-vb-btn kd-util-row" data-vbtab="elem">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="layers" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+                  <span class="truncate">Bản đồ nhập môn trực quan</span>
+                </span>
+                <span class="text-[12px] font-semibold shrink-0" style="color: var(--text-tertiary);">Xem →</span>
+              </button>
+              <button type="button" id="open-house-compare-btn" class="kd-util-row">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="columns-2" class="w-4 h-4 shrink-0" style="color: var(--gold);"></i>
+                  <span class="truncate">So sánh 2 phương án nhà ở</span>
+                </span>
+                <span class="text-[12px] font-semibold shrink-0" style="color: var(--gold);">So sánh →</span>
+              </button>
+              <button type="button" id="open-art-gallery-btn" class="kd-util-row">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="images" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+                  <span class="truncate">Kho 145 tranh kiến trúc</span>
+                </span>
+                <span class="text-[12px] font-semibold shrink-0" style="color: var(--text-tertiary);">Duyệt →</span>
+              </button>
+            </div>
+          </div>
         </div>
       `;
     }
@@ -6767,75 +6760,74 @@
         return matchCat && matchQ;
       });
 
+      const sortedEntries = [...entries].sort((a, b) => (a[1].term || "").localeCompare(b[1].term || "", "vi"));
+      const azGroups = [];
+      const azMap = new Map();
+      sortedEntries.forEach((pair) => {
+        const rawFirst = (pair[1].term || "#").trim().charAt(0).toUpperCase();
+        const letter = normVN(rawFirst).charAt(0).toUpperCase() || "#";
+        if (!azMap.has(letter)) { azMap.set(letter, []); azGroups.push([letter, azMap.get(letter)]); }
+        azMap.get(letter).push(pair);
+      });
+
       return `
-        <div class="view-fade space-y-4">
-          <div class="pt-1">
+        <div class="view-fade space-y-3.5">
+          <div class="pt-0.5">
             <h1 class="text-[31px] font-bold tracking-tight leading-tight">Từ điển</h1>
-            <p class="text-[14px] mt-1" style="color: var(--text-secondary);">${Object.keys(GLOSSARY).length} thuật ngữ · Chữ Hán &amp; chiết tự</p>
+            <p class="text-[13px] mt-1 tnum" style="color: var(--text-secondary);">${Object.keys(GLOSSARY).length} thuật ngữ · Xếp theo A–Z &amp; Hán tự</p>
           </div>
 
-          ${renderFeatureHeroPlate("glossary")}
-
-          <!-- v27.0 Quick Reference + Flashcards Pair -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button type="button" class="open-cheat-sheet-btn w-full ios-card px-3 py-2.5 flex items-center justify-between gap-2 text-left active:opacity-80" style="border: 1px solid var(--accent-mid); background: var(--accent-soft);">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background: var(--accent); color: #FFFFFF;">
-                  <i data-lucide="book-open" class="w-4 h-4"></i>
-                </span>
-                <div class="min-w-0">
-                  <div class="text-[12.5px] font-bold truncate" style="color: var(--accent);">Bảng Tra Nhanh 1 Trang</div>
-                  <div class="text-[10.5px] truncate" style="color: var(--text-secondary);">6 bảng cốt lõi · Tra 3 giây</div>
-                </div>
-              </div>
-              <i data-lucide="chevron-right" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+          <!-- Đợt 3: Cặp pill 1 dòng gọn gàng thay banner lớn -->
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" class="open-cheat-sheet-btn kd-quick-pill" style="background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent);">
+              <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
+              <span>Tra nhanh 1 trang</span>
             </button>
-            <button type="button" class="open-flashcard-btn w-full ios-card px-3 py-2.5 flex items-center justify-between gap-2 text-left active:opacity-80" style="border: 1px solid var(--border); background: var(--bg-card);">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background: var(--bg-subtle); color: var(--accent);">
-                  <i data-lucide="sparkles" class="w-4 h-4"></i>
-                </span>
-                <div class="min-w-0">
-                  <div class="text-[12.5px] font-bold truncate">Thẻ Ghi Nhớ (Flashcards)</div>
-                  <div class="text-[10.5px] truncate" style="color: var(--text-secondary);">47 thẻ · Đã thuộc ${(state.flashKnown || []).length}/47</div>
-                </div>
-              </div>
-              <i data-lucide="chevron-right" class="w-4 h-4 shrink-0" style="color: var(--text-tertiary);"></i>
+            <button type="button" class="open-flashcard-btn kd-quick-pill">
+              <i data-lucide="sparkles" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+              <span class="tnum">Thẻ nhớ ${(state.flashKnown || []).length}/47</span>
             </button>
           </div>
 
           <!-- iOS Search Bar -->
           <div class="relative">
             <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2" style="color: var(--text-tertiary);"></i>
-            <input id="glossary-search-input" type="search" value="${_esc(state.glossarySearch)}" placeholder="Tìm thuật ngữ (ví dụ: Minh Đường, Ngũ Hoàng, Lỗ Ban...)" class="w-full pl-10 pr-4 py-2.5 rounded-xl text-[15px] outline-none" style="background: var(--bg-surface); color: var(--text-primary); border: 0.5px solid var(--border-hairline);" />
+            <input id="glossary-search-input" type="search" value="${_esc(state.glossarySearch)}" placeholder="Tìm thuật ngữ (không dấu)…" class="w-full pl-10 pr-4 py-2.5 rounded-xl outline-none" style="background: var(--bg-surface); color: var(--text-primary); border: 0.5px solid var(--border-hairline);" />
           </div>
 
           <!-- Category Pills -->
-          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             ${cats.map(c => {
               const active = state.glossaryCat === c;
-              return `<button type="button" class="gloss-cat-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium shrink-0" data-cat="${c}" style="background: ${active ? "var(--accent)" : "var(--bg-surface)"}; color: ${active ? "#FFFFFF" : "var(--text-secondary)"}; border: 0.5px solid ${active ? "var(--accent)" : "var(--border-hairline)"};">${c}</button>`;
+              return `<button type="button" class="gloss-cat-btn px-3 py-1.5 rounded-full text-[12px] font-semibold shrink-0" data-cat="${c}" style="background: ${active ? "var(--accent)" : "var(--bg-surface)"}; color: ${active ? "#FFFFFF" : "var(--text-secondary)"}; border: 0.5px solid ${active ? "var(--accent)" : "var(--border-hairline)"};">${c}</button>`;
             }).join("")}
           </div>
 
-          ${entries.length ? `
-            <div class="ios-inset-group">
-              ${entries.map(([key, item]) => `
-                <button type="button" class="ios-row term-jump gap-3" data-term="${key}">
-                  <div class="flex-1 min-w-0">
-                    <div class="flex items-center gap-2">
-                      <span class="text-[15.5px] font-semibold">${item.term}</span>
-                      ${item.han ? `<span class="text-[12.5px] px-1.5 py-0.5 rounded" style="background: var(--gold-soft); color: var(--gold);">${item.han}</span>` : ""}
-                    </div>
-                    <div class="text-[13px] mt-0.5 truncate" style="color: var(--text-secondary);">${item.short}</div>
+          ${azGroups.length ? `
+            <div class="space-y-1.5">
+              ${azGroups.map(([letter, list]) => `
+                <div>
+                  <div class="kd-az-head">${letter}</div>
+                  <div class="ios-inset-group">
+                    ${list.map(([key, item]) => `
+                      <button type="button" class="ios-row term-jump gap-3" data-term="${key}">
+                        <div class="flex-1 min-w-0">
+                          <div class="flex items-baseline gap-2 flex-wrap">
+                            <span class="text-[15.5px] font-semibold">${item.term}</span>
+                            ${item.han ? `<span class="kd-gloss-han">${item.han}</span>` : ""}
+                          </div>
+                          <div class="text-[13px] mt-0.5 truncate" style="color: var(--text-secondary);">${item.short}</div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 shrink-0" style="color: var(--text-tertiary);"></i>
+                      </button>
+                    `).join("")}
                   </div>
-                  <i data-lucide="chevron-right" class="w-4 h-4 shrink-0" style="color: var(--text-tertiary);"></i>
-                </button>
+                </div>
               `).join("")}
             </div>
           ` : `
             <div class="ios-card p-8 text-center" style="color: var(--text-tertiary);">
-              Không tìm thấy thuật ngữ phù hợp với “${state.glossarySearch}”.
+              Không tìm thấy thuật ngữ phù hợp với “${_esc(state.glossarySearch)}”.
             </div>
           `}
         </div>
@@ -6866,56 +6858,48 @@
       const nextArt = ARTICLES.find(a => a.id === nextArtId);
       const nextWeek = STUDY_PLAN_30D.find(w => w.chapters.includes(nextArtId)) || STUDY_PLAN_30D[0];
 
+      const ringR = 24;
+      const ringC = 2 * Math.PI * ringR;
+      const ringOff = ringC * (1 - pctCh / 100);
+      const _srStats = typeof getSmartReviewStats === "function" ? getSmartReviewStats() : { wrong: [], unknownFc: 47 };
+
       return `
         <div class="view-fade space-y-4">
-          <div class="pt-1">
-            <div class="text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--accent);">Dành cho người học từ đầu</div>
-            <h1 class="text-[31px] font-bold tracking-tight leading-tight">Lộ trình 30 ngày</h1>
-            <p class="text-[14px] mt-1" style="color: var(--text-secondary);">4 tuần từ con số 0 đến tự khảo sát nhà mình</p>
+          <div class="pt-0.5">
+            <h1 class="text-[31px] font-bold tracking-tight leading-tight">Lộ trình</h1>
+            <p class="text-[13px] mt-1" style="color: var(--text-secondary);">30 ngày từ con số 0 đến tự khảo sát nhà</p>
           </div>
 
-          ${renderFeatureHeroPlate("plan")}
-
-          <!-- v28.23: Ôn tập Thông minh (64 Quiz & 47 Flashcards) -->
-          ${typeof renderSmartReviewCard === "function" ? renderSmartReviewCard() : ""}
-
-          <!-- Auto-Synced Study Progress Card -->
-          <div class="ios-card p-4 space-y-3" style="border: 1px solid var(--accent-mid);">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <div class="text-[12px] font-bold uppercase tracking-wider" style="color: var(--accent);">Tiến độ tự học của bạn</div>
-                <div class="text-[14px] font-semibold mt-0.5">${doneCh}/${totalCh} chương · ${correctQ}/${totalQ} câu Quiz đúng</div>
+          <!-- Đợt 3: Gộp 3 thẻ nặng thành 1 Hero Tiến độ + Vòng SVG mảnh + 3 pill gọn -->
+          <div class="ios-card p-4 space-y-3.5">
+            <div class="flex items-center gap-3.5">
+              <div style="position: relative; width: 58px; height: 58px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
+                <svg viewBox="0 0 60 60" style="width: 58px; height: 58px; transform: rotate(-90deg);" aria-hidden="true">
+                  <circle cx="30" cy="30" r="${ringR}" fill="none" stroke="var(--bg-muted)" stroke-width="5" />
+                  <circle cx="30" cy="30" r="${ringR}" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${ringC.toFixed(1)}" stroke-dashoffset="${ringOff.toFixed(1)}" />
+                </svg>
+                <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent);">${pctCh}%</span>
               </div>
-              <div class="text-[24px] font-extrabold tracking-tight" style="color: var(--accent);">${pctCh}%</div>
+              <div class="flex-1 min-w-0">
+                <div class="text-[15.5px] font-bold tnum">${doneCh}/${totalCh} chương hoàn thành</div>
+                <div class="text-[12.5px] mt-0.5 tnum" style="color: var(--text-secondary);">${correctQ}/${totalQ} quiz đúng · ${_srStats.wrong.length ? `${_srStats.wrong.length} câu cần ôn` : "Giữ vững phong độ"}</div>
+              </div>
             </div>
-            <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--bg-subtle);">
-              <div class="h-full rounded-full transition-all" style="width: ${pctCh}%; background: var(--accent);"></div>
-            </div>
-            <button type="button" id="open-visual-quiz-btn" class="w-full py-2.5 px-3.5 rounded-xl text-[13px] font-semibold flex items-center justify-between gap-2 border active:opacity-80" style="background: var(--bg-subtle); border-color: var(--border); color: var(--text-primary);">
-              <span class="flex items-center gap-2 min-w-0">
-                <i data-lucide="eye" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
-                <span class="truncate">Luyện mắt nhìn Bản vẽ (6 câu SVG)</span>
-              </span>
-              <span class="text-[11.5px] font-bold shrink-0" style="color: var(--accent);">Luyện ngay →</span>
-            </button>
             ${nextArt ? `
               <button type="button" class="plan-action-btn w-full py-2.5 px-3.5 rounded-xl text-[13.5px] font-bold text-white flex items-center justify-between gap-2 active:opacity-80" data-act-type="read" data-act-target="${nextArt.id}" style="background: var(--accent);">
-                <span class="truncate">${doneCh === totalCh ? "Ôn lại từ Chương 1" : `Học tiếp (${nextWeek.week}): ${nextArt.number} · ${nextArt.title}`}</span>
+                <span class="truncate">${doneCh === totalCh ? "Ôn lại từ Chương 1" : `Học tiếp: ${nextArt.number.replace("Chương ", "Ch. ")} · ${nextArt.title}`}</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
               </button>
             ` : ""}
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" id="open-smart-quiz-btn" class="kd-quick-pill" style="padding: 8px 6px; font-size: 12px;">Ôn 5 câu</button>
+              <button type="button" id="open-visual-quiz-btn" class="kd-quick-pill" style="padding: 8px 6px; font-size: 12px;">Luyện mắt</button>
+              <button type="button" class="open-cheat-sheet-btn kd-quick-pill" style="padding: 8px 6px; font-size: 12px;">Tra nhanh</button>
+            </div>
           </div>
 
-          <button type="button" class="open-cheat-sheet-btn w-full py-2 px-3.5 rounded-xl text-[12.5px] font-semibold flex items-center justify-between gap-2 active:opacity-80 border" style="background: var(--bg-card); border-color: var(--border); color: var(--text-primary);">
-            <span class="flex items-center gap-2">
-              <i data-lucide="book-open" class="w-3.5 h-3.5" style="color: var(--accent);"></i>
-              <span>Mở Bảng Tra Nhanh 1 Trang (Ngũ Hành · 9 Sao · 8 Quái)</span>
-            </span>
-            <span class="text-[11px] font-bold" style="color: var(--accent);">Xem →</span>
-          </button>
-
-          <!-- 4-Week Structured Beginner Roadmap -->
-          <div class="space-y-3.5">
+          <!-- 4-Week Vertical Editorial Timeline -->
+          <div class="kd-timeline space-y-3.5">
             ${STUDY_PLAN_30D.map(wk => {
               const wkArts = wk.chapters.map(id => ARTICLES.find(a => a.id === id)).filter(Boolean);
               const wkDone = wkArts.filter(a => state.readDone.includes(a.id)).length;
@@ -6935,7 +6919,8 @@
                 : `<button type="button" class="plan-action-btn w-full py-2 px-3 rounded-xl text-[12.5px] font-semibold flex items-center justify-between gap-2 active:opacity-80 border" data-act-type="${wk.practice.kind}" data-act-target="${wk.practice.target}" style="background: var(--accent-soft); border-color: var(--accent-mid); color: var(--accent);"><span>${wk.practice.label}</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0"></i></button>`;
 
               return `
-                <div class="ios-card p-4 space-y-3">
+                <div class="kd-tl-item ios-card p-4 space-y-3">
+                  <span class="kd-tl-dot ${isAllDone ? "done" : ""}" aria-hidden="true"></span>
                   <div class="flex items-start justify-between gap-2">
                     <div>
                       <div class="flex flex-wrap items-center gap-1.5">
@@ -7528,20 +7513,20 @@
       if (sub === "homes") {
         subHTML = `
           <div class="space-y-3.5">
-            <div class="flex flex-wrap gap-2">
-              <button type="button" id="add-home-btn" class="flex-1 min-w-[150px] py-2.5 px-3.5 rounded-xl text-[13.5px] font-semibold text-white flex items-center justify-center gap-1.5 active:opacity-80" style="background: var(--accent);">
-                <i data-lucide="plus" class="w-4 h-4"></i>
-                <span>Thêm Hồ sơ Nhà</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="add-home-btn" class="py-2.5 px-3 rounded-xl text-[13px] font-semibold text-white flex items-center justify-center gap-1.5 active:opacity-80 whitespace-nowrap" style="background: var(--accent);">
+                <i data-lucide="plus" class="w-4 h-4 shrink-0"></i>
+                <span>Thêm nhà</span>
               </button>
-              <button type="button" id="snapshot-home-btn" class="flex-1 min-w-[165px] py-2.5 px-3.5 rounded-xl text-[13.5px] font-semibold flex items-center justify-center gap-1.5 active:opacity-80" style="background: var(--gold-soft); color: var(--gold);">
-                <i data-lucide="compass" class="w-4 h-4"></i>
-                <span>Lưu từ Công cụ hiện tại</span>
-              </button>
-              <button type="button" id="toggle-compare-homes-btn" class="w-full py-2.5 px-3.5 rounded-xl text-[13.5px] font-semibold flex items-center justify-center gap-1.5 active:opacity-80 border" style="background: ${state.showHomeCompare ? "var(--accent-soft)" : "var(--bg-card)"}; border-color: ${state.showHomeCompare ? "var(--accent)" : "var(--border)"}; color: var(--accent);">
-                <i data-lucide="scale" class="w-4 h-4"></i>
-                <span>${state.showHomeCompare ? "Đóng so sánh 2 Nhà" : "So sánh 2 Nhà"}</span>
+              <button type="button" id="snapshot-home-btn" class="py-2.5 px-3 rounded-xl text-[13px] font-semibold flex items-center justify-center gap-1.5 active:opacity-80 whitespace-nowrap" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); color: var(--accent);">
+                <i data-lucide="compass" class="w-4 h-4 shrink-0"></i>
+                <span>Lưu hiện tại</span>
               </button>
             </div>
+            <button type="button" id="toggle-compare-homes-btn" class="w-full py-2 px-3 rounded-xl text-[12.5px] font-semibold flex items-center justify-center gap-1.5 active:opacity-80 border" style="background: ${state.showHomeCompare ? "var(--accent-soft)" : "transparent"}; border-color: ${state.showHomeCompare ? "var(--accent)" : "var(--border-hairline)"}; color: var(--accent);">
+              <i data-lucide="scale" class="w-4 h-4 shrink-0"></i>
+              <span>${state.showHomeCompare ? "Đóng so sánh 2 nhà" : "So sánh 2 nhà"}</span>
+            </button>
 
             ${state.showHomeCompare ? renderHomeComparePanel(profiles, houseLabels) : ""}
 
@@ -7563,26 +7548,26 @@
                     <span class="text-[11px] shrink-0" style="color: var(--text-tertiary);">${hp.updatedAt || ""}</span>
                   </div>
 
-                  <div class="grid grid-cols-2 gap-2 text-[12.5px]">
-                    <div class="p-2.5 rounded-xl" style="background: var(--bg-subtle);">
-                      <div class="text-[11px] font-semibold" style="color: var(--text-tertiary);">Tọa – Hướng 24 Sơn</div>
-                      <div class="font-bold mt-0.5">Tọa ${chart.sitting.name} Hướng ${chart.facing.name} (${Number(hp.deg).toFixed(1)}°)</div>
+                  <div class="kd-hp-kv text-[12.5px]">
+                    <div>
+                      <div class="text-[11px] font-semibold" style="color: var(--text-tertiary);">Tọa – Hướng</div>
+                      <div class="font-bold mt-0.5 tnum">${chart.sitting.name} – ${chart.facing.name} (${Number(hp.deg).toFixed(0)}°)</div>
                       <div class="text-[11.5px] mt-0.5" style="color: var(--accent);">${chart.pattern}</div>
                     </div>
-                    <div class="p-2.5 rounded-xl" style="background: var(--bg-subtle);">
-                      <div class="text-[11px] font-semibold" style="color: var(--text-tertiary);">Gia chủ · Lập Xuân</div>
-                      <div class="font-bold mt-0.5">${hp.ownerName || "Gia chủ"} (${hp.ownerYear})</div>
-                      <div class="text-[11.5px] mt-0.5" style="color: var(--gold);">${qm ? `${qm.name} (${qm.group})` : "—"}</div>
+                    <div>
+                      <div class="text-[11px] font-semibold" style="color: var(--text-tertiary);">Gia chủ</div>
+                      <div class="font-bold mt-0.5 tnum">${_esc(hp.ownerName || "Gia chủ")} (${hp.ownerYear})</div>
+                      <div class="text-[11.5px] mt-0.5" style="color: var(--gold);">${qm ? `${qm.name} · ${qm.group.replace(" Mệnh", "")}` : "—"}</div>
                     </div>
                   </div>
 
                   ${hp.note ? `<p class="text-[13.5px] leading-relaxed mb-0" style="color: var(--text-secondary);">${_esc(hp.note)}</p>` : ""}
 
-                  <div class="flex items-center gap-2 pt-1 flex-wrap">
-                    <button type="button" class="hp-load-btn flex-1 min-w-[155px] py-2 px-3 rounded-xl text-[13px] font-semibold text-white active:opacity-80" data-hp-id="${hp.id}" style="background: var(--accent);">Nạp vào Công cụ</button>
-                    <button type="button" class="hp-report-btn py-2 px-3 rounded-xl text-[13px] font-semibold active:opacity-80" data-hp-id="${hp.id}" style="background: var(--gold-soft); color: var(--gold);">Báo cáo PDF</button>
-                    <button type="button" class="hp-edit-btn py-2 px-3 rounded-xl text-[13px] font-semibold active:opacity-70" data-hp-id="${hp.id}" style="background: var(--bg-subtle); color: var(--text-primary);">Sửa</button>
-                    <button type="button" class="hp-del-btn py-2 px-3 rounded-xl text-[13px] font-semibold active:opacity-70" data-hp-id="${hp.id}" style="background: var(--danger-soft); color: var(--danger);">Xóa</button>
+                  <div class="flex items-center gap-2 pt-0.5">
+                    <button type="button" class="hp-load-btn flex-1 py-2 px-3 rounded-xl text-[13px] font-semibold text-white active:opacity-80 whitespace-nowrap" data-hp-id="${hp.id}" style="background: var(--accent);">Mở phân tích</button>
+                    <button type="button" class="hp-report-btn py-2 px-3 rounded-xl text-[13px] font-semibold active:opacity-80 whitespace-nowrap" data-hp-id="${hp.id}" style="background: var(--bg-subtle); color: var(--text-primary);">PDF</button>
+                    <button type="button" class="hp-edit-btn py-2 px-2.5 rounded-xl text-[12.5px] font-semibold active:opacity-70" data-hp-id="${hp.id}" style="color: var(--text-secondary);">Sửa</button>
+                    <button type="button" class="hp-del-btn py-2 px-2.5 rounded-xl text-[12.5px] font-semibold active:opacity-70" data-hp-id="${hp.id}" style="color: var(--danger);">Xóa</button>
                   </div>
                 </div>
               `;
@@ -7786,15 +7771,15 @@
             </div>
             <div class="ios-card p-3.5 text-center">
               <div class="text-[22px] font-bold" style="color: var(--text-primary);">${state.readDone.length}/${ARTICLES.length}</div>
-              <div class="text-[12px] mt-0.5" style="color: var(--text-tertiary);">Chương đã đọc</div>
+              <div class="text-[12px] mt-0.5" style="color: var(--text-tertiary);">Đã đọc</div>
             </div>
           </div>
 
           <!-- v5.0 Saved Sub-Tabs -->
           <div class="ios-segmented grid-cols-3">
-            <button type="button" class="ios-seg-btn saved-sub-btn ${sub === "homes" ? "active" : ""}" data-sub="homes">Hồ sơ Nhà (${profiles.length})</button>
-            <button type="button" class="ios-seg-btn saved-sub-btn ${sub === "bookmarks" ? "active" : ""}" data-sub="bookmarks">Bài lưu (${savedArts.length})</button>
-            <button type="button" class="ios-seg-btn saved-sub-btn ${sub === "backup" ? "active" : ""}" data-sub="backup">Sao lưu JSON</button>
+            <button type="button" class="ios-seg-btn saved-sub-btn ${sub === "homes" ? "active" : ""}" data-sub="homes">Nhà ở (${profiles.length})</button>
+            <button type="button" class="ios-seg-btn saved-sub-btn ${sub === "bookmarks" ? "active" : ""}" data-sub="bookmarks">Đã lưu (${savedArts.length})</button>
+            <button type="button" class="ios-seg-btn saved-sub-btn ${sub === "backup" ? "active" : ""}" data-sub="backup">Sao lưu</button>
           </div>
 
           ${subHTML}
@@ -7836,7 +7821,9 @@
       const inArticle = (state.tab === "read" && !!state.articleId);
       document.body.classList.toggle("in-article-view", inArticle);
       const tb = document.getElementById("ios-tabbar");
-      if (tb) tb.classList.toggle("focus-hidden", inArticle && !!state.focusMode);
+      const _hideTb = inArticle && !!state.focusMode;
+      if (tb) tb.classList.toggle("focus-hidden", _hideTb);
+      document.body.classList.toggle("tabbar-hidden", _hideTb);
       if (typeof updateReadProgress === "function") updateReadProgress();
       if (window.lucide) lucide.createIcons({ nodes: [main] });
       bindViewEvents();
@@ -7853,7 +7840,7 @@
           saveState();
           render();
           if (typeof hasSavedArticleScroll !== "function" || !hasSavedArticleScroll(state.articleId)) {
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            window.scrollTo(0, 0);
           }
         });
       });
@@ -7865,7 +7852,7 @@
           const next = ARTICLES.find(a => !state.readDone.includes(a.id)) || ARTICLES[0];
           state.articleId = next.id;
           render();
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          window.scrollTo(0, 0);
         });
       }
 
@@ -8710,27 +8697,30 @@
     window.addEventListener("scroll", () => {
       const y = window.scrollY;
       const inlineTitle = document.getElementById("nav-inline-title");
-      if (inlineTitle) inlineTitle.style.opacity = y > 44 ? "1" : "0";
+      const scrolled = y > 44;
+      document.body.classList.toggle("header-scrolled", scrolled);
+      if (inlineTitle) inlineTitle.style.opacity = scrolled ? "1" : "0";
 
       const tabbar = document.getElementById("ios-tabbar");
       if (state.tab === "read" && state.articleId) {
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
-        const prog = document.getElementById("read-progress-bar");
-        if (prog) prog.style.width = pct + "%";
-
         if (tabbar) {
           if (y > 140 && y > lastScrollY + 6) tabbar.classList.add("focus-hidden");
           else if (y < lastScrollY - 6 || y < 80) tabbar.classList.remove("focus-hidden");
+          document.body.classList.toggle("tabbar-hidden", tabbar.classList.contains("focus-hidden"));
         }
       } else if (tabbar) {
         tabbar.classList.remove("focus-hidden");
+        document.body.classList.remove("tabbar-hidden");
       }
       lastScrollY = y;
     }, { passive: true });
 
     // Delegated Quick TOC smooth scroll
     document.addEventListener("click", (e) => {
+      if (e.target.closest("#open-qtoc-inline-btn")) {
+        if (typeof openQuickTocSheet === "function") openQuickTocSheet();
+        return;
+      }
       const tocBtn = e.target.closest(".quick-toc-btn");
       if (tocBtn && tocBtn.dataset.secTarget) {
         const target = document.getElementById(tocBtn.dataset.secTarget);
@@ -10648,8 +10638,8 @@
       "toa-hung-huong-cat": "Nguyên tắc đặt bếp: thân bếp đặt tại cung xấu (Tọa Hung) để trấn, mặt bếp/hướng dùng quay về cung tốt (Hướng Cát), ưu tiên kín gió và cách chậu ≥ 60 cm.",
       "ha-do": "Cặp số sinh thành Ngũ Hành: 1–6 Thủy (Bắc), 2–7 Hỏa (Nam), 3–8 Mộc (Đông), 4–9 Kim (Tây), 5–10 Thổ (Trung). Là gốc của Tiên Thiên Bát Quái và Chiếu Thần.",
       "lac-thu": "Ma phương 9 cung có tổng hàng, cột, chéo đều bằng 15 (9 trên, 1 dưới, 3 trái, 7 phải, 5 giữa). Là khung chuẩn để phi Cửu Tinh Huyền Không.",
-      "tam-nguyen-cuu-van-chu-ky": "Chu kỳ thời vận 180 năm gồm 3 Nguyên × 3 Vận (mỗi Vận 20 năm). Hiện là Hạ Nguyên Vận 9 (2024–2043), sao 9 (Cửu Tử) đương vận và sao 1 (Nhất Bạch) sinh khí.",
-      "chinh-than-linh-than": "Vận 9 (2024–2043): Chính Thần ở Nam (ưa vững tĩnh, kỵ hồ nước lớn); Linh Thần ở Bắc (ưa thoáng, nước sạch); Chiếu Thần ở Đông Nam (hợp mở sáng).",
+      "tam-nguyen-cuu-van-chu-ky": "Chu kỳ thời vận 180 năm gồm 3 Nguyên × 3 Vận (mỗi Vận 20 năm). Hiện là Hạ Nguyên Vận 9 (2024–43), sao 9 (Cửu Tử) đương vận và sao 1 (Nhất Bạch) sinh khí.",
+      "chinh-than-linh-than": "Vận 9 (2024–43): Chính Thần ở Nam (ưa vững tĩnh, kỵ hồ nước lớn); Linh Thần ở Bắc (ưa thoáng, nước sạch); Chiếu Thần ở Đông Nam (hợp mở sáng).",
       "ha-quai-the-quai": "Lập Tinh Bàn theo độ lệch tâm Sơn: lệch ≤ 3° dùng Hạ Quái (thuần khí); lệch trên 3° đến dưới 6° dùng Thế Quái; sát ranh quẻ phạm Không Vong cần tránh.",
       "tai-vi": "Minh Tài Vị nằm ở góc chéo 45° từ cửa chính vào phòng khách (cần sáng gọn, tựa tường đặc); khác với Ám Tài Vị tính theo cung Hướng Tinh đương vận.",
       "van-xuong-vi": "Vị trí ưu tiên kê bàn học, thư phòng: chọn cung có sao Tứ Lục (4) hoặc cặp 1–4 / 4–9 trên Tinh Bàn, kết hợp đủ ánh sáng tự nhiên và lưng tựa tường vững."
@@ -10978,7 +10968,7 @@
 
         <!-- 2. 9 Stars in Period 9 -->
         <section id="cs-sec-stars" class="ios-card p-3.5 space-y-1">
-          <div class="text-[12px] font-bold uppercase tracking-wider mb-1" style="color: var(--accent);">2. Ý nghĩa 9 Sao trong Vận 9 (2024–2043)</div>
+          <div class="text-[12px] font-bold uppercase tracking-wider mb-1" style="color: var(--accent);">2. Ý nghĩa 9 Sao trong Vận 9 (2024–43)</div>
           <div>${starRows}</div>
         </section>
 
@@ -11274,9 +11264,9 @@
                 <div>
                   <label class="block text-[11.5px] font-semibold mb-1" style="color: var(--text-secondary);">Vận nhập trạch</label>
                   <select id="aw-period" class="w-full px-2.5 py-2 rounded-xl border text-[13px]" style="background: var(--bg-subtle); border-color: var(--border); color: var(--text-primary);">
-                    <option value="9" ${auditWiz.period === 9 ? "selected" : ""}>Vận 9 (2024–2043)</option>
-                    <option value="8" ${auditWiz.period === 8 ? "selected" : ""}>Vận 8 (2004–2023)</option>
-                    <option value="7" ${auditWiz.period === 7 ? "selected" : ""}>Vận 7 (1984–2003)</option>
+                    <option value="9" ${auditWiz.period === 9 ? "selected" : ""}>Vận 9 (2024–43)</option>
+                    <option value="8" ${auditWiz.period === 8 ? "selected" : ""}>Vận 8 (2004–23)</option>
+                    <option value="7" ${auditWiz.period === 7 ? "selected" : ""}>Vận 7 (1984–03)</option>
                   </select>
                 </div>
               </div>
@@ -11882,7 +11872,7 @@
             </div>
             <div class="p-2.5 rounded-lg text-[12.5px] leading-relaxed" style="background: var(--accent-soft); color: var(--text-primary);">
               <div><strong style="color: var(--accent);">Số gốc của cung:</strong> ${cur.num} (không đổi)</div>
-              <div><strong style="color: var(--accent);">Vận 9 (2024–2043), sao bay tới:</strong> ${van9StarAt(cur.num)} — ${starNowInfo(van9StarAt(cur.num)).name}</div>
+              <div><strong style="color: var(--accent);">Vận 9 (2024–43), sao bay tới:</strong> ${van9StarAt(cur.num)} — ${starNowInfo(van9StarAt(cur.num)).name}</div>
               <div class="mt-1">${cur.van9}</div>
               <div class="mt-1 text-[11.5px]" style="color: var(--text-tertiary);">Đây là Vận bàn chung. Sơn Tinh, Hướng Tinh của nhà mình thì xem công cụ Tinh Bàn.</div>
             </div>
@@ -12318,7 +12308,7 @@ function closeDiagramLightbox() {
         explain: "Vấn đề cốt lõi là ẩm mốc và mùi từ WC xâm nhập khu nấu ăn. Tay co tự đóng + quạt hút mùi giải quyết đúng bản chất vệ sinh và vi khí hậu."
       },
       {
-        title: "Câu 5/6 · Nhà hướng Nam trong Hạ Nguyên Vận 9 (2024–2043)",
+        title: "Câu 5/6 · Nhà hướng Nam trong Hạ Nguyên Vận 9 (2024–43)",
         svg: `<svg viewBox="0 0 360 140" class="w-full h-auto block rounded-xl" style="background: var(--bg-subtle); border: 1px solid var(--border-hairline);">
           <rect x="96" y="34" width="168" height="72" rx="4" fill="var(--bg-card)" stroke="var(--text-primary)" stroke-width="1.8"/>
           <text x="180" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent)">PHƯƠNG BẮC (Hậu trạch · Linh Thần Vận 9)</text>
@@ -12711,9 +12701,10 @@ function closeDiagramLightbox() {
     // =========================================================================
     // v28.22: THƯ VIỆN 145 TRANH KIẾN TRÚC · VUỐT LIGHTBOX · CHIA SẺ BÁO CÁO
     // =========================================================================
-    const ART_GALLERY_CATALOG = [{"src": "assets/case-01.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Thân Đại (Thượng Hải)", "caption": "Mở lại khí khẩu chính hướng về sân rộng và dòng sông thoáng đãng giúp xoay cục, đón sinh khí thay vì nạp sát từ mặt sau bí gió.", "isBeforeAfter": false}, {"src": "assets/case-02.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Nhà Giáp Sơn Canh Hướng", "caption": "Dựng tường đá đặc kết hợp hàng tre và cây tán cao ở mặt hông phương Ly để hóa giải Lộ Xung, bảo toàn sân trong yên tĩnh.", "isBeforeAfter": false}, {"src": "assets/case-03.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Bưu cục Giao Kiếm Sát", "caption": "Tái cân bằng sảnh lớn bằng mái vòm gỗ dịu mắt, ánh sáng gián tiếp đều và chậu nước tĩnh trung tâm điều hòa trục khí xung đột.", "isBeforeAfter": false}, {"src": "assets/case-04.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Hiệu chụp ảnh đường Kiến Thiết", "caption": "Minh họa ngoại cục thực tế: ống khói cao mảnh vươn thẳng ở hậu cảnh phía Tốn được làm dịu bằng tán cây xanh và mái hiên che mặt tiền.", "isBeforeAfter": false}, {"src": "assets/case-05.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Nhà ông Hồ (1925)", "caption": "Che chắn đường đâm thẳng phía Nam bằng tường đá bình phong ngoài cổng, đồng thời bố trí cầu thang gỗ nép sát hông nhà thay vì xung thẳng cửa.", "isBeforeAfter": false}, {"src": "assets/case-06.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Nhà Trịnh – Trần (Ma Cao, 1932)", "caption": "Kiến trúc hai tầng ven biển có hàng hiên vòm tầng trệt và ban công tầng trên lệch nhẹ góc nhìn: cần đo tách riêng hai độ số khi kiêm hướng.", "isBeforeAfter": false}, {"src": "assets/case-07.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Gia đình Đường Sơn", "caption": "Nhà vệ sinh đặt gọn ở góc Tây Bắc (Tọa Hung): khô ráo, kín cửa, có cửa sổ thông gió trực tiếp ra ngoài giúp đè sát mà không ảnh hưởng sinh hoạt.", "isBeforeAfter": false}, {"src": "assets/case-08.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Cửa hàng Mỹ Trân", "caption": "Hình khối kiến trúc hài hòa 3 yếu tố: cột gỗ và cây xanh (Mộc), mái ngói dốc (Hỏa), và nền đá vuông vững chãi (Thổ) mở rộng đón khách góc phố.", "isBeforeAfter": false}, {"src": "assets/case-09.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Chung cư 2PN cửa đối thang máy", "caption": "Lập sảnh đệm huyền quan bằng vách lam gỗ thoáng, tủ giày thấp và cây lá to để chặn tầm nhìn từ hành lang và phá luồng gió xuyên ban công.", "isBeforeAfter": false}, {"src": "assets/case-10.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Nhà ống 4×16m cầu thang & hậu trạch", "caption": "Che nhịp cầu thang bằng vách lam gỗ lùi sâu khỏi cửa chính, đồng thời mở sân vườn giếng trời phía sau giúp đối lưu gió suốt chiều dài nhà.", "isBeforeAfter": false}, {"src": "assets/case-11.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Ban công hướng Tây chống nắng & 5–4", "caption": "Lắp hệ lam gỗ xoay kết hợp cây tán dày ngoài ban công và rèm hai lớp cản nhiệt bên trong, giữ phòng khách sáng dịu, mát mẻ buổi chiều.", "isBeforeAfter": false}, {"src": "assets/case-12.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Nhà phố góc ngã ba Phản Cung", "caption": "Dựng tường đá uốn cong cùng hàng tre xanh nhiều lớp bao bọc góc mặt tiền hướng Đông, mở cổng gỗ lệch trục vào sân vườn yên tĩnh.", "isBeforeAfter": false}, {"src": "assets/case-13.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Nhà ống thóp hậu vát xéo", "caption": "Vuông hóa không gian sống bằng cách biến dải xéo thành tủ âm tường, WC phụ và vườn sau thoáng sáng, giữ phòng khách – phòng ngủ vuông vức.", "isBeforeAfter": false}, {"src": "assets/case-14.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Văn phòng khởi nghiệp Vận 9", "caption": "Giải phóng kho giấy bừa bộn ở góc Đông Bắc (9–9) để chuyển thành khu tiếp khách và bàn giám đốc đón ánh sáng tự nhiên dồi dào.", "isBeforeAfter": false}, {"src": "assets/case-15.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Bàn thờ chung cư chuẩn tĩnh khí", "caption": "Dời bàn thờ rời khỏi vách WC và dầm xà sang tường đặc phẳng, trần gọn sạch và che nhẹ bằng vách lam gỗ thoáng tách phòng khách.", "isBeforeAfter": false}, {"src": "assets/case-16.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Bếp chữ L & tách cửa WC tầng 1", "caption": "Bố trí bếp nấu – chậu rửa theo hệ tủ chữ L có khoảng đệm khô cạnh cửa sổ vườn sau, dựng tường đệm xoay khuất cửa WC khỏi tầm nhìn.", "isBeforeAfter": false}, {"src": "assets/casediag-01-classic-thandai.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 01 · Thần Đài — Đối chiếu Trước → Sau", "caption": "Trước: Nhà cũ Cấn→Khôn mở khí khẩu Đoài bị gió lùa xung khắc · Sau: Dời sang nhà Canh→Giáp bố cục hình bình cổ gọn cổ, tụ khí êm bên trong.", "isBeforeAfter": true}, {"src": "assets/casediag-02-classic-loxung.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 02 · Lộ Xung hông Nam — Đối chiếu Trước → Sau", "caption": "Trước: Nhà Giáp→Canh mặt tiền hướng Tây bị đường thẳng đâm thẳng hông phương Ly (Nam) · Sau: Xây tường chắn kiên cố kết hợp hàng cây đệm hóa giải xung lực.", "isBeforeAfter": true}, {"src": "assets/casediag-03-classic-ongkhoi.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 03 · Ống khói Đông Nam — Đối chiếu Trước → Sau", "caption": "Trước: Ống khói nhà sau áp sát góc Đông Nam (3–7, V5) gây bức xạ nhiệt và nguy cơ hỏa hoạn · Sau: Dựng vách cách nhiệt chống cháy, tạo khe thoáng và thỏa thuận dời ống xả.", "isBeforeAfter": true}, {"src": "assets/casediag-04-classic-cauthang-dan.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 04 · Cầu thang phương Dần — Đối chiếu Trước → Sau", "caption": "Trước: Đường đâm thẳng cửa Nam, cầu thang góc Dần đổ thẳng ra cửa chính · Sau: Đổi hướng 3 bậc cuối lệch 90°, thêm vách lam Huyền Quan và cặp chậu cây đệm trước cửa.", "isBeforeAfter": true}, {"src": "assets/casediag-05-apt-xuyenduong.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 05 · Căn hộ Xuyên Đường — Đối chiếu Trước → Sau", "caption": "Trước: Cửa chính đối diện sảnh thang máy, gió thổi thẳng một mạch ra ban công gây Xuyên Đường · Sau: Đặt vách lam Huyền Quan đổi dòng khí uốn lượn êm ái quanh phòng khách.", "isBeforeAfter": true}, {"src": "assets/casediag-06-tube-stair.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 06 · Nhà ống cầu thang giữa — Đối chiếu Trước → Sau", "caption": "Trước: Cầu thang đặt giữa nhà đối diện cửa chính, hậu trạch bí tối thiếu đối lưu · Sau: Ép thang sát tường bên, thêm vách đệm cửa và mở giếng trời cuối nhà hút gió tự nhiên.", "isBeforeAfter": true}, {"src": "assets/casediag-07-west-heat.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 07 · Phòng ngủ nắng Tây — Đối chiếu Trước → Sau", "caption": "Trước: Nắng Tây chiếu gắt trực tiếp vào tường và đầu giường gây tích nhiệt khó ngủ · Sau: Dán phim cách nhiệt kèm rèm dày chắn Tây, dời giường sang tường Đông mát tĩnh.", "isBeforeAfter": true}, {"src": "assets/casediag-08-phancung.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 08 · Đường Phản Cung — Đối chiếu Trước → Sau", "caption": "Trước: Cửa chính đặt ngay đỉnh lồi đường cong Phản Cung hứng trọn xung lực xe cộ · Sau: Trồng hàng cây đệm kết hợp tường thấp bo cong đỉnh cung và dời cổng lệch sang góc kín gió.", "isBeforeAfter": true}, {"src": "assets/casediag-09-thophau.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 09 · Nhà đất thóp hậu — Đối chiếu Trước → Sau", "caption": "Trước: Đất hình thang thóp hậu khiến phòng méo góc, kê đồ chật hẹp · Sau: Vuông hóa không gian sinh hoạt 90°, dùng tủ âm tường lấp góc vát và mở giếng trời cuối nhà.", "isBeforeAfter": true}, {"src": "assets/casediag-10-office-23.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 10 · Văn phòng Đấu Ngưu Sát — Đối chiếu Trước → Sau", "caption": "Trước: Phòng họp đặt cung Tây (V2–LN3) dễ tranh cãi, còn cung Đông Bắc vượng khí (9–9) bị làm kho giấy · Sau: Chuyển khu Tây thành góc tĩnh đèn ấm, dời phòng họp chính sang Đông Bắc thoáng sáng.", "isBeforeAfter": true}, {"src": "assets/casediag-11-altar-wc.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 11 · Ban thờ áp tường WC — Đối chiếu Trước → Sau", "caption": "Trước: Ban thờ tựa trực tiếp vách nhà vệ sinh ẩm thấp và nằm dưới dầm ngang · Sau: Dời ban thờ sang mảng tường sạch vững chắc góc trên phải, ngăn cách hoàn toàn với khu ướt và dầm.", "isBeforeAfter": true}, {"src": "assets/casediag-12-kitchen-wc.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 12 · Bếp xung cửa WC — Đối chiếu Trước → Sau", "caption": "Trước: Cửa nhà vệ sinh mở thẳng vào bếp nấu và chậu rửa đặt quá sát bếp · Sau: Dời bếp sang nhánh tường phải lệch trục cửa WC, thêm tủ đệm chắn cửa và nới rộng khoảng sơ chế giữa bếp – chậu.", "isBeforeAfter": true}, {"src": "assets/casediag-13-classic-buucuc.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 13 · Bưu cục Đông Bắc (6–7) — Đối chiếu Trước → Sau", "caption": "Trước: Quầy tiền đặt góc khuất Đông Bắc (6–7) nhiều điểm mù an ninh, dễ sơ hở thất thoát · Sau: Đóng khung quầy kính an toàn, mở thoáng tầm nhìn từ sảnh chính và phân luồng xếp hàng rõ ràng.", "isBeforeAfter": true}, {"src": "assets/casediag-14-classic-trinhtran.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 14 · Nhà Trịnh Trấn đo độ chuẩn — Đối chiếu Trước → Sau", "caption": "Trước: Tầng 2 Tây Bắc êm ấm nhưng góc Đông Nam tầng 1 bị ép sát ngõ hẹp, dễ đo lệch kiêm hướng · Sau: Chỉnh khoảng lùi sân thoáng ngoài trời để đo độ chuẩn xác và cân bằng sinh khí cả hai tầng.", "isBeforeAfter": true}, {"src": "assets/casediag-15-classic-duongson.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 15 · Nhà Đường Sơn (WC Tây Bắc) — Đối chiếu Trước → Sau", "caption": "Trước: WC đặt cung Tây Bắc (Nhị Hắc V7) ẩm bí, dễ gây hoang mang theo tin đồn máy móc · Sau: Giữ WC tọa hung nhưng lắp quạt hút, giữ khô sạch kín cửa và ưu tiên phòng khách – phòng học thoáng sáng.", "isBeforeAfter": true}, {"src": "assets/casediag-16-classic-mytran.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 16 · Mỹ Trân & Mộ họ Tôn — Đối chiếu Trước → Sau", "caption": "Trước: Thế núi sắc nhọn kèm sơn đầu lấp ló phía sau (Thám Đầu Sơn) khiến cát hung xen kẽ · Sau: Khảo sát đồng bộ Loan Đầu – Lý Khí: thế đồi tròn ôm bọc tả hữu, thủy uốn êm trước Minh Đường thoáng rộng.", "isBeforeAfter": true}, {"src": "assets/ch-01.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 01", "caption": "Tàng Phong Đắc Thủy: lưng tựa lũy tre chắn gió bấc, hiên mở rộng đón gió nồm mát qua mặt nước tĩnh.", "isBeforeAfter": false}, {"src": "assets/ch-02.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 02", "caption": "Tứ Linh đô thị: hai nhà hai bên che chở cân đối (Thanh Long – Bạch Hổ), sau có điểm tựa xanh, trước mở đường thoáng.", "isBeforeAfter": false}, {"src": "assets/ch-03.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 03", "caption": "Tam tầng Minh Đường: trục nhìn nối liền phòng khách (Nội) → hiên sảnh (Trung) → sân vườn sáng nắng (Ngoại).", "isBeforeAfter": false}, {"src": "assets/ch-04.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 04", "caption": "Hóa giải Lộ Xung đô thị: tường đá thấp, tán cây xanh làm vùng đệm và cổng gỗ dịch lệch khỏi trục đường đâm.", "isBeforeAfter": false}, {"src": "assets/ch-05.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 05", "caption": "Dương Trạch Tam Yếu: trục liên kết hài hòa giữa Cửa chính (Môn), Phòng ngủ tựa tường vững (Chủ) và Gian bếp sáng sạch (Táo).", "isBeforeAfter": false}, {"src": "assets/ch-06.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 06", "caption": "Bát Trạch phương vị: phân chia mặt bằng theo 8 cung chuẩn xác trên bản vẽ trước khi đối chiếu Đông – Tây Tứ Mệnh.", "isBeforeAfter": false}, {"src": "assets/ch-07.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 07", "caption": "Hóa giải Mệnh–Trạch bất phối: giữ nguyên ngôi nhà sáng thoáng, chỉ xoay đầu giường tựa tường đặc và bố trí góc làm việc theo cung cát.", "isBeforeAfter": false}, {"src": "assets/ch-08.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 08", "caption": "Tam Nguyên Cửu Vận & Lạc Thư: kết hợp không gian Cửu Cung (3×3) với chu kỳ thời gian 180 năm để luận vượng suy của ngôi nhà.", "isBeforeAfter": false}, {"src": "assets/ch-09.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 09", "caption": "Đo 24 Sơn & Phân Kim: đặt la bàn cân bằng, song song chuẩn xác với ngưỡng cửa gỗ và cách xa khung sắt nhiễu từ.", "isBeforeAfter": false}, {"src": "assets/ch-10.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 10", "caption": "Nhà hướng Nam trong Vận 9: giữ mặt tiền Nam (Chính Thần) khô ráo sáng sủa, mở thoáng sân sau Bắc (Linh Thần) đón khí lành.", "isBeforeAfter": false}, {"src": "assets/ch-11.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 11", "caption": "Thành Môn quyết: mở cửa phụ lệch bên hông đúng cung cát dẫn khí êm ả vào nhà, kết hợp giữ yên tĩnh cung Thái Tuế lưu niên.", "isBeforeAfter": false}, {"src": "assets/ch-12.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 12", "caption": "Minh Tài Vị góc 45°: góc hai tường đặc yên tĩnh, sáng sủa với tủ gỗ gọn, đèn bàn ánh sáng ấm và chậu cây lá tròn khỏe mạnh.", "isBeforeAfter": false}, {"src": "assets/ch-13.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 13", "caption": "Bếp chữ L chuẩn công năng: tách riêng bếp nấu và chậu rửa bằng khoảng đệm khô ≥ 60 cm, mở cửa sổ đón gió sạch và ánh sáng tự nhiên.", "isBeforeAfter": false}, {"src": "assets/ch-14.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 14", "caption": "Đo Thước Lỗ Ban 52.2 cm đúng chuẩn: luôn đo kích thước lọt lòng (thông thủy) mép trong khung cửa, không đo phủ bì khuôn gỗ.", "isBeforeAfter": false}, {"src": "assets/ch-15.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 15", "caption": "Chung cư cao tầng: lấy logia ban công thoáng sáng làm Minh Đường chính, kết hợp rèm 2 lớp điều tiết gió và bức xạ nhiệt.", "isBeforeAfter": false}, {"src": "assets/ch-16.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 16", "caption": "Nhà ống & Giếng trời an toàn: mở giếng trời hút sáng giữa nhà đi kèm vách kính ngăn khói tách khu tầng 1 và cầu thang thoáng.", "isBeforeAfter": false}, {"src": "assets/ch-17.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 17", "caption": "Không gian Tĩnh Khí chuẩn kiến trúc: bàn thờ đứng tựa tường đặc yên tĩnh, che nhẹ bằng vách lam gỗ lọc sáng dịu, gọn gàng không khói bức.", "isBeforeAfter": false}, {"src": "assets/ch-18.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 18", "caption": "Trạch Nhật chính tông: đối chiếu Lịch tiết khí, 12 Trực Kiến Trừ và hướng tọa trên la bàn để chọn thời điểm thuận khí cho việc lớn.", "isBeforeAfter": false}, {"src": "assets/ch-19.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 19", "caption": "Tiểu Thái Cực cho phòng ngủ & studio 20 m²: dùng vách lam gỗ thoáng tách vùng nghỉ yên tĩnh khỏi bàn làm việc sáng tự nhiên và bếp gọn.", "isBeforeAfter": false}, {"src": "assets/ch-20.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 20", "caption": "Khảo sát thực địa 15 phút: kiểm tra trục thông gió, ánh sáng tự nhiên, tầm nhìn mở ra ban công và đối chiếu nhanh trên bản vẽ mặt bằng.", "isBeforeAfter": false}, {"src": "assets/ch-21.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 21", "caption": "Phong Thủy chính tông không mê tín: lấy nắng sớm, gió đối lưu, tỷ lệ kiến trúc cân đối và không gian thoáng sạch làm nền tảng bền vững.", "isBeforeAfter": false}, {"src": "assets/diag-01-tang-phong.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Mặt Cắt Vi Khí Hậu · Tàng Phong Tụ Khí", "caption": "Địa thế lưng tựa đồi cây chắn gió lạnh phía sau, mặt trước mở sân thoáng đón nắng ấm và dòng nước uốn lượn điều hòa vi khí hậu quanh năm.", "isBeforeAfter": false}, {"src": "assets/diag-02-dong-tay-tu-trach.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Sơ Đồ Bát Trạch · Đông Tứ Trạch & Tây Tứ Trạch", "caption": "Đối chiếu hai hệ trục định hướng không gian Đông – Tây Tứ Trạch trên mặt bằng nhà vườn, phân bố phòng sinh hoạt và khoảng đệm theo nhóm cung Cát.", "isBeforeAfter": false}, {"src": "assets/diag-03-lac-thu.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Lạc Thư Cửu Cung · Lượng Thiên Xích", "caption": "Bố cục 9 cung đối xứng xoay quanh sân thiên tỉnh Trung Cung, nền tảng xác định đường bay thuận – nghịch của Cửu Tinh trong Huyền Không.", "isBeforeAfter": false}, {"src": "assets/diag-04-phan-kim.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Kỹ Thuật Đo Hướng · Phân Kim 15° & 24 Sơn", "caption": "Xác định tâm nhà và kẻ tia chiếu 24 Sơn (mỗi sơn 15°) bằng La Kinh chuẩn Bắc từ để tránh rơi vào ranh giới Kiêm hướng hay Không Vong.", "isBeforeAfter": false}, {"src": "assets/diag-05-tu-linh-nha-pho.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Loan Đầu Đô Thị · Thế Tứ Linh Nhà Phố", "caption": "Chuyển dịch Tứ Linh cổ điển vào phố thị: khối nhà cao vững tựa lưng Huyền Vũ, hai nhà liền kề ôm hai bên Thanh Long – Bạch Hổ, mặt đường sáng thoáng Chu Tước.", "isBeforeAfter": false}, {"src": "assets/diag-06-ba-tang-minh-duong.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Không Gian Nạp Khí · Ba Tầng Minh Đường", "caption": "Ba lớp tụ khí nối tiếp từ trong ra ngoài: Nội Minh Đường (phòng khách sáng gọn), Trung Minh Đường (sân trước sạch thoáng) và Ngoại Minh Đường (phố cây, công viên).", "isBeforeAfter": false}, {"src": "assets/diag-07-hinh-sat-do-thi.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Loan Đầu Đô Thị · Nhận Diện Hình Sát & Đệm Xanh", "caption": "Các áp lực kiến trúc đô thị thường gặp (góc nhọn tòa nhà, khe hút gió giữa hai khối cao tầng, cầu vượt ôm cua) được làm dịu bằng hàng cây tán dày và hệ lam gỗ mặt tiền.", "isBeforeAfter": false}, {"src": "assets/diag-08-mon-chu-tao.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Dương Trạch Tam Yếu · Tam Giác Môn – Chủ – Táo", "caption": "Ba trục sinh khí trọng yếu của ngôi nhà: Cửa chính có khoảng đệm Huyền Quan, Phòng ngủ chủ tựa tường vững phía sau và Bếp nấu đặt kín đáo lệch trục nhìn trực diện.", "isBeforeAfter": false}, {"src": "assets/diag-09-nha-huong-nam-v9.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Huyền Không Vận 9 · Chính Thần (Nam) & Linh Thần (Bắc)", "caption": "Bố cục chuẩn cho nhà hướng Nam trong Hạ Nguyên Vận 9 (2024–2043): giữ sân trước phương Nam khô ráo, sạch thoáng (tránh hồ nước lớn) và mở mặt nước tĩnh tại vườn sau phương Bắc.", "isBeforeAfter": false}, {"src": "assets/diag-10-thanh-mon-thai-tue.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Kỹ Pháp Huyền Không · Thành Môn & Khu Vực Tĩnh Thái Tuế", "caption": "Cổng phụ Thành Môn mở lệch 45° tại góc sinh khí bên cạnh mặt nước tĩnh để dẫn khí bổ trợ, đồng thời giữ hậu viện phương Thái Tuế yên tĩnh, tránh đào xới động thổ.", "isBeforeAfter": false}, {"src": "assets/diag-11-bep-ngu-guong.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Nội Thất Thực Hành · Bếp Nấu, Giường Ngủ & Gương Soi", "caption": "Khu bếp tách rõ bếp – chậu rửa bằng bàn soạn và máy hút mùi; phòng ngủ kê đầu giường tựa tường đặc dưới trần phẳng, gương soi giấu gọn bên hông tủ tránh chiếu thẳng giường.", "isBeforeAfter": false}, {"src": "assets/diag-12-huong-chung-cu.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Chung Cư Hiện Đại · Xác Định Hướng 3 Lớp", "caption": "Đọc khí căn hộ theo 3 cấp độ từ lớn đến nhỏ: cửa sảnh chính toàn tòa nhà, mặt thoáng ban công phòng khách và cửa ra vào từng căn hộ.", "isBeforeAfter": false}, {"src": "assets/diag-13-ban-tho-kien-truc.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Không Gian Thờ Cúng · Bàn Thờ Đúng Chuẩn Kiến Trúc", "caption": "Đặt ở tầng cao yên tĩnh, lưng tựa tường đặc chịu lực (tránh WC hay cửa kính phía sau), hai bên có vách thoáng nhẹ và ánh sáng gián tiếp dịu mắt.", "isBeforeAfter": false}, {"src": "assets/diag-14-minh-tai-vi.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Tài Vị Loan Đầu · Góc Chéo 45° Phòng Khách", "caption": "Góc tường đặc yên tĩnh nằm chéo 45° từ cửa chính mở vào là vị trí tụ khí tự nhiên: giữ sáng thoáng, sạch sẽ, không trổ cửa đi hay đặt đồ ồn động.", "isBeforeAfter": false}, {"src": "assets/diag-15-lo-ban.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Thước Lỗ Ban · Phân Biệt Lọt Lòng & Phủ Bì", "caption": "Đo đúng thông thủy là khoảng trống lọt lòng giữa hai mép trong khuôn cửa nơi người và khí đi qua, không tính phần dày khuôn gỗ hay khung tường xây.", "isBeforeAfter": false}, {"src": "assets/diag-16-gieng-troi-pccc.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Nhà Ống An Toàn · Giếng Trời & Tách Khói PCCC", "caption": "Kết hợp thông gió tự nhiên với an toàn thoát nạn: kho xe máy/xe điện tầng 1 tách vách ngăn cháy, cửa thang các tầng kín khói và ban công có lối mở thoát nhanh.", "isBeforeAfter": false}, {"src": "assets/diag-17-hoa-giai-4-buoc.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Ứng Dụng Bát Trạch · Hóa Giải Mệnh – Trạch 4 Bước", "caption": "Đi theo thứ tự ưu tiên ít tốn kém nhất: dựng đệm Huyền Quan, xoay lại vị trí giường ngủ/bàn làm việc, cân bằng vật liệu – ánh sáng tự nhiên trước khi tính đến cải tạo lớn.", "isBeforeAfter": false}, {"src": "assets/diag-18-trach-nhat-3-lop.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Trạch Nhật Thực Hành · 3 Lớp Lọc Ngày Cát", "caption": "Lọc ngày theo 3 tầng từ rộng đến hẹp: tiết khí – năm – tháng (tránh Ngũ Hoàng, Tam Sát), đối chiếu Can Chi tuổi gia chủ, rồi mới chọn trực và giờ hoàng đạo.", "isBeforeAfter": false}, {"src": "assets/diag-19-xem-nha-15-phut.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Thực Địa Nhanh · Quy Trình 15 Phút Xem Nhà", "caption": "Ưu tiên khảo sát thực tế 7 Đèn Đỏ trước: độ thông thoáng, ánh sáng ban ngày, dốc thoát nước, độ ẩm tường và hướng đo la bàn tại cửa chính trước khi chấm điểm chi tiết.", "isBeforeAfter": false}, {"src": "assets/diag-20-hoc-thuat-vs-ngo-nhan.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Phản Biện Khoa Học · Học Thuật vs Ngộ Nhận", "caption": "Bên trái: giải pháp kiến trúc lấy ánh sáng, gió mát và bố cục thông thoáng làm gốc. Bên phải: lạm dụng gương bát quái, vật phẩm bày kín lối đi gây tối bí và rối mắt.", "isBeforeAfter": false}, {"src": "assets/diag-21-studio-18-25m2.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Nhà Nhỏ Đô Thị · Căn Hộ Studio 18–25 m²", "caption": "Tách riêng khu vệ sinh và bếp nhỏ có hút mùi sát cửa, dùng kệ gỗ thoáng ngăn góc ngủ tựa tường đặc khỏi tầm nhìn trực diện và mở trọn sáng về phía ban công xanh.", "isBeforeAfter": false}, {"src": "assets/gl-am-duong.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Âm Dương", "caption": "Sự cân bằng động – tĩnh trong kiến trúc: hiên gỗ ngoài trời ngập nắng (Dương) chuyển tiếp hài hòa vào góc trà tĩnh dịu bóng râm (Âm).", "isBeforeAfter": false}, {"src": "assets/gl-huyen-quan.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Huyền Quan", "caption": "Sảnh đệm giữa cửa chính và phòng khách dùng sàn đá thấp, ghế gỗ và vách lam thoáng để giảm xung khí trực diện và giữ riêng tư.", "isBeforeAfter": false}, {"src": "assets/gl-la-kinh.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · La Kinh", "caption": "La bàn địa lý nhiều vòng đồng tâm dùng để đo chính xác độ số phương hướng tọa – hướng của ngôi nhà trên thực địa.", "isBeforeAfter": false}, {"src": "assets/gl-minh-duong.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Minh Đường", "caption": "Khoảng sân sáng, rộng và gọn gàng trước cửa chính giúp đón nắng gió hiền hòa, điều tiết nhịp khí trước khi vào nhà.", "isBeforeAfter": false}, {"src": "assets/gl-ngu-hanh.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Ngũ Hành Vật Liệu", "caption": "Năm thuộc tính vật liệu cơ bản: Mộc (gỗ), Hỏa (gạch nung & nến ấm), Thổ (đá vôi), Kim (đồng thau) và Thủy (nước tĩnh trong bát men ngọc).", "isBeforeAfter": false}, {"src": "assets/gl-phan-cung.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Phản Cung Sát", "caption": "Nhà nằm ở lưng ngoài khúc cua đường: lùi sân đệm, dựng tường đá uốn cong và trồng hàng tre dày nhiều lớp để chắn ồn và bụi giao thông.", "isBeforeAfter": false}, {"src": "assets/gl-tai-vi.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Minh Tài Vị", "caption": "Góc chéo 45° yên tĩnh tựa hai tường đặc vững chãi: giữ gọn gàng, sạch sáng, bày đèn bàn ấm áp và cây lá tròn xanh tốt.", "isBeforeAfter": false}, {"src": "assets/gl-tang-phong.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Tàng Phong Tụ Khí", "caption": "Thế đất lý tưởng được đồi núi uốn cong che gió dữ sau lưng và hai bên, phía trước có dòng nước êm uốn lượn tụ khí.", "isBeforeAfter": false}, {"src": "assets/gl-thong-thuy.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Thông Thủy & Phủ Bì", "caption": "Luôn phân biệt rõ kích thước lọt lòng sử dụng (thông thủy bên trong khuôn) với kích thước phủ bì (tính cả nẹp gỗ ngoài) khi đo thước Lỗ Ban.", "isBeforeAfter": false}, {"src": "assets/gl-tu-linh.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Tứ Linh (Tứ Tượng)", "caption": "Thế ghế bành tự nhiên: Huyền Vũ cao vững phía sau, Thanh Long bên trái nhỉnh hơn Bạch Hổ bên phải, trước mặt là Chu Tước minh đường thoáng đãng.", "isBeforeAfter": false}, {"src": "assets/hc-compare.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "So Sánh 2 Phương Án · Quy Tắc 70 / 20 / 10", "caption": "Đặt hai lựa chọn nhà ở cạnh nhau trên cùng hệ quy chiếu khách quan: 70% Loan Đầu nắng gió, 20% công năng mặt bằng và 10% Lý Khí trước khi quyết định mua hoặc thuê.", "isBeforeAfter": false}, {"src": "assets/ld-ban-tho-wc.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 10 · Bàn Thờ Tựa Lưng Tường Nhà Vệ Sinh", "caption": "Bàn thờ kê áp sát bức tường ngăn mỏng dùng chung với đường ống cấp thoát nước và bồn cầu phía sau, làm mất sự trang nghiêm và dễ thấm ẩm lâu dài.", "isBeforeAfter": false}, {"src": "assets/ld-bep-xung.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 07 · Bếp Xung Thủy – Hỏa & WC", "caption": "Bếp nấu kẹp sát giữa chậu rửa và tủ lạnh, lại mở gần cửa nhà vệ sinh, gây bất tiện thao tác, ẩm nóng xung khắc và ảnh hưởng vệ sinh thực phẩm.", "isBeforeAfter": false}, {"src": "assets/ld-giuong-xa.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 08 · Giường Dưới Xà Ngang & Thiếu Điểm Tựa", "caption": "Dầm bê tông lớn vắt ngang phía trên giường ngủ trong khi đầu giường tựa vào mảng kính cửa sổ thay vì tường đặc, gây cảm giác đè nén và bất an.", "isBeforeAfter": false}, {"src": "assets/ld-guong-giuong.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 09 · Gương Soi Chiếu Thẳng Giường Ngủ", "caption": "Tấm gương lớn đặt đối diện trực tiếp cuối giường phản chiếu toàn bộ vùng ngủ và ánh sáng ngoài cửa, dễ gây giật mình và rối loạn giấc ngủ ban đêm.", "isBeforeAfter": false}, {"src": "assets/ld-lo-xung.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 02 · Lộ Xung Sát", "caption": "Trục đường hoặc ngõ thẳng đâm trực diện vào cửa chính ở cuối ngã ba chữ T, mang theo luồng gió mạnh, ánh đèn pha và bụi ồn áp sát mặt tiền.", "isBeforeAfter": false}, {"src": "assets/ld-minh-duong-toi.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 03 · Minh Đường Tối & Chật", "caption": "Khoảng đệm trước cửa chính bị tủ giày, đồ đạc bừa bộn và tường chắn làm tối hẹp, cản trở ánh sáng tự nhiên và lối nạp khí vào nhà.", "isBeforeAfter": false}, {"src": "assets/ld-nang-on-tay.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 04 · Mặt Tiền Tây Nắng Gắt", "caption": "Mặt tiền kính mở thẳng hướng Tây không có lam gỗ hay ban công sâu che chắn, khiến bức xạ nhiệt chiều gắt và tiếng ồn đường phố dội thẳng vào phòng.", "isBeforeAfter": false}, {"src": "assets/ld-nha-ong-bi.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 05 · Nhà Ống Bí Khí", "caption": "Nhà ống chiều sâu lớn, ba mặt tường kín không có giếng trời hay cửa thoáng sau, tạo vùng khí tù ẩm tối kéo dài giữa thân nhà.", "isBeforeAfter": false}, {"src": "assets/ld-wc-doi-cua.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 06 · WC Đối Cửa Chính / Phòng Ăn", "caption": "Cửa nhà vệ sinh mở thẳng trục với cửa chính hoặc khu ăn uống, dễ làm uế khí và ẩm mùi thoát trực tiếp vào không gian sinh hoạt chung.", "isBeforeAfter": false}, {"src": "assets/ld-xuyen-duong.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 01 · Xuyên Đường Sát", "caption": "Cửa chính nhìn thẳng ra ban công hoặc cửa hậu tạo luồng gió lùa xuyên nhà, khiến sinh khí không kịp tụ lại tại Minh Đường nội thất.", "isBeforeAfter": false}, {"src": "assets/plan-w1.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Tuần 1 · Nền Tảng & Mắt Nhìn Loan Đầu", "caption": "Đi bộ quan sát địa hình, hướng nắng gió, thế bao bọc tự nhiên và khoảng Minh Đường quanh khu ở để rèn cặp mắt Loan Đầu thực địa.", "isBeforeAfter": false}, {"src": "assets/plan-w2.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Tuần 2 · Dương Trạch Tam Yếu, Bát Trạch & Lỗ Ban", "caption": "Nắm vững ba trục cốt lõi Môn – Táo – Chủ (Cửa chính, Bếp nấu, Phòng ngủ), thực hành đo Thước Lỗ Ban và tinh chỉnh không gian sống hằng ngày.", "isBeforeAfter": false}, {"src": "assets/plan-w3.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Tuần 3 · Huyền Không Phi Tinh Vận 9 & Tài Vị", "caption": "Đo tọa hướng chuẩn xác trên bản vẽ mặt bằng, lập Tinh Bàn Vận 9 (2024–2043) và kích hoạt góc Tài Vị sáng thoáng nơi phòng khách.", "isBeforeAfter": false}, {"src": "assets/plan-w4.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Tuần 4 · Đô Thị Việt Nam, PCCC & Tự Khảo Sát", "caption": "Ứng dụng toàn diện vào nhà ống, chung cư, an toàn thoát nạn PCCC và hoàn thiện hồ sơ tự khảo sát 5 bước cho chính ngôi nhà của bạn.", "isBeforeAfter": false}, {"src": "assets/plate-m1.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Học phần 1", "caption": "Tranh nét mực kiến trúc: Nhà sân vườn tựa núi hướng thủy (Loan Đầu)", "isBeforeAfter": false}, {"src": "assets/plate-m2.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Học phần 2", "caption": "Tranh nét mực kiến trúc: Mặt cắt trục đo nhà sân vườn Á Đông (Bát Trạch)", "isBeforeAfter": false}, {"src": "assets/plate-m3.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Học phần 3", "caption": "Tranh nét mực kiến trúc: La bàn trắc địa bên bản vẽ mặt bằng (Huyền Không)", "isBeforeAfter": false}, {"src": "assets/plate-m4.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Học phần 4", "caption": "Tranh nét mực kiến trúc: Mặt đứng cửa gỗ và thước tỷ lệ (Thước Lỗ Ban)", "isBeforeAfter": false}, {"src": "assets/plate-m5.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Học phần 5", "caption": "Tranh nét mực kiến trúc: Mặt cắt nhà ống Việt Nam có giếng trời (Đô thị Việt)", "isBeforeAfter": false}, {"src": "assets/tab-glossary.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Từ Điển · 212 Thuật Ngữ Chính Tông", "caption": "Kho tra cứu thuật ngữ Phong Thủy kèm chữ Hán, chiết tự nguyên nghĩa và ứng dụng thực tế trong kiến trúc đương đại.", "isBeforeAfter": false}, {"src": "assets/tab-plan.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Lộ trình 30 Ngày · Tự Học Bài Bản", "caption": "4 tuần thực hành có hệ thống từ nền tảng Loan Đầu, Bát Trạch, Huyền Không đến tự lập hồ sơ khảo sát ngôi nhà của bạn.", "isBeforeAfter": false}, {"src": "assets/tool-khaosat.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Công cụ · Khảo Sát Thực Địa", "caption": "Bảng kiểm 39 hạng mục Loan Đầu & thực địa giúp đánh giá nhanh bất động sản theo trọng số khoa học 70/20/10.", "isBeforeAfter": false}, {"src": "assets/tool-loban.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Công cụ · Thước Lỗ Ban 3 Hệ", "caption": "Tra cứu kích thước lọt lòng (52.2 cm), dương trạch (42.9 cm) và nội thất – bàn thờ (38.8 cm) chuẩn tỷ lệ kiến trúc mộc.", "isBeforeAfter": false}, {"src": "assets/tool-matbang.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Công cụ · Mặt Bằng & Bố Trí", "caption": "Áp lưới Bát Quái lên mặt bằng nhà thực tế để cân đối phòng khách, bếp nấu, phòng ngủ và lõi thông gió trung tâm.", "isBeforeAfter": false}, {"src": "assets/tool-quaimenh.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Công cụ · Quái Mệnh & Bát Trạch", "caption": "Định hướng không gian theo Đông – Tây Tứ Mệnh: đối chiếu tọa hướng nhà với 4 cung Cát và bố cục sân vườn thông thoáng.", "isBeforeAfter": false}, {"src": "assets/tool-tinhban.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Công cụ · Tinh Bàn Huyền Không", "caption": "Lập Cửu Cung Phi Tinh 432 cách cục từ độ số La Kinh thực đo: phân tách Sơn tinh (tĩnh) và Hướng tinh (động) theo từng Vận.", "isBeforeAfter": false}, {"src": "assets/tool-trachnhat.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Công cụ · Trạch Nhật Chính Tông", "caption": "Chọn ngày lành nhập trạch, động thổ theo 12 Trực Kiến Trừ, Tiết Khí và loại trừ ngày xung tọa nhà hay Ngũ Hoàng.", "isBeforeAfter": false}, {"src": "assets/vb-bagua.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Nhập Môn · Bát Quái & 24 Sơn Trên La Kinh", "caption": "Đối chiếu 8 phương vị Bát Quái và 24 Sơn trên bản vẽ địa hình tổng thể để xác định chính xác tọa hướng ngôi nhà theo chuẩn Bắc từ.", "isBeforeAfter": false}, {"src": "assets/vb-elem.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Nhập Môn · Ngũ Hành Trong Vật Liệu Kiến Trúc", "caption": "Năm hành Mộc – Hỏa – Thổ – Kim – Thủy hiện diện trực tiếp qua vật liệu, ánh sáng và chất cảm không gian: gỗ tre, gạch nung, đất gốm, kim loại đá và mặt nước tĩnh.", "isBeforeAfter": false}, {"src": "assets/vb-star.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Nhập Môn · Cửu Cung & Đọc Tinh Bàn Huyền Không", "caption": "Chia mặt bằng thành 9 cung xoay quanh Trung Cung sáng thoáng để đọc cặp Sơn Tinh (nhân đinh, sức khỏe) và Hướng Tinh (tài lộc, sinh khí) theo từng phòng.", "isBeforeAfter": false}, {"src": "assets/vn-01.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 1", "caption": "Hóa giải đường đâm thẳng: lập tường bồn đá trồng hàng tre đệm, đặt cổng gỗ lệch trục và tạo khoảng hiên đệm sâu che cửa chính.", "isBeforeAfter": false}, {"src": "assets/vn-02.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 2", "caption": "Nhà ống thông khí tự nhiên: mở giếng trời trung tâm kèm mái chớp hút gió, vườn cây tầng 1 và cầu thang hở bậc dẫn khí lên trên.", "isBeforeAfter": false}, {"src": "assets/vn-03.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 3", "caption": "Chống nắng Tây 2 lớp: kết hợp tường gạch bông gió đất nung, hệ lam gỗ chắn nắng xoay và logia lùi sâu phủ cây xanh làm mát.", "isBeforeAfter": false}, {"src": "assets/vn-04.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 4", "caption": "Nhà hướng Nam Vận 9: mở cửa kính khung gỗ rộng ra sân Minh Đường thoáng sáng kết hợp mặt nước tĩnh điều hòa vi khí hậu.", "isBeforeAfter": false}, {"src": "assets/vn-05.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 5", "caption": "Nhà thấp hơn mặt đường: làm bậc chắn dốc kèm rãnh thu nước ngang trước hiên, nâng cốt sảnh đệm khô và sàn gỗ phòng khách.", "isBeforeAfter": false}, {"src": "assets/vn-06.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 6", "caption": "Tầng 1 để xe máy & xe điện an toàn: tách khu để xe bằng vách kính khung thép ngăn khói, lắp quạt thông gió cao và bình chữa cháy.", "isBeforeAfter": false}, {"src": "assets/vn-07.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 7", "caption": "Miền Bắc mùa nồm: đóng kín cửa kính gioăng kín, bật máy hút ẩm giữ sàn gỗ khô ráo và ưu tiên tường vôi thoáng khí.", "isBeforeAfter": false}, {"src": "assets/vn-08.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 8", "caption": "Căn hộ cửa đối thang máy: tạo sảnh đệm huyền quan bằng vách lam gỗ thoáng kết hợp tủ giày thấp, giữ kín đáo cho phòng khách.", "isBeforeAfter": false}, {"src": "assets/vn-09.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 9", "caption": "Căn hộ cửa thông ban công: đặt tủ gỗ bo tròn kèm cây lá to giảm luồng gió thẳng, kết hợp rèm voan hai lớp lọc nắng ở cửa ban công.", "isBeforeAfter": false}, {"src": "assets/vn-10.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 10", "caption": "Studio 18–25 m²: dùng bình phong khung tre vải thoáng tách giường ngủ khỏi góc làm việc sáng cửa sổ và bếp gọn gần cửa vào.", "isBeforeAfter": false}, {"src": "assets/vn-11.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 11", "caption": "Chung cư mini một thang: tách khu để xe bằng cửa kính khung thép ngăn khói, mở giếng trời thoát khói đỉnh thang và bố trí thang thoát hiểm ngoài trời.", "isBeforeAfter": false}, {"src": "assets/vn-12.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 12", "caption": "Bếp và WC sát nhau: xoay bếp chữ L ra sát cửa sổ thoáng khí, dựng tường đệm đặc che tầm nhìn thẳng và giữ cửa WC đóng kín có thông gió.", "isBeforeAfter": false}, {"src": "assets/vndiag-01-lo-xung.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Hóa Giải Lộ Xung Ngã Ba", "caption": "Trái (Trước): cửa chính mở thẳng trục đường đâm trực diện. Phải (Sau): dựng bồn gạch trồng tre tán dày chắn xung lực, nâng bậc đệm và dịch cổng gỗ lệch trục.", "isBeforeAfter": true}, {"src": "assets/vndiag-02-nha-ong-bi.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Mở Sáng & Thông Gió Nhà Ống", "caption": "Trái (Trước): nhà ống 4 tầng kín mít, tối ẩm ở khu cầu thang giữa. Phải (Sau): mở giếng trời kính lấy sáng giữa nhà kèm cây xanh và ô thoát khí sau, thông thoáng mọi tầng.", "isBeforeAfter": true}, {"src": "assets/vndiag-03-huong-tay.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Chống Nóng Mặt Tiền Hướng Tây", "caption": "Trái (Trước): mảng kính lớn hướng Tây phơi nắng chiều gay gắt làm phòng nóng bức. Phải (Sau): bổ sung lô-gia sâu, lam gỗ che nắng đứng và mảng xanh ban công hạ nhiệt rõ rệt.", "isBeforeAfter": true}, {"src": "assets/vndiag-04-huong-nam-v9.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Cân Bằng Nhà Hướng Nam Vận 9", "caption": "Trái (Trước): đặt hồ nước lớn ngay sân trước phương Nam (Chính Thần hạ thủy), sân sau bừa bộn. Phải (Sau): giữ sân Nam lát đá khô thoáng, dời hồ sen tĩnh ra vườn Bắc (Linh Thần).", "isBeforeAfter": true}, {"src": "assets/vndiag-05-thap-hon-duong.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Xử Lý Nền Nhà Thấp Hơn Mặt Đường", "caption": "Trái (Trước): nước mưa từ mặt đường cao tràn thẳng vào nền nhà trũng gây ẩm mốc. Phải (Sau): làm rãnh thu nước có song chắn trước cửa, nâng gờ bậc và cốt nền khô ráo.", "isBeforeAfter": true}, {"src": "assets/vndiag-06-tang-1-xe-dien.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Tầng 1 Để & Sạc Xe Điện An Toàn PCCC", "caption": "Trái (Trước): sạc xe điện ngay dưới cầu thang hở kèm đồ dễ cháy chất quanh. Phải (Sau): tách riêng kho xe bằng vách ngăn cháy, lắp bình chữa cháy cạnh cửa và cửa thang kín khói.", "isBeforeAfter": true}, {"src": "assets/vndiag-07-mien-bac-nom.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Kiểm Soát Nồm Ẩm Miền Bắc", "caption": "Trái (Trước): mở toang cửa khi trời nồm khiến hơi ẩm ngưng tụ ướt sũng nền gạch và tường. Phải (Sau): đóng kín cửa kính ngăn ẩm ngoài trời và chạy máy hút ẩm giữ sàn khô thoáng.", "isBeforeAfter": true}, {"src": "assets/vndiag-08-cua-thang-may.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Cửa Căn Hộ Đối Diện Thang Máy", "caption": "Trái (Trước): cửa thang máy mở thẳng tầm nhìn và tiếng ồn vào sofa phòng khách. Phải (Sau): dựng vách lam gỗ thoáng kết hợp tủ giày tạo khoảng đệm Huyền Quan kín đáo, êm dịu.", "isBeforeAfter": true}, {"src": "assets/vndiag-09-cua-ban-cong.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Hóa Giải Cửa Chính Thông Ban Công", "caption": "Trái (Trước): cửa chính mở thẳng ra cửa kính ban công tạo luồng gió lùa xuyên tâm. Phải (Sau): đặt tủ thấp kèm vách lam gỗ thoáng tạo Huyền Quan và rèm voan làm dịu dòng khí.", "isBeforeAfter": true}, {"src": "assets/vndiag-10-studio-nha-tro.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Tối Ưu Phòng Studio & Nhà Trọ Nhỏ", "caption": "Trái (Trước): giường kê đối thẳng cửa mở, sát khu bếp và đồ đạc phơi bừa bộn. Phải (Sau): tách góc ngủ tựa tường đặc sau kệ sách gỗ thoáng, dọn lối đi sạch và đặt bàn học gần cửa sổ.", "isBeforeAfter": true}, {"src": "assets/vndiag-11-ccmn-mot-thang.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · An Toàn PCCC Chung Cư Mini 1 Thang", "caption": "Trái (Trước): bãi xe tầng 1 thông thẳng thang bộ hở lên các tầng ngủ, ban công bịt chuồng cọp kín. Phải (Sau): ngăn cháy kho xe, lắp cửa ngăn khói từng tầng, mở ô thoát nạn ban công và sân thượng.", "isBeforeAfter": true}, {"src": "assets/vndiag-12-bep-wc-sat.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Hóa Giải Bếp Nấu Sát Nhà Vệ Sinh", "caption": "Trái (Trước): bếp nấu đặt ngay cạnh cửa WC mở toang, bám khói dầu và thiếu thông gió. Phải (Sau): lắp máy hút mùi công suất đủ, dựng vách gỗ chắn và gắn tay co tự đóng kèm quạt hút cho WC.", "isBeforeAfter": true}, {"src": "assets/vq-01.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Bản vẽ Trắc nghiệm 01 · Mặt bằng căn hộ", "caption": "Quan sát trục thông từ cửa chính căn hộ ra ban công kính phía đối diện và bố cục nội thất hai bên.", "isBeforeAfter": false}, {"src": "assets/vq-02.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Bản vẽ Trắc nghiệm 02 · Mặt tiền ngã ba chữ T", "caption": "Quan sát trục đường thẳng hướng vào mặt tiền ngôi nhà hai tầng ở cuối ngã ba và khoảng đệm trước cửa.", "isBeforeAfter": false}, {"src": "assets/vq-03.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Bản vẽ Trắc nghiệm 03 · Mặt cắt phòng ngủ", "caption": "Quan sát kết cấu trần phía trên đầu giường ngủ và vị trí tấm gương đứng ở bức tường đối diện.", "isBeforeAfter": false}, {"src": "assets/vq-04.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Bản vẽ Trắc nghiệm 04 · Khu bếp & nhà vệ sinh", "caption": "Quan sát vị trí bếp nấu, độ mở cửa nhà vệ sinh ngay sát cạnh và hệ thống thông gió khu vực nấu nướng.", "isBeforeAfter": false}, {"src": "assets/vq-05.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Bản vẽ Trắc nghiệm 05 · Nhà hướng Nam Vận 9", "caption": "Quan sát tổng thể sân trước hướng Nam và khoảng sân sau hướng Bắc của ngôi nhà trong chu kỳ Vận 9.", "isBeforeAfter": false}, {"src": "assets/vq-06.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Bản vẽ Trắc nghiệm 06 · Mặt cắt nhà ống 3 tầng", "caption": "Quan sát khu để xe tầng 1, trục giếng trời thông tầng qua cầu thang lên các phòng ngủ và khung ban công mặt tiền.", "isBeforeAfter": false}];
+    const ART_GALLERY_CATALOG = [{"src": "assets/case-01.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Thân Đại (Thượng Hải)", "caption": "Mở lại khí khẩu chính hướng về sân rộng và dòng sông thoáng đãng giúp xoay cục, đón sinh khí thay vì nạp sát từ mặt sau bí gió.", "isBeforeAfter": false}, {"src": "assets/case-02.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Nhà Giáp Sơn Canh Hướng", "caption": "Dựng tường đá đặc kết hợp hàng tre và cây tán cao ở mặt hông phương Ly để hóa giải Lộ Xung, bảo toàn sân trong yên tĩnh.", "isBeforeAfter": false}, {"src": "assets/case-03.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Bưu cục Giao Kiếm Sát", "caption": "Tái cân bằng sảnh lớn bằng mái vòm gỗ dịu mắt, ánh sáng gián tiếp đều và chậu nước tĩnh trung tâm điều hòa trục khí xung đột.", "isBeforeAfter": false}, {"src": "assets/case-04.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Hiệu chụp ảnh đường Kiến Thiết", "caption": "Minh họa ngoại cục thực tế: ống khói cao mảnh vươn thẳng ở hậu cảnh phía Tốn được làm dịu bằng tán cây xanh và mái hiên che mặt tiền.", "isBeforeAfter": false}, {"src": "assets/case-05.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Nhà ông Hồ (1925)", "caption": "Che chắn đường đâm thẳng phía Nam bằng tường đá bình phong ngoài cổng, đồng thời bố trí cầu thang gỗ nép sát hông nhà thay vì xung thẳng cửa.", "isBeforeAfter": false}, {"src": "assets/case-06.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Nhà Trịnh – Trần (Ma Cao, 1932)", "caption": "Kiến trúc hai tầng ven biển có hàng hiên vòm tầng trệt và ban công tầng trên lệch nhẹ góc nhìn: cần đo tách riêng hai độ số khi kiêm hướng.", "isBeforeAfter": false}, {"src": "assets/case-07.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Gia đình Đường Sơn", "caption": "Nhà vệ sinh đặt gọn ở góc Tây Bắc (Tọa Hung): khô ráo, kín cửa, có cửa sổ thông gió trực tiếp ra ngoài giúp đè sát mà không ảnh hưởng sinh hoạt.", "isBeforeAfter": false}, {"src": "assets/case-08.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Cửa hàng Mỹ Trân", "caption": "Hình khối kiến trúc hài hòa 3 yếu tố: cột gỗ và cây xanh (Mộc), mái ngói dốc (Hỏa), và nền đá vuông vững chãi (Thổ) mở rộng đón khách góc phố.", "isBeforeAfter": false}, {"src": "assets/case-09.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Chung cư 2PN cửa đối thang máy", "caption": "Lập sảnh đệm huyền quan bằng vách lam gỗ thoáng, tủ giày thấp và cây lá to để chặn tầm nhìn từ hành lang và phá luồng gió xuyên ban công.", "isBeforeAfter": false}, {"src": "assets/case-10.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Nhà ống 4×16m cầu thang & hậu trạch", "caption": "Che nhịp cầu thang bằng vách lam gỗ lùi sâu khỏi cửa chính, đồng thời mở sân vườn giếng trời phía sau giúp đối lưu gió suốt chiều dài nhà.", "isBeforeAfter": false}, {"src": "assets/case-11.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Ban công hướng Tây chống nắng & 5–4", "caption": "Lắp hệ lam gỗ xoay kết hợp cây tán dày ngoài ban công và rèm hai lớp cản nhiệt bên trong, giữ phòng khách sáng dịu, mát mẻ buổi chiều.", "isBeforeAfter": false}, {"src": "assets/case-12.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Nhà phố góc ngã ba Phản Cung", "caption": "Dựng tường đá uốn cong cùng hàng tre xanh nhiều lớp bao bọc góc mặt tiền hướng Đông, mở cổng gỗ lệch trục vào sân vườn yên tĩnh.", "isBeforeAfter": false}, {"src": "assets/case-13.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Nhà ống thóp hậu vát xéo", "caption": "Vuông hóa không gian sống bằng cách biến dải xéo thành tủ âm tường, WC phụ và vườn sau thoáng sáng, giữ phòng khách – phòng ngủ vuông vức.", "isBeforeAfter": false}, {"src": "assets/case-14.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Văn phòng khởi nghiệp Vận 9", "caption": "Giải phóng kho giấy bừa bộn ở góc Đông Bắc (9–9) để chuyển thành khu tiếp khách và bàn giám đốc đón ánh sáng tự nhiên dồi dào.", "isBeforeAfter": false}, {"src": "assets/case-15.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Bàn thờ chung cư chuẩn tĩnh khí", "caption": "Dời bàn thờ rời khỏi vách WC và dầm xà sang tường đặc phẳng, trần gọn sạch và che nhẹ bằng vách lam gỗ thoáng tách phòng khách.", "isBeforeAfter": false}, {"src": "assets/case-16.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Phối cảnh án lệ · Bếp chữ L & tách cửa WC tầng 1", "caption": "Bố trí bếp nấu – chậu rửa theo hệ tủ chữ L có khoảng đệm khô cạnh cửa sổ vườn sau, dựng tường đệm xoay khuất cửa WC khỏi tầm nhìn.", "isBeforeAfter": false}, {"src": "assets/casediag-01-classic-thandai.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 01 · Thần Đài — Đối chiếu Trước → Sau", "caption": "Trước: Nhà cũ Cấn→Khôn mở khí khẩu Đoài bị gió lùa xung khắc · Sau: Dời sang nhà Canh→Giáp bố cục hình bình cổ gọn cổ, tụ khí êm bên trong.", "isBeforeAfter": true}, {"src": "assets/casediag-02-classic-loxung.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 02 · Lộ Xung hông Nam — Đối chiếu Trước → Sau", "caption": "Trước: Nhà Giáp→Canh mặt tiền hướng Tây bị đường thẳng đâm thẳng hông phương Ly (Nam) · Sau: Xây tường chắn kiên cố kết hợp hàng cây đệm hóa giải xung lực.", "isBeforeAfter": true}, {"src": "assets/casediag-03-classic-ongkhoi.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 03 · Ống khói Đông Nam — Đối chiếu Trước → Sau", "caption": "Trước: Ống khói nhà sau áp sát góc Đông Nam (3–7, V5) gây bức xạ nhiệt và nguy cơ hỏa hoạn · Sau: Dựng vách cách nhiệt chống cháy, tạo khe thoáng và thỏa thuận dời ống xả.", "isBeforeAfter": true}, {"src": "assets/casediag-04-classic-cauthang-dan.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 04 · Cầu thang phương Dần — Đối chiếu Trước → Sau", "caption": "Trước: Đường đâm thẳng cửa Nam, cầu thang góc Dần đổ thẳng ra cửa chính · Sau: Đổi hướng 3 bậc cuối lệch 90°, thêm vách lam Huyền Quan và cặp chậu cây đệm trước cửa.", "isBeforeAfter": true}, {"src": "assets/casediag-05-apt-xuyenduong.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 05 · Căn hộ Xuyên Đường — Đối chiếu Trước → Sau", "caption": "Trước: Cửa chính đối diện sảnh thang máy, gió thổi thẳng một mạch ra ban công gây Xuyên Đường · Sau: Đặt vách lam Huyền Quan đổi dòng khí uốn lượn êm ái quanh phòng khách.", "isBeforeAfter": true}, {"src": "assets/casediag-06-tube-stair.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 06 · Nhà ống cầu thang giữa — Đối chiếu Trước → Sau", "caption": "Trước: Cầu thang đặt giữa nhà đối diện cửa chính, hậu trạch bí tối thiếu đối lưu · Sau: Ép thang sát tường bên, thêm vách đệm cửa và mở giếng trời cuối nhà hút gió tự nhiên.", "isBeforeAfter": true}, {"src": "assets/casediag-07-west-heat.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 07 · Phòng ngủ nắng Tây — Đối chiếu Trước → Sau", "caption": "Trước: Nắng Tây chiếu gắt trực tiếp vào tường và đầu giường gây tích nhiệt khó ngủ · Sau: Dán phim cách nhiệt kèm rèm dày chắn Tây, dời giường sang tường Đông mát tĩnh.", "isBeforeAfter": true}, {"src": "assets/casediag-08-phancung.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 08 · Đường Phản Cung — Đối chiếu Trước → Sau", "caption": "Trước: Cửa chính đặt ngay đỉnh lồi đường cong Phản Cung hứng trọn xung lực xe cộ · Sau: Trồng hàng cây đệm kết hợp tường thấp bo cong đỉnh cung và dời cổng lệch sang góc kín gió.", "isBeforeAfter": true}, {"src": "assets/casediag-09-thophau.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 09 · Nhà đất thóp hậu — Đối chiếu Trước → Sau", "caption": "Trước: Đất hình thang thóp hậu khiến phòng méo góc, kê đồ chật hẹp · Sau: Vuông hóa không gian sinh hoạt 90°, dùng tủ âm tường lấp góc vát và mở giếng trời cuối nhà.", "isBeforeAfter": true}, {"src": "assets/casediag-10-office-23.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 10 · Văn phòng Đấu Ngưu Sát — Đối chiếu Trước → Sau", "caption": "Trước: Phòng họp đặt cung Tây (V2–LN3) dễ tranh cãi, còn cung Đông Bắc vượng khí (9–9) bị làm kho giấy · Sau: Chuyển khu Tây thành góc tĩnh đèn ấm, dời phòng họp chính sang Đông Bắc thoáng sáng.", "isBeforeAfter": true}, {"src": "assets/casediag-11-altar-wc.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 11 · Ban thờ áp tường WC — Đối chiếu Trước → Sau", "caption": "Trước: Ban thờ tựa trực tiếp vách nhà vệ sinh ẩm thấp và nằm dưới dầm ngang · Sau: Dời ban thờ sang mảng tường sạch vững chắc góc trên phải, ngăn cách hoàn toàn với khu ướt và dầm.", "isBeforeAfter": true}, {"src": "assets/casediag-12-kitchen-wc.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 12 · Bếp xung cửa WC — Đối chiếu Trước → Sau", "caption": "Trước: Cửa nhà vệ sinh mở thẳng vào bếp nấu và chậu rửa đặt quá sát bếp · Sau: Dời bếp sang nhánh tường phải lệch trục cửa WC, thêm tủ đệm chắn cửa và nới rộng khoảng sơ chế giữa bếp – chậu.", "isBeforeAfter": true}, {"src": "assets/casediag-13-classic-buucuc.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 13 · Bưu cục Đông Bắc (6–7) — Đối chiếu Trước → Sau", "caption": "Trước: Quầy tiền đặt góc khuất Đông Bắc (6–7) nhiều điểm mù an ninh, dễ sơ hở thất thoát · Sau: Đóng khung quầy kính an toàn, mở thoáng tầm nhìn từ sảnh chính và phân luồng xếp hàng rõ ràng.", "isBeforeAfter": true}, {"src": "assets/casediag-14-classic-trinhtran.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 14 · Nhà Trịnh Trấn đo độ chuẩn — Đối chiếu Trước → Sau", "caption": "Trước: Tầng 2 Tây Bắc êm ấm nhưng góc Đông Nam tầng 1 bị ép sát ngõ hẹp, dễ đo lệch kiêm hướng · Sau: Chỉnh khoảng lùi sân thoáng ngoài trời để đo độ chuẩn xác và cân bằng sinh khí cả hai tầng.", "isBeforeAfter": true}, {"src": "assets/casediag-15-classic-duongson.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 15 · Nhà Đường Sơn (WC Tây Bắc) — Đối chiếu Trước → Sau", "caption": "Trước: WC đặt cung Tây Bắc (Nhị Hắc V7) ẩm bí, dễ gây hoang mang theo tin đồn máy móc · Sau: Giữ WC tọa hung nhưng lắp quạt hút, giữ khô sạch kín cửa và ưu tiên phòng khách – phòng học thoáng sáng.", "isBeforeAfter": true}, {"src": "assets/casediag-16-classic-mytran.webp", "cat": "cases", "catLabel": "Án lệ", "title": "Án lệ 16 · Mỹ Trân & Mộ họ Tôn — Đối chiếu Trước → Sau", "caption": "Trước: Thế núi sắc nhọn kèm sơn đầu lấp ló phía sau (Thám Đầu Sơn) khiến cát hung xen kẽ · Sau: Khảo sát đồng bộ Loan Đầu – Lý Khí: thế đồi tròn ôm bọc tả hữu, thủy uốn êm trước Minh Đường thoáng rộng.", "isBeforeAfter": true}, {"src": "assets/ch-01.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 01", "caption": "Tàng Phong Đắc Thủy: lưng tựa lũy tre chắn gió bấc, hiên mở rộng đón gió nồm mát qua mặt nước tĩnh.", "isBeforeAfter": false}, {"src": "assets/ch-02.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 02", "caption": "Tứ Linh đô thị: hai nhà hai bên che chở cân đối (Thanh Long – Bạch Hổ), sau có điểm tựa xanh, trước mở đường thoáng.", "isBeforeAfter": false}, {"src": "assets/ch-03.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 03", "caption": "Tam tầng Minh Đường: trục nhìn nối liền phòng khách (Nội) → hiên sảnh (Trung) → sân vườn sáng nắng (Ngoại).", "isBeforeAfter": false}, {"src": "assets/ch-04.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 04", "caption": "Hóa giải Lộ Xung đô thị: tường đá thấp, tán cây xanh làm vùng đệm và cổng gỗ dịch lệch khỏi trục đường đâm.", "isBeforeAfter": false}, {"src": "assets/ch-05.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 05", "caption": "Dương Trạch Tam Yếu: trục liên kết hài hòa giữa Cửa chính (Môn), Phòng ngủ tựa tường vững (Chủ) và Gian bếp sáng sạch (Táo).", "isBeforeAfter": false}, {"src": "assets/ch-06.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 06", "caption": "Bát Trạch phương vị: phân chia mặt bằng theo 8 cung chuẩn xác trên bản vẽ trước khi đối chiếu Đông – Tây Tứ Mệnh.", "isBeforeAfter": false}, {"src": "assets/ch-07.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 07", "caption": "Hóa giải Mệnh–Trạch bất phối: giữ nguyên ngôi nhà sáng thoáng, chỉ xoay đầu giường tựa tường đặc và bố trí góc làm việc theo cung cát.", "isBeforeAfter": false}, {"src": "assets/ch-08.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 08", "caption": "Tam Nguyên Cửu Vận & Lạc Thư: kết hợp không gian Cửu Cung (3×3) với chu kỳ thời gian 180 năm để luận vượng suy của ngôi nhà.", "isBeforeAfter": false}, {"src": "assets/ch-09.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 09", "caption": "Đo 24 Sơn & Phân Kim: đặt la bàn cân bằng, song song chuẩn xác với ngưỡng cửa gỗ và cách xa khung sắt nhiễu từ.", "isBeforeAfter": false}, {"src": "assets/ch-10.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 10", "caption": "Nhà hướng Nam trong Vận 9: giữ mặt tiền Nam (Chính Thần) khô ráo sáng sủa, mở thoáng sân sau Bắc (Linh Thần) đón khí lành.", "isBeforeAfter": false}, {"src": "assets/ch-11.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 11", "caption": "Thành Môn quyết: mở cửa phụ lệch bên hông đúng cung cát dẫn khí êm ả vào nhà, kết hợp giữ yên tĩnh cung Thái Tuế lưu niên.", "isBeforeAfter": false}, {"src": "assets/ch-12.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 12", "caption": "Minh Tài Vị góc 45°: góc hai tường đặc yên tĩnh, sáng sủa với tủ gỗ gọn, đèn bàn ánh sáng ấm và chậu cây lá tròn khỏe mạnh.", "isBeforeAfter": false}, {"src": "assets/ch-13.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 13", "caption": "Bếp chữ L chuẩn công năng: tách riêng bếp nấu và chậu rửa bằng khoảng đệm khô ≥ 60 cm, mở cửa sổ đón gió sạch và ánh sáng tự nhiên.", "isBeforeAfter": false}, {"src": "assets/ch-14.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 14", "caption": "Đo Thước Lỗ Ban 52.2 cm đúng chuẩn: luôn đo kích thước lọt lòng (thông thủy) mép trong khung cửa, không đo phủ bì khuôn gỗ.", "isBeforeAfter": false}, {"src": "assets/ch-15.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 15", "caption": "Chung cư cao tầng: lấy logia ban công thoáng sáng làm Minh Đường chính, kết hợp rèm 2 lớp điều tiết gió và bức xạ nhiệt.", "isBeforeAfter": false}, {"src": "assets/ch-16.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 16", "caption": "Nhà ống & Giếng trời an toàn: mở giếng trời hút sáng giữa nhà đi kèm vách kính ngăn khói tách khu tầng 1 và cầu thang thoáng.", "isBeforeAfter": false}, {"src": "assets/ch-17.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 17", "caption": "Không gian Tĩnh Khí chuẩn kiến trúc: bàn thờ đứng tựa tường đặc yên tĩnh, che nhẹ bằng vách lam gỗ lọc sáng dịu, gọn gàng không khói bức.", "isBeforeAfter": false}, {"src": "assets/ch-18.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 18", "caption": "Trạch Nhật chính tông: đối chiếu Lịch tiết khí, 12 Trực Kiến Trừ và hướng tọa trên la bàn để chọn thời điểm thuận khí cho việc lớn.", "isBeforeAfter": false}, {"src": "assets/ch-19.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 19", "caption": "Tiểu Thái Cực cho phòng ngủ & studio 20 m²: dùng vách lam gỗ thoáng tách vùng nghỉ yên tĩnh khỏi bàn làm việc sáng tự nhiên và bếp gọn.", "isBeforeAfter": false}, {"src": "assets/ch-20.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 20", "caption": "Khảo sát thực địa 15 phút: kiểm tra trục thông gió, ánh sáng tự nhiên, tầm nhìn mở ra ban công và đối chiếu nhanh trên bản vẽ mặt bằng.", "isBeforeAfter": false}, {"src": "assets/ch-21.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Minh họa Chương 21", "caption": "Phong Thủy chính tông không mê tín: lấy nắng sớm, gió đối lưu, tỷ lệ kiến trúc cân đối và không gian thoáng sạch làm nền tảng bền vững.", "isBeforeAfter": false}, {"src": "assets/diag-01-tang-phong.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Mặt Cắt Vi Khí Hậu · Tàng Phong Tụ Khí", "caption": "Địa thế lưng tựa đồi cây chắn gió lạnh phía sau, mặt trước mở sân thoáng đón nắng ấm và dòng nước uốn lượn điều hòa vi khí hậu quanh năm.", "isBeforeAfter": false}, {"src": "assets/diag-02-dong-tay-tu-trach.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Sơ Đồ Bát Trạch · Đông Tứ Trạch & Tây Tứ Trạch", "caption": "Đối chiếu hai hệ trục định hướng không gian Đông – Tây Tứ Trạch trên mặt bằng nhà vườn, phân bố phòng sinh hoạt và khoảng đệm theo nhóm cung Cát.", "isBeforeAfter": false}, {"src": "assets/diag-03-lac-thu.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Lạc Thư Cửu Cung · Lượng Thiên Xích", "caption": "Bố cục 9 cung đối xứng xoay quanh sân thiên tỉnh Trung Cung, nền tảng xác định đường bay thuận – nghịch của Cửu Tinh trong Huyền Không.", "isBeforeAfter": false}, {"src": "assets/diag-04-phan-kim.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Kỹ Thuật Đo Hướng · Phân Kim 15° & 24 Sơn", "caption": "Xác định tâm nhà và kẻ tia chiếu 24 Sơn (mỗi sơn 15°) bằng La Kinh chuẩn Bắc từ để tránh rơi vào ranh giới Kiêm hướng hay Không Vong.", "isBeforeAfter": false}, {"src": "assets/diag-05-tu-linh-nha-pho.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Loan Đầu Đô Thị · Thế Tứ Linh Nhà Phố", "caption": "Chuyển dịch Tứ Linh cổ điển vào phố thị: khối nhà cao vững tựa lưng Huyền Vũ, hai nhà liền kề ôm hai bên Thanh Long – Bạch Hổ, mặt đường sáng thoáng Chu Tước.", "isBeforeAfter": false}, {"src": "assets/diag-06-ba-tang-minh-duong.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Không Gian Nạp Khí · Ba Tầng Minh Đường", "caption": "Ba lớp tụ khí nối tiếp từ trong ra ngoài: Nội Minh Đường (phòng khách sáng gọn), Trung Minh Đường (sân trước sạch thoáng) và Ngoại Minh Đường (phố cây, công viên).", "isBeforeAfter": false}, {"src": "assets/diag-07-hinh-sat-do-thi.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Loan Đầu Đô Thị · Nhận Diện Hình Sát & Đệm Xanh", "caption": "Các áp lực kiến trúc đô thị thường gặp (góc nhọn tòa nhà, khe hút gió giữa hai khối cao tầng, cầu vượt ôm cua) được làm dịu bằng hàng cây tán dày và hệ lam gỗ mặt tiền.", "isBeforeAfter": false}, {"src": "assets/diag-08-mon-chu-tao.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Dương Trạch Tam Yếu · Tam Giác Môn – Chủ – Táo", "caption": "Ba trục sinh khí trọng yếu của ngôi nhà: Cửa chính có khoảng đệm Huyền Quan, Phòng ngủ chủ tựa tường vững phía sau và Bếp nấu đặt kín đáo lệch trục nhìn trực diện.", "isBeforeAfter": false}, {"src": "assets/diag-09-nha-huong-nam-v9.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Huyền Không Vận 9 · Chính Thần (Nam) & Linh Thần (Bắc)", "caption": "Bố cục chuẩn cho nhà hướng Nam trong Hạ Nguyên Vận 9 (2024–43): giữ sân trước phương Nam khô ráo, sạch thoáng (tránh hồ nước lớn) và mở mặt nước tĩnh tại vườn sau phương Bắc.", "isBeforeAfter": false}, {"src": "assets/diag-10-thanh-mon-thai-tue.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Kỹ Pháp Huyền Không · Thành Môn & Khu Vực Tĩnh Thái Tuế", "caption": "Cổng phụ Thành Môn mở lệch 45° tại góc sinh khí bên cạnh mặt nước tĩnh để dẫn khí bổ trợ, đồng thời giữ hậu viện phương Thái Tuế yên tĩnh, tránh đào xới động thổ.", "isBeforeAfter": false}, {"src": "assets/diag-11-bep-ngu-guong.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Nội Thất Thực Hành · Bếp Nấu, Giường Ngủ & Gương Soi", "caption": "Khu bếp tách rõ bếp – chậu rửa bằng bàn soạn và máy hút mùi; phòng ngủ kê đầu giường tựa tường đặc dưới trần phẳng, gương soi giấu gọn bên hông tủ tránh chiếu thẳng giường.", "isBeforeAfter": false}, {"src": "assets/diag-12-huong-chung-cu.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Chung Cư Hiện Đại · Xác Định Hướng 3 Lớp", "caption": "Đọc khí căn hộ theo 3 cấp độ từ lớn đến nhỏ: cửa sảnh chính toàn tòa nhà, mặt thoáng ban công phòng khách và cửa ra vào từng căn hộ.", "isBeforeAfter": false}, {"src": "assets/diag-13-ban-tho-kien-truc.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Không Gian Thờ Cúng · Bàn Thờ Đúng Chuẩn Kiến Trúc", "caption": "Đặt ở tầng cao yên tĩnh, lưng tựa tường đặc chịu lực (tránh WC hay cửa kính phía sau), hai bên có vách thoáng nhẹ và ánh sáng gián tiếp dịu mắt.", "isBeforeAfter": false}, {"src": "assets/diag-14-minh-tai-vi.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Tài Vị Loan Đầu · Góc Chéo 45° Phòng Khách", "caption": "Góc tường đặc yên tĩnh nằm chéo 45° từ cửa chính mở vào là vị trí tụ khí tự nhiên: giữ sáng thoáng, sạch sẽ, không trổ cửa đi hay đặt đồ ồn động.", "isBeforeAfter": false}, {"src": "assets/diag-15-lo-ban.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Thước Lỗ Ban · Phân Biệt Lọt Lòng & Phủ Bì", "caption": "Đo đúng thông thủy là khoảng trống lọt lòng giữa hai mép trong khuôn cửa nơi người và khí đi qua, không tính phần dày khuôn gỗ hay khung tường xây.", "isBeforeAfter": false}, {"src": "assets/diag-16-gieng-troi-pccc.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Nhà Ống An Toàn · Giếng Trời & Tách Khói PCCC", "caption": "Kết hợp thông gió tự nhiên với an toàn thoát nạn: kho xe máy/xe điện tầng 1 tách vách ngăn cháy, cửa thang các tầng kín khói và ban công có lối mở thoát nhanh.", "isBeforeAfter": false}, {"src": "assets/diag-17-hoa-giai-4-buoc.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Ứng Dụng Bát Trạch · Hóa Giải Mệnh – Trạch 4 Bước", "caption": "Đi theo thứ tự ưu tiên ít tốn kém nhất: dựng đệm Huyền Quan, xoay lại vị trí giường ngủ/bàn làm việc, cân bằng vật liệu – ánh sáng tự nhiên trước khi tính đến cải tạo lớn.", "isBeforeAfter": false}, {"src": "assets/diag-18-trach-nhat-3-lop.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Trạch Nhật Thực Hành · 3 Lớp Lọc Ngày Cát", "caption": "Lọc ngày theo 3 tầng từ rộng đến hẹp: tiết khí – năm – tháng (tránh Ngũ Hoàng, Tam Sát), đối chiếu Can Chi tuổi gia chủ, rồi mới chọn trực và giờ hoàng đạo.", "isBeforeAfter": false}, {"src": "assets/diag-19-xem-nha-15-phut.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Thực Địa Nhanh · Quy Trình 15 Phút Xem Nhà", "caption": "Ưu tiên khảo sát thực tế 7 Đèn Đỏ trước: độ thông thoáng, ánh sáng ban ngày, dốc thoát nước, độ ẩm tường và hướng đo la bàn tại cửa chính trước khi chấm điểm chi tiết.", "isBeforeAfter": false}, {"src": "assets/diag-20-hoc-thuat-vs-ngo-nhan.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Phản Biện Khoa Học · Học Thuật vs Ngộ Nhận", "caption": "Bên trái: giải pháp kiến trúc lấy ánh sáng, gió mát và bố cục thông thoáng làm gốc. Bên phải: lạm dụng gương bát quái, vật phẩm bày kín lối đi gây tối bí và rối mắt.", "isBeforeAfter": false}, {"src": "assets/diag-21-studio-18-25m2.webp", "cat": "diagrams", "catLabel": "Sơ đồ Chương", "title": "Nhà Nhỏ Đô Thị · Căn Hộ Studio 18–25 m²", "caption": "Tách riêng khu vệ sinh và bếp nhỏ có hút mùi sát cửa, dùng kệ gỗ thoáng ngăn góc ngủ tựa tường đặc khỏi tầm nhìn trực diện và mở trọn sáng về phía ban công xanh.", "isBeforeAfter": false}, {"src": "assets/gl-am-duong.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Âm Dương", "caption": "Sự cân bằng động – tĩnh trong kiến trúc: hiên gỗ ngoài trời ngập nắng (Dương) chuyển tiếp hài hòa vào góc trà tĩnh dịu bóng râm (Âm).", "isBeforeAfter": false}, {"src": "assets/gl-huyen-quan.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Huyền Quan", "caption": "Sảnh đệm giữa cửa chính và phòng khách dùng sàn đá thấp, ghế gỗ và vách lam thoáng để giảm xung khí trực diện và giữ riêng tư.", "isBeforeAfter": false}, {"src": "assets/gl-la-kinh.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · La Kinh", "caption": "La bàn địa lý nhiều vòng đồng tâm dùng để đo chính xác độ số phương hướng tọa – hướng của ngôi nhà trên thực địa.", "isBeforeAfter": false}, {"src": "assets/gl-minh-duong.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Minh Đường", "caption": "Khoảng sân sáng, rộng và gọn gàng trước cửa chính giúp đón nắng gió hiền hòa, điều tiết nhịp khí trước khi vào nhà.", "isBeforeAfter": false}, {"src": "assets/gl-ngu-hanh.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Ngũ Hành Vật Liệu", "caption": "Năm thuộc tính vật liệu cơ bản: Mộc (gỗ), Hỏa (gạch nung & nến ấm), Thổ (đá vôi), Kim (đồng thau) và Thủy (nước tĩnh trong bát men ngọc).", "isBeforeAfter": false}, {"src": "assets/gl-phan-cung.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Phản Cung Sát", "caption": "Nhà nằm ở lưng ngoài khúc cua đường: lùi sân đệm, dựng tường đá uốn cong và trồng hàng tre dày nhiều lớp để chắn ồn và bụi giao thông.", "isBeforeAfter": false}, {"src": "assets/gl-tai-vi.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Minh Tài Vị", "caption": "Góc chéo 45° yên tĩnh tựa hai tường đặc vững chãi: giữ gọn gàng, sạch sáng, bày đèn bàn ấm áp và cây lá tròn xanh tốt.", "isBeforeAfter": false}, {"src": "assets/gl-tang-phong.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Tàng Phong Tụ Khí", "caption": "Thế đất lý tưởng được đồi núi uốn cong che gió dữ sau lưng và hai bên, phía trước có dòng nước êm uốn lượn tụ khí.", "isBeforeAfter": false}, {"src": "assets/gl-thong-thuy.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Thông Thủy & Phủ Bì", "caption": "Luôn phân biệt rõ kích thước lọt lòng sử dụng (thông thủy bên trong khuôn) với kích thước phủ bì (tính cả nẹp gỗ ngoài) khi đo thước Lỗ Ban.", "isBeforeAfter": false}, {"src": "assets/gl-tu-linh.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Minh họa thuật ngữ · Tứ Linh (Tứ Tượng)", "caption": "Thế ghế bành tự nhiên: Huyền Vũ cao vững phía sau, Thanh Long bên trái nhỉnh hơn Bạch Hổ bên phải, trước mặt là Chu Tước minh đường thoáng đãng.", "isBeforeAfter": false}, {"src": "assets/hc-compare.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "So Sánh 2 Phương Án · Quy Tắc 70 / 20 / 10", "caption": "Đặt hai lựa chọn nhà ở cạnh nhau trên cùng hệ quy chiếu khách quan: 70% Loan Đầu nắng gió, 20% công năng mặt bằng và 10% Lý Khí trước khi quyết định mua hoặc thuê.", "isBeforeAfter": false}, {"src": "assets/ld-ban-tho-wc.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 10 · Bàn Thờ Tựa Lưng Tường Nhà Vệ Sinh", "caption": "Bàn thờ kê áp sát bức tường ngăn mỏng dùng chung với đường ống cấp thoát nước và bồn cầu phía sau, làm mất sự trang nghiêm và dễ thấm ẩm lâu dài.", "isBeforeAfter": false}, {"src": "assets/ld-bep-xung.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 07 · Bếp Xung Thủy – Hỏa & WC", "caption": "Bếp nấu kẹp sát giữa chậu rửa và tủ lạnh, lại mở gần cửa nhà vệ sinh, gây bất tiện thao tác, ẩm nóng xung khắc và ảnh hưởng vệ sinh thực phẩm.", "isBeforeAfter": false}, {"src": "assets/ld-giuong-xa.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 08 · Giường Dưới Xà Ngang & Thiếu Điểm Tựa", "caption": "Dầm bê tông lớn vắt ngang phía trên giường ngủ trong khi đầu giường tựa vào mảng kính cửa sổ thay vì tường đặc, gây cảm giác đè nén và bất an.", "isBeforeAfter": false}, {"src": "assets/ld-guong-giuong.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 09 · Gương Soi Chiếu Thẳng Giường Ngủ", "caption": "Tấm gương lớn đặt đối diện trực tiếp cuối giường phản chiếu toàn bộ vùng ngủ và ánh sáng ngoài cửa, dễ gây giật mình và rối loạn giấc ngủ ban đêm.", "isBeforeAfter": false}, {"src": "assets/ld-lo-xung.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 02 · Lộ Xung Sát", "caption": "Trục đường hoặc ngõ thẳng đâm trực diện vào cửa chính ở cuối ngã ba chữ T, mang theo luồng gió mạnh, ánh đèn pha và bụi ồn áp sát mặt tiền.", "isBeforeAfter": false}, {"src": "assets/ld-minh-duong-toi.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 03 · Minh Đường Tối & Chật", "caption": "Khoảng đệm trước cửa chính bị tủ giày, đồ đạc bừa bộn và tường chắn làm tối hẹp, cản trở ánh sáng tự nhiên và lối nạp khí vào nhà.", "isBeforeAfter": false}, {"src": "assets/ld-nang-on-tay.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 04 · Mặt Tiền Tây Nắng Gắt", "caption": "Mặt tiền kính mở thẳng hướng Tây không có lam gỗ hay ban công sâu che chắn, khiến bức xạ nhiệt chiều gắt và tiếng ồn đường phố dội thẳng vào phòng.", "isBeforeAfter": false}, {"src": "assets/ld-nha-ong-bi.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 05 · Nhà Ống Bí Khí", "caption": "Nhà ống chiều sâu lớn, ba mặt tường kín không có giếng trời hay cửa thoáng sau, tạo vùng khí tù ẩm tối kéo dài giữa thân nhà.", "isBeforeAfter": false}, {"src": "assets/ld-wc-doi-cua.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 06 · WC Đối Cửa Chính / Phòng Ăn", "caption": "Cửa nhà vệ sinh mở thẳng trục với cửa chính hoặc khu ăn uống, dễ làm uế khí và ẩm mùi thoát trực tiếp vào không gian sinh hoạt chung.", "isBeforeAfter": false}, {"src": "assets/ld-xuyen-duong.webp", "cat": "loandau", "catLabel": "Lỗi Loan Đầu", "title": "Lỗi 01 · Xuyên Đường Sát", "caption": "Cửa chính nhìn thẳng ra ban công hoặc cửa hậu tạo luồng gió lùa xuyên nhà, khiến sinh khí không kịp tụ lại tại Minh Đường nội thất.", "isBeforeAfter": false}, {"src": "assets/plan-w1.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Tuần 1 · Nền Tảng & Mắt Nhìn Loan Đầu", "caption": "Đi bộ quan sát địa hình, hướng nắng gió, thế bao bọc tự nhiên và khoảng Minh Đường quanh khu ở để rèn cặp mắt Loan Đầu thực địa.", "isBeforeAfter": false}, {"src": "assets/plan-w2.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Tuần 2 · Dương Trạch Tam Yếu, Bát Trạch & Lỗ Ban", "caption": "Nắm vững ba trục cốt lõi Môn – Táo – Chủ (Cửa chính, Bếp nấu, Phòng ngủ), thực hành đo Thước Lỗ Ban và tinh chỉnh không gian sống hằng ngày.", "isBeforeAfter": false}, {"src": "assets/plan-w3.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Tuần 3 · Huyền Không Phi Tinh Vận 9 & Tài Vị", "caption": "Đo tọa hướng chuẩn xác trên bản vẽ mặt bằng, lập Tinh Bàn Vận 9 (2024–43) và kích hoạt góc Tài Vị sáng thoáng nơi phòng khách.", "isBeforeAfter": false}, {"src": "assets/plan-w4.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Tuần 4 · Đô Thị Việt Nam, PCCC & Tự Khảo Sát", "caption": "Ứng dụng toàn diện vào nhà ống, chung cư, an toàn thoát nạn PCCC và hoàn thiện hồ sơ tự khảo sát 5 bước cho chính ngôi nhà của bạn.", "isBeforeAfter": false}, {"src": "assets/plate-m1.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Học phần 1", "caption": "Tranh nét mực kiến trúc: Nhà sân vườn tựa núi hướng thủy (Loan Đầu)", "isBeforeAfter": false}, {"src": "assets/plate-m2.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Học phần 2", "caption": "Tranh nét mực kiến trúc: Mặt cắt trục đo nhà sân vườn Á Đông (Bát Trạch)", "isBeforeAfter": false}, {"src": "assets/plate-m3.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Học phần 3", "caption": "Tranh nét mực kiến trúc: La bàn trắc địa bên bản vẽ mặt bằng (Huyền Không)", "isBeforeAfter": false}, {"src": "assets/plate-m4.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Học phần 4", "caption": "Tranh nét mực kiến trúc: Mặt đứng cửa gỗ và thước tỷ lệ (Thước Lỗ Ban)", "isBeforeAfter": false}, {"src": "assets/plate-m5.webp", "cat": "chapters", "catLabel": "Chương học", "title": "Học phần 5", "caption": "Tranh nét mực kiến trúc: Mặt cắt nhà ống Việt Nam có giếng trời (Đô thị Việt)", "isBeforeAfter": false}, {"src": "assets/tab-glossary.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Từ Điển · 212 Thuật Ngữ Chính Tông", "caption": "Kho tra cứu thuật ngữ Phong Thủy kèm chữ Hán, chiết tự nguyên nghĩa và ứng dụng thực tế trong kiến trúc đương đại.", "isBeforeAfter": false}, {"src": "assets/tab-plan.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Lộ trình 30 Ngày · Tự Học Bài Bản", "caption": "4 tuần thực hành có hệ thống từ nền tảng Loan Đầu, Bát Trạch, Huyền Không đến tự lập hồ sơ khảo sát ngôi nhà của bạn.", "isBeforeAfter": false}, {"src": "assets/tool-khaosat.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Công cụ · Khảo Sát Thực Địa", "caption": "Bảng kiểm 39 hạng mục Loan Đầu & thực địa giúp đánh giá nhanh bất động sản theo trọng số khoa học 70/20/10.", "isBeforeAfter": false}, {"src": "assets/tool-loban.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Công cụ · Thước Lỗ Ban 3 Hệ", "caption": "Tra cứu kích thước lọt lòng (52.2 cm), dương trạch (42.9 cm) và nội thất – bàn thờ (38.8 cm) chuẩn tỷ lệ kiến trúc mộc.", "isBeforeAfter": false}, {"src": "assets/tool-matbang.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Công cụ · Mặt Bằng & Bố Trí", "caption": "Áp lưới Bát Quái lên mặt bằng nhà thực tế để cân đối phòng khách, bếp nấu, phòng ngủ và lõi thông gió trung tâm.", "isBeforeAfter": false}, {"src": "assets/tool-quaimenh.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Công cụ · Quái Mệnh & Bát Trạch", "caption": "Định hướng không gian theo Đông – Tây Tứ Mệnh: đối chiếu tọa hướng nhà với 4 cung Cát và bố cục sân vườn thông thoáng.", "isBeforeAfter": false}, {"src": "assets/tool-tinhban.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Công cụ · Tinh Bàn Huyền Không", "caption": "Lập Cửu Cung Phi Tinh 432 cách cục từ độ số La Kinh thực đo: phân tách Sơn tinh (tĩnh) và Hướng tinh (động) theo từng Vận.", "isBeforeAfter": false}, {"src": "assets/tool-trachnhat.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Công cụ · Trạch Nhật Chính Tông", "caption": "Chọn ngày lành nhập trạch, động thổ theo 12 Trực Kiến Trừ, Tiết Khí và loại trừ ngày xung tọa nhà hay Ngũ Hoàng.", "isBeforeAfter": false}, {"src": "assets/vb-bagua.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Nhập Môn · Bát Quái & 24 Sơn Trên La Kinh", "caption": "Đối chiếu 8 phương vị Bát Quái và 24 Sơn trên bản vẽ địa hình tổng thể để xác định chính xác tọa hướng ngôi nhà theo chuẩn Bắc từ.", "isBeforeAfter": false}, {"src": "assets/vb-elem.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Nhập Môn · Ngũ Hành Trong Vật Liệu Kiến Trúc", "caption": "Năm hành Mộc – Hỏa – Thổ – Kim – Thủy hiện diện trực tiếp qua vật liệu, ánh sáng và chất cảm không gian: gỗ tre, gạch nung, đất gốm, kim loại đá và mặt nước tĩnh.", "isBeforeAfter": false}, {"src": "assets/vb-star.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Nhập Môn · Cửu Cung & Đọc Tinh Bàn Huyền Không", "caption": "Chia mặt bằng thành 9 cung xoay quanh Trung Cung sáng thoáng để đọc cặp Sơn Tinh (nhân đinh, sức khỏe) và Hướng Tinh (tài lộc, sinh khí) theo từng phòng.", "isBeforeAfter": false}, {"src": "assets/vn-01.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 1", "caption": "Hóa giải đường đâm thẳng: lập tường bồn đá trồng hàng tre đệm, đặt cổng gỗ lệch trục và tạo khoảng hiên đệm sâu che cửa chính.", "isBeforeAfter": false}, {"src": "assets/vn-02.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 2", "caption": "Nhà ống thông khí tự nhiên: mở giếng trời trung tâm kèm mái chớp hút gió, vườn cây tầng 1 và cầu thang hở bậc dẫn khí lên trên.", "isBeforeAfter": false}, {"src": "assets/vn-03.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 3", "caption": "Chống nắng Tây 2 lớp: kết hợp tường gạch bông gió đất nung, hệ lam gỗ chắn nắng xoay và logia lùi sâu phủ cây xanh làm mát.", "isBeforeAfter": false}, {"src": "assets/vn-04.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 4", "caption": "Nhà hướng Nam Vận 9: mở cửa kính khung gỗ rộng ra sân Minh Đường thoáng sáng kết hợp mặt nước tĩnh điều hòa vi khí hậu.", "isBeforeAfter": false}, {"src": "assets/vn-05.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 5", "caption": "Nhà thấp hơn mặt đường: làm bậc chắn dốc kèm rãnh thu nước ngang trước hiên, nâng cốt sảnh đệm khô và sàn gỗ phòng khách.", "isBeforeAfter": false}, {"src": "assets/vn-06.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 6", "caption": "Tầng 1 để xe máy & xe điện an toàn: tách khu để xe bằng vách kính khung thép ngăn khói, lắp quạt thông gió cao và bình chữa cháy.", "isBeforeAfter": false}, {"src": "assets/vn-07.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 7", "caption": "Miền Bắc mùa nồm: đóng kín cửa kính gioăng kín, bật máy hút ẩm giữ sàn gỗ khô ráo và ưu tiên tường vôi thoáng khí.", "isBeforeAfter": false}, {"src": "assets/vn-08.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 8", "caption": "Căn hộ cửa đối thang máy: tạo sảnh đệm huyền quan bằng vách lam gỗ thoáng kết hợp tủ giày thấp, giữ kín đáo cho phòng khách.", "isBeforeAfter": false}, {"src": "assets/vn-09.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 9", "caption": "Căn hộ cửa thông ban công: đặt tủ gỗ bo tròn kèm cây lá to giảm luồng gió thẳng, kết hợp rèm voan hai lớp lọc nắng ở cửa ban công.", "isBeforeAfter": false}, {"src": "assets/vn-10.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 10", "caption": "Studio 18–25 m²: dùng bình phong khung tre vải thoáng tách giường ngủ khỏi góc làm việc sáng cửa sổ và bếp gọn gần cửa vào.", "isBeforeAfter": false}, {"src": "assets/vn-11.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 11", "caption": "Chung cư mini một thang: tách khu để xe bằng cửa kính khung thép ngăn khói, mở giếng trời thoát khói đỉnh thang và bố trí thang thoát hiểm ngoài trời.", "isBeforeAfter": false}, {"src": "assets/vn-12.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Phối cảnh hóa giải · Kịch bản 12", "caption": "Bếp và WC sát nhau: xoay bếp chữ L ra sát cửa sổ thoáng khí, dựng tường đệm đặc che tầm nhìn thẳng và giữ cửa WC đóng kín có thông gió.", "isBeforeAfter": false}, {"src": "assets/vndiag-01-lo-xung.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Hóa Giải Lộ Xung Ngã Ba", "caption": "Trái (Trước): cửa chính mở thẳng trục đường đâm trực diện. Phải (Sau): dựng bồn gạch trồng tre tán dày chắn xung lực, nâng bậc đệm và dịch cổng gỗ lệch trục.", "isBeforeAfter": true}, {"src": "assets/vndiag-02-nha-ong-bi.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Mở Sáng & Thông Gió Nhà Ống", "caption": "Trái (Trước): nhà ống 4 tầng kín mít, tối ẩm ở khu cầu thang giữa. Phải (Sau): mở giếng trời kính lấy sáng giữa nhà kèm cây xanh và ô thoát khí sau, thông thoáng mọi tầng.", "isBeforeAfter": true}, {"src": "assets/vndiag-03-huong-tay.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Chống Nóng Mặt Tiền Hướng Tây", "caption": "Trái (Trước): mảng kính lớn hướng Tây phơi nắng chiều gay gắt làm phòng nóng bức. Phải (Sau): bổ sung lô-gia sâu, lam gỗ che nắng đứng và mảng xanh ban công hạ nhiệt rõ rệt.", "isBeforeAfter": true}, {"src": "assets/vndiag-04-huong-nam-v9.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Cân Bằng Nhà Hướng Nam Vận 9", "caption": "Trái (Trước): đặt hồ nước lớn ngay sân trước phương Nam (Chính Thần hạ thủy), sân sau bừa bộn. Phải (Sau): giữ sân Nam lát đá khô thoáng, dời hồ sen tĩnh ra vườn Bắc (Linh Thần).", "isBeforeAfter": true}, {"src": "assets/vndiag-05-thap-hon-duong.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Xử Lý Nền Nhà Thấp Hơn Mặt Đường", "caption": "Trái (Trước): nước mưa từ mặt đường cao tràn thẳng vào nền nhà trũng gây ẩm mốc. Phải (Sau): làm rãnh thu nước có song chắn trước cửa, nâng gờ bậc và cốt nền khô ráo.", "isBeforeAfter": true}, {"src": "assets/vndiag-06-tang-1-xe-dien.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Tầng 1 Để & Sạc Xe Điện An Toàn PCCC", "caption": "Trái (Trước): sạc xe điện ngay dưới cầu thang hở kèm đồ dễ cháy chất quanh. Phải (Sau): tách riêng kho xe bằng vách ngăn cháy, lắp bình chữa cháy cạnh cửa và cửa thang kín khói.", "isBeforeAfter": true}, {"src": "assets/vndiag-07-mien-bac-nom.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Kiểm Soát Nồm Ẩm Miền Bắc", "caption": "Trái (Trước): mở toang cửa khi trời nồm khiến hơi ẩm ngưng tụ ướt sũng nền gạch và tường. Phải (Sau): đóng kín cửa kính ngăn ẩm ngoài trời và chạy máy hút ẩm giữ sàn khô thoáng.", "isBeforeAfter": true}, {"src": "assets/vndiag-08-cua-thang-may.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Cửa Căn Hộ Đối Diện Thang Máy", "caption": "Trái (Trước): cửa thang máy mở thẳng tầm nhìn và tiếng ồn vào sofa phòng khách. Phải (Sau): dựng vách lam gỗ thoáng kết hợp tủ giày tạo khoảng đệm Huyền Quan kín đáo, êm dịu.", "isBeforeAfter": true}, {"src": "assets/vndiag-09-cua-ban-cong.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Hóa Giải Cửa Chính Thông Ban Công", "caption": "Trái (Trước): cửa chính mở thẳng ra cửa kính ban công tạo luồng gió lùa xuyên tâm. Phải (Sau): đặt tủ thấp kèm vách lam gỗ thoáng tạo Huyền Quan và rèm voan làm dịu dòng khí.", "isBeforeAfter": true}, {"src": "assets/vndiag-10-studio-nha-tro.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Tối Ưu Phòng Studio & Nhà Trọ Nhỏ", "caption": "Trái (Trước): giường kê đối thẳng cửa mở, sát khu bếp và đồ đạc phơi bừa bộn. Phải (Sau): tách góc ngủ tựa tường đặc sau kệ sách gỗ thoáng, dọn lối đi sạch và đặt bàn học gần cửa sổ.", "isBeforeAfter": true}, {"src": "assets/vndiag-11-ccmn-mot-thang.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · An Toàn PCCC Chung Cư Mini 1 Thang", "caption": "Trái (Trước): bãi xe tầng 1 thông thẳng thang bộ hở lên các tầng ngủ, ban công bịt chuồng cọp kín. Phải (Sau): ngăn cháy kho xe, lắp cửa ngăn khói từng tầng, mở ô thoát nạn ban công và sân thượng.", "isBeforeAfter": true}, {"src": "assets/vndiag-12-bep-wc-sat.webp", "cat": "vn", "catLabel": "Tình huống VN", "title": "Trước → Sau · Hóa Giải Bếp Nấu Sát Nhà Vệ Sinh", "caption": "Trái (Trước): bếp nấu đặt ngay cạnh cửa WC mở toang, bám khói dầu và thiếu thông gió. Phải (Sau): lắp máy hút mùi công suất đủ, dựng vách gỗ chắn và gắn tay co tự đóng kèm quạt hút cho WC.", "isBeforeAfter": true}, {"src": "assets/vq-01.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Bản vẽ Trắc nghiệm 01 · Mặt bằng căn hộ", "caption": "Quan sát trục thông từ cửa chính căn hộ ra ban công kính phía đối diện và bố cục nội thất hai bên.", "isBeforeAfter": false}, {"src": "assets/vq-02.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Bản vẽ Trắc nghiệm 02 · Mặt tiền ngã ba chữ T", "caption": "Quan sát trục đường thẳng hướng vào mặt tiền ngôi nhà hai tầng ở cuối ngã ba và khoảng đệm trước cửa.", "isBeforeAfter": false}, {"src": "assets/vq-03.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Bản vẽ Trắc nghiệm 03 · Mặt cắt phòng ngủ", "caption": "Quan sát kết cấu trần phía trên đầu giường ngủ và vị trí tấm gương đứng ở bức tường đối diện.", "isBeforeAfter": false}, {"src": "assets/vq-04.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Bản vẽ Trắc nghiệm 04 · Khu bếp & nhà vệ sinh", "caption": "Quan sát vị trí bếp nấu, độ mở cửa nhà vệ sinh ngay sát cạnh và hệ thống thông gió khu vực nấu nướng.", "isBeforeAfter": false}, {"src": "assets/vq-05.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Bản vẽ Trắc nghiệm 05 · Nhà hướng Nam Vận 9", "caption": "Quan sát tổng thể sân trước hướng Nam và khoảng sân sau hướng Bắc của ngôi nhà trong chu kỳ Vận 9.", "isBeforeAfter": false}, {"src": "assets/vq-06.webp", "cat": "ref", "catLabel": "Thuật ngữ & Công cụ", "title": "Bản vẽ Trắc nghiệm 06 · Mặt cắt nhà ống 3 tầng", "caption": "Quan sát khu để xe tầng 1, trục giếng trời thông tầng qua cầu thang lên các phòng ngủ và khung ban công mặt tiền.", "isBeforeAfter": false}];
 
     function showKdToast(msg) {
+      if (typeof showToast === "function") { showToast(msg, "info"); return; }
       const el = document.getElementById("kd-toast");
       if (!el) return;
       el.textContent = msg;
@@ -13206,13 +13197,14 @@ function closeDiagramLightbox() {
             openArtGallerySheet();
           } else if (sc === "fs") {
             state.tab = "tools";
-            state.toolSubTab = "fs";
+            state.toolSubTab = "van9";
             if (typeof render === "function") render();
           } else if (sc === "compass") {
             state.tab = "tools";
-            state.toolSubTab = "compass";
+            state.toolSubTab = "quai";
             if (typeof render === "function") render();
-            if (typeof openSheet === "function") openSheet("compass-sheet");
+            if (typeof openLiveCompassSheet === "function") openLiveCompassSheet();
+            else if (typeof openSheet === "function") openSheet("compass-sheet");
           }
         }, 120);
       } catch (_) {}
@@ -13618,7 +13610,7 @@ function closeDiagramLightbox() {
       if (!wrap || !pillTxt) return;
       const inArt = (state.tab === "read" && !!state.articleId);
       const y = window.scrollY || 0;
-      if (!inArt || y < 140) {
+      if (!inArt || y < 260) {
         wrap.classList.remove("visible");
         return;
       }
@@ -13627,7 +13619,7 @@ function closeDiagramLightbox() {
       const art = ARTICLES.find(a => a.id === state.articleId);
       const totalMins = getArticleEstimatedMins(art);
       const remMins = pct >= 96 ? 0 : Math.max(1, Math.ceil(totalMins * (1 - pct / 100)));
-      pillTxt.textContent = remMins > 0 ? `${pct}% · còn ${remMins} phút` : `${pct}% · Đã cuối bài`;
+      pillTxt.textContent = remMins > 0 ? `${pct}% · còn ${remMins}p` : `Cuối bài`;
       wrap.classList.add("visible");
 
       // Debounced save of per-article scroll memory
@@ -13654,7 +13646,7 @@ function closeDiagramLightbox() {
       if (rec && rec.y > 100 && rec.pct < 96) {
         setTimeout(() => {
           if (state.tab === "read" && state.articleId === artId) {
-            window.scrollTo({ top: rec.y, behavior: "smooth" });
+            window.scrollTo(0, rec.y);
             if (typeof showKdToast === "function") showKdToast(`Tiếp tục từ ${rec.pct}% chương`);
           }
         }, 120);
@@ -13705,7 +13697,7 @@ function closeDiagramLightbox() {
     function decorateLibraryResumeBadges() {
       if (state.tab !== "read" || state.articleId) return;
       const map = state.articleScroll || {};
-      document.querySelectorAll(".article-open-card[data-article-id]").forEach(card => {
+      document.querySelectorAll(".book-index-row.article-open-card[data-article-id]").forEach(card => {
         const aid = card.dataset.articleId;
         if (!aid || (state.readDone || []).includes(aid)) return;
         const rec = map[aid];
@@ -13721,7 +13713,7 @@ function closeDiagramLightbox() {
         const track = document.createElement("div");
         track.className = "kd-card-prog-track";
         track.innerHTML = `<div class="kd-card-prog-fill" style="width:${Math.min(100, rec.pct)}%"></div>`;
-        card.appendChild(track);
+        (card.querySelector(".flex-1") || card).appendChild(track);
       });
     }
 

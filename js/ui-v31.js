@@ -209,12 +209,16 @@
           openAuditWizard();
         } else if (t === "gallery" && typeof openArtGallerySheet === "function") {
           openArtGallerySheet();
+        } else if (t === "compass") {
+          if (typeof openLiveCompassSheet === "function") openLiveCompassSheet();
+          else if (typeof openSheet === "function") openSheet("compass-sheet");
         } else if (typeof state !== "undefined") {
           state.tab = "tools";
           state.articleId = null;
-          state.toolSubTab = t;
+          state.toolSubTab = t === "fs" ? "van9" : t;
           if (typeof saveState === "function") saveState();
           if (typeof render === "function") render();
+          window.scrollTo(0, 0);
         }
       }
     });

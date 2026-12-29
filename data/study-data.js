@@ -1524,6 +1524,7 @@
     const starNowInfo = (n) => CS_STARS_VAN9.find(st => st.n === n);
 
     const ANNUAL_INFO = {
+      2024: { canChi: "Giáp Thìn", center: 3, thaiTue: 4, tuePha: 6, tamSat: 9, note: "Tam Bích nhập Trung Cung (năm mở đầu Vận 9). Ngũ Hoàng tại Chính Tây, Nhị Hắc Đông Nam, Thái Tuế Đông Nam (Thìn), Tam Sát Chính Nam." },
       2025: { canChi: "Ất Tỵ",    center: 2, thaiTue: 4, tuePha: 6, tamSat: 3, note: "Nhị Hắc nhập Trung Cung. Ngũ Hoàng tại Đông Bắc, Thái Tuế tại Đông Nam (Tỵ), Tuế Phá Tây Bắc (Hợi) và Tam Sát Chính Đông — giữ yên tĩnh các phương này." },
       2026: { canChi: "Bính Ngọ",  center: 1, thaiTue: 9, tuePha: 1, tamSat: 1, note: "Nhất Bạch nhập Trung Cung. Trục Bắc–Nam chịu sát khí nặng (Nam: Ngũ Hoàng + Thái Tuế; Bắc: Tuế Phá + Tam Sát) — giữ yên tĩnh." },
       2027: { canChi: "Đinh Mùi",  center: 9, thaiTue: 2, tuePha: 8, tamSat: 7, note: "Cửu Tử nhập Trung Cung. Ngũ Hoàng tại Chính Bắc (Linh Thần Vận 9 — cần giữ yên tĩnh), Nhị Hắc trùng Tam Sát tại Chính Tây, Thái Tuế Tây Nam." },
@@ -1534,7 +1535,15 @@
       2032: { canChi: "Nhâm Tý",   center: 4, thaiTue: 1, tuePha: 9, tamSat: 9, note: "Tứ Lục nhập Trung Cung (lợi học thuật). Ngũ Hoàng Tây Bắc, Nhị Hắc Chính Đông; trục Bắc–Nam có Thái Tuế & Tuế Phá + Tam Sát." },
       2033: { canChi: "Quý Sửu",   center: 3, thaiTue: 8, tuePha: 2, tamSat: 3, note: "Tam Bích nhập Trung Cung. Ngũ Hoàng Chính Tây, Nhị Hắc Đông Nam, Thái Tuế Đông Bắc, Tam Sát Chính Đông." },
       2034: { canChi: "Giáp Dần",  center: 2, thaiTue: 8, tuePha: 2, tamSat: 1, note: "Nhị Hắc nhập Trung Cung (chú ý sức khỏe, giữ giữa nhà thông thoáng). Ngũ Hoàng trùng Thái Tuế tại Đông Bắc." },
-      2035: { canChi: "Ất Mão",    center: 1, thaiTue: 3, tuePha: 7, tamSat: 7, note: "Nhất Bạch nhập Trung Cung. Ngũ Hoàng Chính Nam, Nhị Hắc Tây Bắc, Thái Tuế Chính Đông, Tuế Phá trùng Tam Sát Chính Tây." }
+      2035: { canChi: "Ất Mão",    center: 1, thaiTue: 3, tuePha: 7, tamSat: 7, note: "Nhất Bạch nhập Trung Cung. Ngũ Hoàng Chính Nam, Nhị Hắc Tây Bắc, Thái Tuế Chính Đông, Tuế Phá trùng Tam Sát Chính Tây." },
+      2036: { canChi: "Bính Thìn", center: 9, thaiTue: 4, tuePha: 6, tamSat: 9, note: "Cửu Tử nhập Trung Cung. Ngũ Hoàng Chính Bắc, Nhị Hắc Chính Tây, Thái Tuế Đông Nam (Thìn), Tam Sát Chính Nam." },
+      2037: { canChi: "Đinh Tỵ",   center: 8, thaiTue: 4, tuePha: 6, tamSat: 3, note: "Bát Bạch nhập Trung Cung. Ngũ Hoàng Tây Nam, Nhị Hắc Đông Bắc, Thái Tuế Đông Nam (Tỵ), Tam Sát Chính Đông." },
+      2038: { canChi: "Mậu Ngọ",   center: 7, thaiTue: 9, tuePha: 1, tamSat: 1, note: "Thất Xích nhập Trung Cung. Ngũ Hoàng Chính Đông, Nhị Hắc Chính Nam, Thái Tuế Chính Nam (Ngọ), Tuế Phá trùng Tam Sát Chính Bắc." },
+      2039: { canChi: "Kỷ Mùi",    center: 6, thaiTue: 2, tuePha: 8, tamSat: 7, note: "Lục Bạch nhập Trung Cung. Ngũ Hoàng Đông Nam, Nhị Hắc Chính Bắc, Thái Tuế Tây Nam (Mùi), Tam Sát Chính Tây." },
+      2040: { canChi: "Canh Thân", center: 5, thaiTue: 2, tuePha: 8, tamSat: 9, note: "Ngũ Hoàng nhập Trung Cung — giữ yên tĩnh khu vực giữa nhà; Nhị Hắc Tây Nam, Thái Tuế Tây Nam (Thân), Tam Sát Chính Nam." },
+      2041: { canChi: "Tân Dậu",   center: 4, thaiTue: 7, tuePha: 3, tamSat: 3, note: "Tứ Lục nhập Trung Cung (lợi văn xương). Ngũ Hoàng Tây Bắc, Nhị Hắc Chính Đông, Thái Tuế Chính Tây (Dậu), Tuế Phá trùng Tam Sát Chính Đông." },
+      2042: { canChi: "Nhâm Tuất", center: 3, thaiTue: 6, tuePha: 4, tamSat: 1, note: "Tam Bích nhập Trung Cung. Ngũ Hoàng Chính Tây, Nhị Hắc Đông Nam, Thái Tuế Tây Bắc (Tuất), Tam Sát Chính Bắc." },
+      2043: { canChi: "Quý Hợi",   center: 2, thaiTue: 6, tuePha: 4, tamSat: 7, note: "Nhị Hắc nhập Trung Cung (năm cuối Vận 9). Ngũ Hoàng Đông Bắc, Thái Tuế Tây Bắc (Hợi), Tuế Phá Đông Nam, Tam Sát Chính Tây." }
     };
 
     const GUA_SHORT = {
