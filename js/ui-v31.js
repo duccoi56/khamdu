@@ -1,4 +1,4 @@
-// Kham Dư v31.6 — Command Palette Hợp Nhất (⌘K / Ctrl+K / /), Hover Preview Thuật ngữ & Edge-Fade (100% Offline)
+// Kham Dư v31.7 — Command Palette Hợp Nhất (⌘K / Ctrl+K / /), Hover Preview Thuật ngữ & Edge-Fade (100% Offline)
 (function (global) {
   "use strict";
 
@@ -331,7 +331,7 @@
       state.toolSubTab = t === "fs" ? "van9" : t;
       if (typeof saveState === "function") saveState();
       if (typeof render === "function") render();
-      window.scrollTo(0, 0);
+      if (typeof global.scrollAppTo === "function") global.scrollAppTo(0, false); else window.scrollTo(0, 0);
     }
   }
 
@@ -347,7 +347,7 @@
       state.lastArticleId = id;
       if (typeof saveState === "function") saveState();
       if (typeof render === "function") render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (typeof global.scrollAppTo === "function") global.scrollAppTo(0, false); else window.scrollTo(0, 0);
     } else if (type === "term" && typeof openTermSheet === "function") {
       openTermSheet(id);
     } else if (type === "case" && typeof state !== "undefined") {
@@ -358,7 +358,7 @@
       state.openCaseId = id;
       if (typeof saveState === "function") saveState();
       if (typeof render === "function") render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (typeof global.scrollAppTo === "function") global.scrollAppTo(0, false); else window.scrollTo(0, 0);
     } else if (type === "compare" && typeof state !== "undefined") {
       state.tab = "read";
       state.articleId = null;
@@ -366,14 +366,14 @@
       state.compareTopicId = id;
       if (typeof saveState === "function") saveState();
       if (typeof render === "function") render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (typeof global.scrollAppTo === "function") global.scrollAppTo(0, false); else window.scrollTo(0, 0);
     } else if (type === "home" && typeof state !== "undefined") {
       state.tab = "saved";
       state.articleId = null;
       state.savedSubTab = "homes";
       if (typeof saveState === "function") saveState();
       if (typeof render === "function") render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (typeof global.scrollAppTo === "function") global.scrollAppTo(0, false); else window.scrollTo(0, 0);
     } else if (type === "plate" && typeof openGalleryItemInLightbox === "function" && typeof ART_GALLERY_CATALOG !== "undefined") {
       const idx = ART_GALLERY_CATALOG.findIndex((p) => p.src === id);
       if (idx >= 0) openGalleryItemInLightbox(ART_GALLERY_CATALOG, idx);
@@ -612,6 +612,8 @@
           hideTermPopover();
         }
       });
+      const _scEl = document.getElementById("app-scroll");
+      if (_scEl) _scEl.addEventListener("scroll", hideTermPopover, { passive: true });
       window.addEventListener("scroll", hideTermPopover, { passive: true });
     }
   }

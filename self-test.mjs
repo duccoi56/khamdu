@@ -630,5 +630,19 @@ check("18. Kiểm định Đợt 3 (v31.6): Tách mô-đun, Slider Trước/Sau,
   return `index.html ${htmlSizeKb} KB · 4 mô-đun mới · Slider Trước/Sau · Lối tắt đầu Thư viện · A4 WYSIWYG OK`;
 });
 
+// 19. Kiểm định v31.7: Kiến trúc App-Shell cố định chống bung Navbar & mất Tabbar trên iOS PWA
+check("19. Kiểm định v31.7: App-Shell (#app-shell / #app-scroll) chống bung Navbar & mất Tabbar iOS", () => {
+  assert(html.includes('id="app-shell"') && html.includes('id="app-scroll"'), "index.html thiếu khung #app-shell hoặc #app-scroll");
+  assert(html.includes("function getAppScrollTop()") && html.includes("function resetAppScroll()"), "Thiếu helper cuộn nội bộ getAppScrollTop / resetAppScroll");
+  assert(!html.includes("nb.style.top = off"), "Vẫn còn mã lỗi nb.style.top = off trong initIOSFixedChromeGuard cũ");
+  assert(!html.includes("#ios-navbar, #ios-tabbar {\n      -webkit-transform: translate3d(0, 0, 0);"), "Vẫn còn hack translate3d gây lệch backdrop-filter trên iOS");
+  const backStart = html.indexOf('document.getElementById("nav-back-btn").addEventListener("click"');
+  const backBlock = html.slice(backStart, backStart + 360);
+  assert(backBlock.includes("resetAppScroll()") && backBlock.includes("saveState()"), "#nav-back-btn chưa gọi resetAppScroll() và saveState()");
+  const cssTxt = fs.readFileSync(path.join(__dirname, "css/editorial-v31.css"), "utf8");
+  assert(cssTxt.includes("#app-shell {") && cssTxt.includes("#app-scroll {") && cssTxt.includes("overflow: visible !important;"), "editorial-v31.css thiếu CSS App-Shell hoặc @media print override");
+  return "App-Shell fixed · #app-scroll · gỡ syncVV/translate3d · resetAppScroll OK";
+});
+
 console.log(`\n=== KẾT QUẢ: ${passed}/${passed + failed} ĐẠT${failed ? ` · ${failed} LỖI` : " · SẴN SÀNG PHÁT HÀNH"} ===`);
 if (failed > 0) process.exit(1);
