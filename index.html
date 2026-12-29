@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <!-- Kham Dư v31.2 -->
+  <!-- Kham Dư v31.3 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -1613,13 +1613,13 @@
     }
   </style>
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=31.2" />
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=31.2" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=31.2" />
-  <link rel="apple-touch-startup-image" href="icons/splash-1170x2532.png?v=31.2" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
-  <link rel="apple-touch-startup-image" href="icons/splash-1179x2556.png?v=31.2" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" />
-  <link rel="apple-touch-startup-image" href="icons/splash-1290x2796.png?v=31.2" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" />
-  <link rel="stylesheet" href="./css/editorial-v31.css?v=31.2" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=31.3" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=31.3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=31.3" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1170x2532.png?v=31.3" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1179x2556.png?v=31.3" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1290x2796.png?v=31.3" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="stylesheet" href="./css/editorial-v31.css?v=31.3" />
 </head>
 <body data-theme="light" data-font="sans">
 
@@ -2239,6 +2239,13 @@
         </div>
         <div class="px-4 py-3.5 flex items-center justify-between gap-3 border-t" style="border-color: var(--border-hairline);">
           <div>
+            <div class="text-[15px] font-semibold">Hiện ghi chú biên tập nội bộ</div>
+            <div class="text-[12.5px]" style="color: var(--text-secondary);">Hiển thị mã đối chiếu kho lưu trữ (Drive) bên dưới nguồn kinh điển</div>
+          </div>
+          <button id="toggle-editorial-notes" class="ios-switch" role="switch" aria-checked="false" aria-label="Hiện ghi chú biên tập nội bộ"></button>
+        </div>
+        <div class="px-4 py-3.5 flex items-center justify-between gap-3 border-t" style="border-color: var(--border-hairline);">
+          <div>
             <div class="text-[15px] font-semibold">Chế độ đọc tập trung</div>
             <div class="text-[12.5px]" style="color: var(--text-secondary);">Ẩn thanh điều hướng dưới khi đang đọc chương</div>
           </div>
@@ -2383,6 +2390,7 @@
       readFilter: "Tất cả",
       readSearch: "",
       caseFilter: "Tất cả",
+      caseEraFilter: "all",   // all | classic | modern-vn
       openCaseId: "case-01",
       compareTopicId: "cmp-door",
       compareMode: "all",     // all | loan-dau | bat-trach | huyen-khong
@@ -2452,6 +2460,7 @@
       fontSize: 17,
       lineHeight: "1.72",
       showAllCites: false,
+      showEditorialNotes: false,
       bookmarks: [],
       notes: {},            // { [articleId]: string }
       readDone: [],         // [articleId]
@@ -2502,6 +2511,7 @@
           fontSize: state.fontSize,
           lineHeight: state.lineHeight,
           showAllCites: state.showAllCites,
+          showEditorialNotes: !!state.showEditorialNotes,
           hideReadTip: state.hideReadTip,
           ttsRate: state.ttsRate,
           compassDeclination: state.compassDeclination,
@@ -3066,12 +3076,45 @@
         </figure>`;
     }
 
+    function shareDeepLink(paramsObj, title, label) {
+      try {
+        const u = new URL(location.href);
+        u.search = "";
+        u.hash = "";
+        Object.keys(paramsObj || {}).forEach(k => {
+          const v = paramsObj[k];
+          if (v !== undefined && v !== null && String(v) !== "") u.searchParams.set(k, String(v));
+        });
+        const shareUrl = u.toString();
+        const fallbackCopy = () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(() => {
+              showToast(`Đã sao chép liên kết ${label || ""}`.trim(), "share-2");
+            }).catch(() => {
+              showToast(`Liên kết: ${shareUrl}`, "share-2");
+            });
+          } else {
+            showToast(`Liên kết: ${shareUrl}`, "share-2");
+          }
+        };
+        if (navigator.share && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+          navigator.share({ title: title || "Kham Dư", url: shareUrl }).catch(() => {});
+        } else {
+          fallbackCopy();
+        }
+      } catch (_) {}
+    }
+
     function buildCitationHTML(citeObj, uid) {
       const isOpen = !!state.showAllCites;
+      const showDrive = !!state.showEditorialNotes;
       const isThreeLayer = citeObj && (citeObj.classic || citeObj.drive || citeObj.revision);
-      const layerCount = isThreeLayer
-        ? [citeObj.classic, citeObj.drive, citeObj.revision].filter(Boolean).length
-        : 1;
+      const visibleDrive = showDrive ? citeObj && citeObj.drive : "";
+      const visibleLayers = isThreeLayer
+        ? [citeObj.classic, visibleDrive, citeObj.revision].filter(Boolean)
+        : [];
+      const layerCount = isThreeLayer ? visibleLayers.length : 1;
+      if (isThreeLayer && layerCount === 0) return "";
       const btnLabel = isOpen
         ? "Ẩn trích dẫn"
         : (isThreeLayer ? `Xem trích dẫn · ${layerCount} lớp` : "Xem trích dẫn");
@@ -3085,13 +3128,13 @@
                 <span class="shrink-0 mt-0.5 text-[10.5px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded" style="background: var(--accent-soft); color: var(--accent);">Kinh điển</span>
                 <span class="leading-relaxed">${citeObj.classic}</span>
               </div>` : ""}
-            ${citeObj.drive ? `
+            ${visibleDrive ? `
               <div class="flex items-start gap-2">
                 <span class="shrink-0 mt-0.5 text-[10.5px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded" style="background: var(--gold-soft); color: var(--gold);">Drive</span>
-                <span class="leading-relaxed">${citeObj.drive}</span>
+                <span class="leading-relaxed">${visibleDrive}</span>
               </div>` : ""}
             ${citeObj.revision ? `
-              <div class="flex items-start gap-2 pt-1.5 border-t" style="border-color: var(--border-hairline);">
+              <div class="flex items-start gap-2 ${citeObj.classic || visibleDrive ? "pt-1.5 border-t" : ""}" style="border-color: var(--border-hairline);">
                 <span class="shrink-0 mt-0.5 text-[10.5px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded" style="background: var(--bg-muted); color: var(--text-primary);">Hiệu đính</span>
                 <span class="leading-relaxed" style="color: var(--text-primary);">${citeObj.revision}</span>
               </div>` : ""}
@@ -5003,9 +5046,20 @@
         btn.classList.toggle("active", btn.dataset.leadVal === state.lineHeight);
       });
       const sw = document.getElementById("toggle-all-cites");
-      sw.setAttribute("aria-checked", state.showAllCites ? "true" : "false");
+      if (sw) {
+        sw.classList.toggle("on", !!state.showAllCites);
+        sw.setAttribute("aria-checked", state.showAllCites ? "true" : "false");
+      }
+      const esw = document.getElementById("toggle-editorial-notes");
+      if (esw) {
+        esw.classList.toggle("on", !!state.showEditorialNotes);
+        esw.setAttribute("aria-checked", state.showEditorialNotes ? "true" : "false");
+      }
       const fsw = document.getElementById("toggle-focus-mode");
-      if (fsw) fsw.setAttribute("aria-checked", state.focusMode ? "true" : "false");
+      if (fsw) {
+        fsw.classList.toggle("on", !!state.focusMode);
+        fsw.setAttribute("aria-checked", state.focusMode ? "true" : "false");
+      }
     }
 
     function openSheet(id) {
@@ -5055,7 +5109,7 @@
       "la-kinh": {
         src: "assets/gl-la-kinh.webp",
         badge: "Minh họa thuật ngữ · La Kinh",
-        caption: "La bàn địa lý nhiều vòng đồng tâm dùng để đo chính xác độ số phương hướng tọa – hướng của ngôi nhà trên thực địa."
+        caption: "Sơ đồ kỹ thuật 3 vòng cốt lõi: Thiên Trì tâm kim (mũi đỏ chỉ Bắc từ 0°), Hậu Thiên Bát Quái (8 quẻ vẽ hào từ trong ra ngoài) và 24 Sơn Tam Nguyên Long."
       },
       "huyen-quan": {
         src: "assets/gl-huyen-quan.webp",
@@ -5076,6 +5130,156 @@
         src: "assets/gl-phan-cung.webp",
         badge: "Minh họa thuật ngữ · Phản Cung Sát",
         caption: "Nhà nằm ở lưng ngoài khúc cua đường: lùi sân đệm, dựng tường đá uốn cong và trồng hàng tre dày nhiều lớp để chắn ồn và bụi giao thông."
+      },
+      "lo-xung-sat": {
+        src: "assets/ld-lo-xung.webp",
+        badge: "Sơ đồ minh họa · Lộ Xung Sát",
+        caption: "Đường đâm thẳng vào cửa chính gây ồn, bụi và đèn pha: ưu tiên tạo sảnh đệm, bồn cây hoặc bình phong giảm xung trước khi mở cửa."
+      },
+      "xuyen-duong-sat": {
+        src: "assets/ld-xuyen-duong.webp",
+        badge: "Sơ đồ minh họa · Xuyên Đường Sát",
+        caption: "Cửa chính thông thẳng cửa sau/ban công khiến luồng gió lùa nhanh: hóa giải bằng tủ thấp bo tròn, lam gỗ hoặc cây xanh điều tiết khí."
+      },
+      "xa-ngang-ap-dinh": {
+        src: "assets/ld-giuong-xa.webp",
+        badge: "Sơ đồ minh họa · Xà Ngang Áp Đỉnh",
+        caption: "Dầm ngang đè trực tiếp trên giường ngủ/bàn làm việc tạo áp lực thị giác: ưu tiên dịch chuyển vị trí hoặc đóng trần phẳng che dầm."
+      },
+      "guong-chieu-sat": {
+        src: "assets/ld-guong-giuong.webp",
+        badge: "Sơ đồ minh họa · Gương Chiếu Sát",
+        caption: "Gương soi phản chiếu trực tiếp giường ngủ dễ gây giật mình về đêm: chuyển sang mặt hông tủ hoặc cánh trong tủ áo."
+      },
+      "ban-tho-huong-tho": {
+        src: "assets/diag-13-ban-tho-kien-truc.webp",
+        badge: "Sơ đồ kiến trúc · Bàn Thờ & Hướng Thờ",
+        caption: "Bố trí bàn thờ tựa tường đặc tĩnh, tránh sát vách WC hoặc bếp, đảm bảo an toàn khói hương và thông gió nhẹ."
+      },
+      "bat-trach": {
+        src: "assets/diag-02-dong-tay-tu-trach.webp",
+        badge: "Sơ đồ thuật ngữ · Bát Trạch",
+        caption: "Đối chiếu Đông Tứ Trạch và Tây Tứ Trạch dựa trên Mệnh Quái từng thành viên để tham khảo phương hướng phụ trợ."
+      },
+      "duong-trach-tam-yeu": {
+        src: "assets/diag-08-mon-chu-tao.webp",
+        badge: "Sơ đồ thuật ngữ · Dương Trạch Tam Yếu",
+        caption: "Ba trọng điểm cốt lõi của nhà ở: Môn (cửa chính), Chủ (phòng ngủ chính) và Táo (khu bếp nấu)."
+      },
+      "gieng-troi": {
+        src: "assets/vn-02.webp",
+        badge: "Phối cảnh minh họa · Giếng Trời",
+        caption: "Giếng trời trung tâm kèm mái chớp hút gió giúp nhà ống sâu nhận ánh sáng tự nhiên và thoát khí nóng đối lưu."
+      },
+      "cau-thang-khi-dao": {
+        src: "assets/diag-16-gieng-troi-pccc.webp",
+        badge: "Sơ đồ kỹ thuật · Cầu Thang Khí Đạo",
+        caption: "Trục thang vừa dẫn luồng khí liên tầng vừa là tuyến thoát nạn quan trọng — luôn giữ thông thoáng và sáng rõ."
+      },
+      "hoa-giai-khong-dung-vat-pham": {
+        src: "assets/diag-17-hoa-giai-4-buoc.webp",
+        badge: "Quy trình 4 bước · Hóa Giải Không Dùng Vật Phẩm",
+        caption: "Ưu tiên điều chỉnh kiến trúc, ánh sáng, thông gió và công năng trước khi cân nhắc bất kỳ giải pháp trang trí nào."
+      },
+      "hoa-giai-thong-quan": {
+        src: "assets/diag-17-hoa-giai-4-buoc.webp",
+        badge: "Nguyên lý · Hóa Giải Thông Quan",
+        caption: "Dùng hành trung gian để giảm xung khắc giữa hai yếu tố không gian theo quy trình thẩm định 4 bước."
+      },
+      "huyen-khong-phi-tinh": {
+        src: "assets/tool-tinhban.webp",
+        badge: "Công cụ · Huyền Không Phi Tinh",
+        caption: "Lập tinh bàn cửu cung theo Vận nhập trạch và độ số 24 Sơn để đối chiếu cặp Sơn – Hướng và Lưu Niên."
+      },
+      "huyen-khong-dai-quai": {
+        src: "assets/vb-bagua.webp",
+        badge: "Sơ đồ gốc · Bát Quái & 24 Sơn",
+        caption: "Nền tảng 8 cung × 3 sơn (mỗi sơn 15°) giúp đối chiếu độ số la kinh trước khi học sâu các lớp quái nâng cao."
+      },
+      "huong-nha-toa-son": {
+        src: "assets/diag-12-huong-chung-cu.webp",
+        badge: "Sơ đồ thực địa · Tọa Sơn & Hướng Nhà",
+        caption: "Nguyên tắc xác định mặt đón khí (hướng) và phần tựa (tọa) cho nhà phố lẫn căn hộ chung cư trên cao."
+      },
+      "van-9": {
+        src: "assets/vn-04.webp",
+        badge: "Phối cảnh Vận 9 · 2024–2043",
+        caption: "Giai đoạn Hạ Nguyên Vận 9 (Hỏa – Ly): minh họa không gian hướng Nam thông thoáng kết hợp mặt nước tĩnh điều hòa vi khí hậu."
+      },
+      "van-chung-cu": {
+        src: "assets/diag-12-huong-chung-cu.webp",
+        badge: "Sơ đồ thực địa · Vận Chung Cư",
+        caption: "Phân tích hướng ban công, sảnh tầng và thời điểm nhận bàn giao/nhập trạch để tính Vận cho căn hộ."
+      },
+      "thuoc-lo-ban": {
+        src: "assets/diag-15-lo-ban.webp",
+        badge: "Sơ đồ thước · Thước Lỗ Ban",
+        caption: "Phân biệt rõ công dụng 3 loại thước (52.2 cm Thông thủy · 42.9 cm Dương trạch · 38.8 cm Âm phần) khi đo cửa và nội thất."
+      },
+      "thai-tue": {
+        src: "assets/diag-10-thanh-mon-thai-tue.webp",
+        badge: "Sơ đồ phương vị · Thái Tuế",
+        caption: "Đối chiếu phương vị Thái Tuế và Tam Sát hàng năm để tránh động thổ, khoan đục kéo dài không cần thiết."
+      },
+      "tam-sat": {
+        src: "assets/diag-10-thanh-mon-thai-tue.webp",
+        badge: "Sơ đồ phương vị · Tam Sát",
+        caption: "Khoanh vùng 3 sơn Tam Sát theo địa chi năm để quản lý rủi ro khi sửa chữa và khởi công."
+      },
+      "nom-am": {
+        src: "assets/vn-07.webp",
+        badge: "Vi khí hậu VN · Mùa Nồm Ẩm",
+        caption: "Đóng kín cửa gioăng cao su, dùng máy hút ẩm và chọn vật liệu thoáng khí giúp giảm đọng nước sàn nhà miền Bắc."
+      },
+      "duong-trach": {
+        src: "assets/diag-05-tu-linh-nha-pho.webp",
+        badge: "Sơ đồ thuật ngữ · Dương Trạch",
+        caption: "Ứng dụng bố cục Tứ Linh vào nhà ở hiện đại: tựa sau vững chắc, mở thoáng phía trước và cân đối hai bên."
+      },
+      "thien-tram-sat": {
+        src: "assets/diag-07-hinh-sat-do-thi.webp",
+        badge: "Hình sát đô thị · Thiên Trảm Sát",
+        caption: "Nhận diện khe hở hẹp giữa hai cao ốc gây gió luồn mạnh và cách che chắn bằng lam gió, cây xanh, kính cách âm."
+      },
+      "dai-khong-vong": {
+        src: "assets/diag-04-phan-kim.webp",
+        badge: "Kỹ thuật đo · Đại Không Vong",
+        caption: "Ranh giới giáp cung (giữa hai quái Hậu Thiên): tránh lấy độ số rơi đúng vạch phân cung vì khí dễ lẫn tạp."
+      },
+      "tieu-khong-vong": {
+        src: "assets/diag-04-phan-kim.webp",
+        badge: "Kỹ thuật đo · Tiểu Không Vong",
+        caption: "Ranh giới giữa hai sơn liền kề trong cùng một cung: cần đo lặp lại nhiều lần ở khoảng thoáng xa kim loại."
+      },
+      "xuat-quai-khong-vong": {
+        src: "assets/diag-04-phan-kim.webp",
+        badge: "Kỹ thuật đo · Xuất Quái Không Vong",
+        caption: "Sơ đồ phân kim giúp kiểm tra độ lệch ±1.5° ở ranh giới sơn/quái trước khi chốt tinh bàn."
+      },
+      "luu-nien-phi-tinh": {
+        src: "assets/diag-09-nha-huong-nam-v9.webp",
+        badge: "Huyền Không · Lưu Niên Phi Tinh",
+        caption: "Chồng lớp sao năm hiện hành lên tinh bàn gốc để nhận biết cung kích hoạt hoặc cần giữ yên trong năm."
+      },
+      "long-mach": {
+        src: "assets/diag-01-tang-phong.webp",
+        badge: "Loan Đầu · Long Mạch",
+        caption: "Hiểu đúng Long Mạch dưới góc độ địa hình, thoát nước và độ ổn định nền đất trước khi xây dựng."
+      },
+      "thuy-phap-duong-trach": {
+        src: "assets/diag-06-ba-tang-minh-duong.webp",
+        badge: "Sơ đồ · Thủy Pháp Dương Trạch",
+        caption: "Ứng dụng đường nước, sảnh thoáng và giao thông 3 tầng Minh Đường trong quy hoạch nhà phố hiện đại."
+      },
+      "thuy-tinh-ho-ca": {
+        src: "assets/vn-04.webp",
+        badge: "Ứng dụng · Mặt Nước Tĩnh",
+        caption: "Mặt nước êm, sạch đặt ở hướng đón gió trước sân giúp làm mát không khí và tăng chiều sâu Minh Đường."
+      },
+      "chinh-than-linh-than": {
+        src: "assets/diag-09-nha-huong-nam-v9.webp",
+        badge: "Huyền Không · Chính Thần & Linh Thần",
+        caption: "Nguyên lý phối hợp Sơn (đặc, tĩnh) và Thủy (thoáng, động) theo thời vận để giữ cân bằng nhà Vận 9."
       }
     };
 
@@ -5144,8 +5348,20 @@
             <div class="flex flex-wrap gap-2">${relatedHTML}</div>
           </div>
         ` : ""}
+        <div class="pt-2 border-t flex justify-end" style="border-color: var(--border-hairline);">
+          <button type="button" id="share-term-btn" class="px-3 py-1.5 rounded-xl text-[12.5px] font-semibold flex items-center gap-1.5 active:opacity-75" data-term="${termKey}" style="background: var(--bg-subtle); color: var(--accent); border: 0.5px solid var(--border-hairline);">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            <span>Chia sẻ liên kết thuật ngữ</span>
+          </button>
+        </div>
       `;
       if (window.lucide) lucide.createIcons({ nodes: [body] });
+      const _shTermBtn = document.getElementById("share-term-btn");
+      if (_shTermBtn) {
+        _shTermBtn.addEventListener("click", () => {
+          shareDeepLink({ term: termKey }, `${item.term} — Kham Dư`, item.term);
+        });
+      }
       openSheet("term-sheet");
     }
 
@@ -5184,25 +5400,44 @@
     }
 
     function renderCasesView() {
-      const cats = ["Tất cả", ...Array.from(new Set(CASE_STUDIES.map(c => c.category)))];
-      const filtered = CASE_STUDIES.filter(c => state.caseFilter === "Tất cả" || c.category === state.caseFilter);
+      const era = state.caseEraFilter || "all";
+      const isModernVN = (c) => c.category === "Đô thị Việt Nam";
+      const classicCount = CASE_STUDIES.filter(c => !isModernVN(c)).length;
+      const modernCount = CASE_STUDIES.filter(isModernVN).length;
+      const eraPool = era === "classic"
+        ? CASE_STUDIES.filter(c => !isModernVN(c))
+        : (era === "modern-vn" ? CASE_STUDIES.filter(isModernVN) : CASE_STUDIES);
+      const cats = ["Tất cả", ...Array.from(new Set(eraPool.map(c => c.category)))];
+      const activeCat = cats.includes(state.caseFilter) ? state.caseFilter : "Tất cả";
+      const filtered = eraPool.filter(c => activeCat === "Tất cả" || c.category === activeCat);
+      const introCopy = state.showEditorialNotes
+        ? `Gồm ${classicCount} ca cổ điển đối chiếu từ kho Drive và <strong>${modernCount} ca minh họa tổng hợp Đô thị Việt Nam (không phải hồ sơ thật) kèm Sơ đồ Trước → Sau</strong>.`
+        : `Gồm ${classicCount} ca cổ điển tham chiếu và <strong>${modernCount} ca minh họa tổng hợp Đô thị Việt Nam (không phải hồ sơ thật) kèm Sơ đồ Trước → Sau</strong>.`;
       return `
-        <div class="space-y-4">
+        <div class="space-y-3.5">
           <div class="ios-card p-4 space-y-1.5">
-            <div class="text-[11.5px] font-bold uppercase tracking-wider" style="color: var(--accent);">Kho Án lệ · ${CASE_STUDIES.length} Ca (8 Cổ điển · 8 Minh họa Đô thị VN)</div>
-            <p class="text-[13.5px] leading-relaxed" style="color: var(--text-secondary);">Gồm 8 ca cổ điển đối chiếu từ kho Drive và <strong>8 ca minh họa tổng hợp Đô thị Việt Nam (không phải hồ sơ thật) kèm Sơ đồ Trước → Sau</strong>.</p>
+            <div class="text-[11.5px] font-bold uppercase tracking-wider" style="color: var(--accent);">Kho Án lệ · ${CASE_STUDIES.length} Ca (${classicCount} Cổ điển · ${modernCount} Đô thị VN)</div>
+            <p class="text-[13.5px] leading-relaxed" style="color: var(--text-secondary);">${introCopy}</p>
           </div>
 
+          <div class="ios-segmented grid-cols-3" role="tablist" aria-label="Lọc nhóm án lệ">
+            <button type="button" class="ios-seg-btn case-era-btn ${era === "all" ? "active" : ""}" data-era="all">Tất cả (${CASE_STUDIES.length})</button>
+            <button type="button" class="ios-seg-btn case-era-btn ${era === "classic" ? "active" : ""}" data-era="classic">Cổ điển (${classicCount})</button>
+            <button type="button" class="ios-seg-btn case-era-btn ${era === "modern-vn" ? "active" : ""}" data-era="modern-vn">Đô thị VN (${modernCount})</button>
+          </div>
+
+          ${cats.length > 2 ? `
           <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
             ${cats.map(cat => {
-              const active = state.caseFilter === cat;
+              const active = activeCat === cat;
               return `<button type="button" class="case-filter-btn px-3 py-1.5 rounded-full text-[12.5px] font-semibold shrink-0" data-cat="${cat}" style="background: ${active ? "var(--accent)" : "var(--bg-card)"}; color: ${active ? "#FFFFFF" : "var(--text-secondary)"}; border: 0.5px solid ${active ? "var(--accent)" : "var(--border-hairline)"};">${cat}</button>`;
             }).join("")}
-          </div>
+          </div>` : ""}
 
           <div class="space-y-3.5">
             ${filtered.map(cs => {
               const isOpen = state.openCaseId === cs.id;
+              const cleanTag = (!state.showEditorialNotes && /^Drive\s/i.test(cs.sourceTag || "")) ? "Án lệ cổ điển" : cs.sourceTag;
               return `
                 <div class="ios-card overflow-hidden">
                   <button type="button" class="case-toggle-btn w-full text-left p-4 flex items-start justify-between gap-3 active:opacity-80" data-case-id="${cs.id}">
@@ -5210,7 +5445,7 @@
                       <div class="flex items-center gap-2 flex-wrap">
                         <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md" style="background: var(--gold-soft); color: var(--gold);">${cs.code}</span>
                         <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md" style="background: var(--bg-subtle); color: var(--text-secondary);">${cs.category}</span>
-                        <span class="text-[11px]" style="color: var(--text-tertiary);">${cs.sourceTag}</span>
+                        <span class="text-[11px]" style="color: var(--text-tertiary);">${cleanTag}</span>
                       </div>
                       <h3 class="text-[16.5px] font-bold leading-snug">${cs.title}</h3>
                       <p class="text-[13.5px] leading-relaxed" style="color: var(--text-secondary);">${cs.summary}</p>
@@ -5566,9 +5801,14 @@
                 <div class="text-[15px] font-bold">Đánh dấu hoàn thành chương</div>
                 <div class="text-[12.5px]" style="color: var(--text-secondary);">Cập nhật tiến độ học trên thiết bị của bạn</div>
               </div>
-              <button type="button" id="mark-done-btn" class="px-3.5 py-2 rounded-xl text-[13.5px] font-semibold transition-all active:scale-95" style="background: ${isDone ? "var(--accent)" : "var(--accent-soft)"}; color: ${isDone ? "#FFFFFF" : "var(--accent)"};">
-                ${isDone ? "Đã hoàn thành ✓" : "Hoàn thành"}
-              </button>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="share-article-btn" class="w-9 h-9 rounded-xl flex items-center justify-center active:opacity-75" style="background: var(--bg-subtle); color: var(--accent); border: 0.5px solid var(--border-hairline);" aria-label="Chia sẻ liên kết chương này" title="Chia sẻ liên kết chương">
+                  <i data-lucide="share-2" class="w-4 h-4"></i>
+                </button>
+                <button type="button" id="mark-done-btn" class="px-3.5 py-2 rounded-xl text-[13.5px] font-semibold transition-all active:scale-95" style="background: ${isDone ? "var(--accent)" : "var(--accent-soft)"}; color: ${isDone ? "#FFFFFF" : "var(--accent)"};">
+                  ${isDone ? "Đã hoàn thành ✓" : "Hoàn thành"}
+                </button>
+              </div>
             </div>
             <div class="pt-3 border-t" style="border-color: var(--border-hairline);">
               <label for="article-note-input" class="block text-[13px] font-semibold mb-1.5" style="color: var(--text-secondary);">Ghi chú cá nhân cho chương này</label>
@@ -5990,7 +6230,12 @@
                   <h2 class="text-[17px] font-bold">Lập Tinh Bàn 24 Sơn Tự Động</h2>
                   <p class="text-[12.5px] mt-0.5" style="color: var(--text-secondary);">Nhập Vận nhập trạch &amp; Độ số La Kinh Hướng Nhà (0°–360°).</p>
                 </div>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0" style="background: var(--accent-soft); color: var(--accent);">Thẩm Thị</span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" id="share-van9-btn" class="w-8 h-8 rounded-full flex items-center justify-center active:opacity-75" style="background: var(--bg-subtle); color: var(--accent); border: 0.5px solid var(--border-hairline);" aria-label="Chia sẻ liên kết Tinh Bàn này" title="Chia sẻ liên kết Tinh Bàn">
+                    <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0" style="background: var(--accent-soft); color: var(--accent);">Thẩm Thị</span>
+                </div>
               </div>
 
               <div class="grid gap-2.5" style="grid-template-columns: 1.75fr 1fr; align-items: end;">
@@ -7755,7 +8000,7 @@
                 ${state.confirmResetStep ? "Chạm thêm 1 lần nữa để xác nhận xóa toàn bộ" : "Đặt lại dữ liệu ứng dụng"}
               </button>
             </div>
-            <p class="text-center text-[11.5px] pt-1" style="color: var(--text-tertiary);">Kham Dư v31.2 · Kiểm định toàn diện (${ARTICLES.length} Chương · ${Object.values(CHAPTER_QUIZZES).reduce((s, q) => s + q.length, 0)} Quiz · ${Object.keys(GLOSSARY).length} Thuật ngữ · 47 Flashcards) · 100% Offline</p>
+            <p class="text-center text-[11.5px] pt-1" style="color: var(--text-tertiary);">Kham Dư v31.3 · Kiểm định toàn diện (${ARTICLES.length} Chương · ${Object.values(CHAPTER_QUIZZES).reduce((s, q) => s + q.length, 0)} Quiz · ${Object.keys(GLOSSARY).length} Thuật ngữ · 47 Flashcards) · 100% Offline</p>
           </div>
         `;
       }
@@ -8199,6 +8444,30 @@
       });
 
       // v4.0 Case Studies filter & accordion
+      document.querySelectorAll(".case-era-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.caseEraFilter = btn.dataset.era || "all";
+          state.caseFilter = "Tất cả";
+          render();
+        });
+      });
+      const _shArtBtn = document.getElementById("share-article-btn");
+      if (_shArtBtn) {
+        _shArtBtn.addEventListener("click", () => {
+          const art = ARTICLES.find(a => a.id === state.articleId);
+          if (art) shareDeepLink({ art: art.id }, `${art.number}: ${art.title} — Kham Dư`, art.number);
+        });
+      }
+      const _shVan9Btn = document.getElementById("share-van9-btn");
+      if (_shVan9Btn) {
+        _shVan9Btn.addEventListener("click", () => {
+          shareDeepLink(
+            { deg: state.fsDeg, p: state.fsPeriod },
+            `Tinh Bàn ${state.fsDeg}° Vận ${state.fsPeriod} — Kham Dư`,
+            `Tinh Bàn ${state.fsDeg}° (Vận ${state.fsPeriod})`
+          );
+        });
+      }
       document.querySelectorAll(".case-filter-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           state.caseFilter = btn.dataset.cat;
@@ -8442,7 +8711,7 @@
       function buildBackupJSON() {
         return JSON.stringify({
           app: "Kham Du - Phong Thuy Chinh Tong",
-          version: "31.2",
+          version: "31.3",
           exportedAt: new Date().toISOString(),
           data: state
         }, null, 2);
@@ -8691,6 +8960,16 @@
       render();
       showToast(state.showAllCites ? "Đang mở sẵn tất cả trích dẫn" : "Đã đặt trích dẫn ẩn mặc định", "quote");
     });
+    const _edNotesToggle = document.getElementById("toggle-editorial-notes");
+    if (_edNotesToggle) {
+      _edNotesToggle.addEventListener("click", () => {
+        state.showEditorialNotes = !state.showEditorialNotes;
+        applyAppearance();
+        saveState();
+        render();
+        showToast(state.showEditorialNotes ? "Đã bật ghi chú biên tập nội bộ (Drive)" : "Đã ẩn ghi chú biên tập nội bộ", "eye");
+      });
+    }
 
     // Scroll effects: Large title collapse + reading progress bar + v10.0 Focus Reader
     let lastScrollY = 0;
@@ -12658,7 +12937,7 @@ function closeDiagramLightbox() {
         </div>
 
         <div class="pt-2 border-t text-[11px] flex items-center justify-between" style="border-color: var(--border-hairline); color: var(--text-tertiary);">
-          <span>Nguồn quy ước: Kham Dư v31.2 (70% Loan Đầu · 20% Huyền Không · 10% Bát Trạch)</span>
+          <span>Nguồn quy ước: Kham Dư v31.3 (70% Loan Đầu · 20% Huyền Không · 10% Bát Trạch)</span>
           <span>100% Offline · Không dùng vật phẩm mê tín</span>
         </div>
       `;
@@ -12752,7 +13031,7 @@ function closeDiagramLightbox() {
       const todayStr = new Date().toLocaleDateString("vi-VN");
       const issues = (sum.activeIssues || []);
       const lines = [
-        `KHAM DƯ v31.2 · TÓM TẮT KHẢO SÁT NHÀ Ở`,
+        `KHAM DƯ v31.3 · TÓM TẮT KHẢO SÁT NHÀ Ở`,
         `Nhà: ${auditWiz.name} (${todayStr})`,
         `Vận ${auditWiz.period} · Hướng ${auditWiz.deg}° (${sum.chart.sitting.name} Tọa – ${sum.chart.facing.name} Hướng)`,
         `Tổng điểm: ${sum.total}/100 (${sum.grade.label})`,
@@ -13219,12 +13498,44 @@ function closeDiagramLightbox() {
       }).catch(() => {});
     }
 
-    // v28.23: PWA Shortcut URL Router (?shortcut=compass|fs|audit|gallery)
+    // v28.23 + v31.3: PWA Shortcut & Deep Link Router (?shortcut=|?art=|?term=|?deg=&p=)
     ;(() => {
       try {
-        const sc = new URLSearchParams(location.search).get("shortcut");
-        if (!sc) return;
+        const qs = new URLSearchParams(location.search);
+        const sc = qs.get("shortcut");
+        const artParam = qs.get("art");
+        const termParam = qs.get("term");
+        const degParam = qs.get("deg");
+        const pParam = qs.get("p");
+        if (!sc && !artParam && !termParam && degParam === null && pParam === null) return;
         setTimeout(() => {
+          if (artParam && typeof ARTICLES !== "undefined" && ARTICLES.some(a => a.id === artParam)) {
+            state.tab = "read";
+            state.readSubTab = "chapters";
+            state.articleId = artParam;
+            state.lastArticleId = artParam;
+            if (typeof saveState === "function") saveState();
+            if (typeof render === "function") render();
+            window.scrollTo({ top: 0 });
+            return;
+          }
+          if (termParam && typeof GLOSSARY !== "undefined" && GLOSSARY[termParam]) {
+            state.tab = "glossary";
+            if (typeof render === "function") render();
+            if (typeof openTermSheet === "function") openTermSheet(termParam);
+            return;
+          }
+          if (degParam !== null || pParam !== null) {
+            const parsedDeg = degParam !== null ? parseFloat(degParam) : NaN;
+            const parsedP = pParam !== null ? parseInt(pParam, 10) : NaN;
+            state.tab = "tools";
+            state.toolSubTab = "van9";
+            if (!isNaN(parsedDeg)) state.fsDeg = ((parsedDeg % 360) + 360) % 360;
+            if (!isNaN(parsedP) && parsedP >= 1 && parsedP <= 9) state.fsPeriod = parsedP;
+            if (typeof saveState === "function") saveState();
+            if (typeof render === "function") render();
+            return;
+          }
           if (sc === "audit" && typeof openAuditWizard === "function") {
             openAuditWizard();
           } else if (sc === "gallery" && typeof openArtGallerySheet === "function") {
@@ -13292,7 +13603,7 @@ function closeDiagramLightbox() {
       // Editorial Header
       ctx.fillStyle = "#0F6A56";
       ctx.font = "bold 20px Georgia, serif";
-      ctx.fillText(`KHAM DƯ v31.2 · Tọa ${chart.sitting.name} Hướng ${chart.facing.name} (${chart.deg.toFixed(1)}°) · Vận ${chart.period}`, pad, 34);
+      ctx.fillText(`KHAM DƯ v31.3 · Tọa ${chart.sitting.name} Hướng ${chart.facing.name} (${chart.deg.toFixed(1)}°) · Vận ${chart.period}`, pad, 34);
       ctx.fillStyle = "#5C564C";
       ctx.font = "600 14px -apple-system, BlinkMacSystemFont, sans-serif";
       const modeLbl = state.fpOverlay === "la-kinh" ? "La Kinh 24 Sơn" : state.fpOverlay === "bat-trach" ? "Bát Trạch" : "Cửu Cung Huyền Không";
@@ -13347,7 +13658,7 @@ function closeDiagramLightbox() {
       const knownFc = Array.isArray(state.flashKnown) ? state.flashKnown.length : 0;
 
       const lines = [
-        `# Sổ tay Cá nhân · Kham Dư v31.2`,
+        `# Sổ tay Cá nhân · Kham Dư v31.3`,
         ``,
         `- **Ngày xuất:** ${todayStr}`,
         `- **Tiến độ đọc:** ${doneCh}/${ARTICLES.length} chương`,
@@ -13390,13 +13701,13 @@ function closeDiagramLightbox() {
         lines.push(`_(Chưa tô sáng trích dẫn nào)_`);
       }
       lines.push(`---`);
-      lines.push(`_Xuất từ ứng dụng Kham Dư v31.2 · 100% Offline_`);
+      lines.push(`_Xuất từ ứng dụng Kham Dư v31.3 · 100% Offline_`);
       return lines.join("\n");
     }
 
     function encodeSyncCode() {
       const payload = {
-        v: "31.2",
+        v: "31.3",
         ts: Date.now(),
         readDone: state.readDone || [],
         bookmarks: state.bookmarks || [],

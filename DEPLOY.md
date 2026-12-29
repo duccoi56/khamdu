@@ -1,15 +1,15 @@
-# Hướng dẫn Phát hành Kham Dư v31.2 (100% Static PWA)
+# Hướng dẫn Phát hành Kham Dư v31.3 (100% Static PWA)
 
 Thư mục này đã cấu hình sẵn `_headers` (Cloudflare Pages / Netlify) và `vercel.json` (Vercel) để tối ưu tốc độ tải 145 ảnh WebP, kích hoạt đầy đủ tiêu đề bảo mật (CSP, X-Frame-Options, Permissions-Policy) và tự động thông báo cập nhật Service Worker mà không xóa cache ảnh offline.
 
 ## 1. Cloudflare Pages (Khuyên dùng — Miễn phí, băng thông không giới hạn)
 1. Vào **Cloudflare Dashboard → Workers & Pages → Create → Pages → Direct Upload**.
-2. Kéo thả toàn bộ thư mục `kham-du-v31.2/` (hoặc tải file ZIP lên).
+2. Kéo thả toàn bộ thư mục `kham-du-v31.3/` (hoặc tải file ZIP lên).
 3. Nhấn **Deploy site** — tệp `_headers` sẽ tự động kích hoạt cache bất biến 1 năm cho `/assets/*`, `no-cache` cho `sw.js` và bộ tiêu đề bảo mật chuẩn.
 
 ## 2. Netlify (Kéo thả 30 giây)
 1. Mở [app.netlify.com/drop](https://app.netlify.com/drop).
-2. Kéo thả thư mục `kham-du-v31.2/` vào khung trình duyệt. Tệp `_headers` tự động có hiệu lực.
+2. Kéo thả thư mục `kham-du-v31.3/` vào khung trình duyệt. Tệp `_headers` tự động có hiệu lực.
 
 ## 3. Vercel
 1. Chạy `npx vercel --prod` ngay trong thư mục ứng dụng (hoặc kết nối Git repo).
