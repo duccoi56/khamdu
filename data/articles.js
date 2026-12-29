@@ -204,6 +204,10 @@
         "diagram": {
           "key": "hinh-sat-do-thi",
           "after": 2
+        },
+        "table": {
+          "key": "hinh-sat-do-thi",
+          "after": 2
         }
       },
       {
@@ -315,6 +319,10 @@
         },
         "diagram": {
           "key": "dong-tay-tu-trach",
+          "after": 1
+        },
+        "table": {
+          "key": "bat-trach-du-nien",
           "after": 1
         }
       },
@@ -684,6 +692,10 @@
         "diagram": {
           "key": "minh-tai-vi-45",
           "after": 1
+        },
+        "table": {
+          "key": "tam-tang-tai-vi",
+          "after": 2
         }
       }
     ]
@@ -721,24 +733,30 @@
         "heading": "2. Phòng ngủ dưỡng thần & Tách biệt góc làm việc",
         "paragraphs": [
           "{{chu-phong}} cần sự yên tĩnh, kín gió và vuông vức. Đầu giường bắt buộc tựa tường đặc (tránh tựa vào cửa sổ hoặc bức tường phía sau là bồn cầu/bếp nấu), không nằm dưới dầm ngang và không để cửa phòng đâm thẳng vào giường. Chú ý tránh {{guong-chieu-sat}} — không đặt gương soi hay màn hình tivi lớn phản chiếu trực tiếp người đang ngủ.",
-          "Theo nguyên lý phân vùng Âm – Dương, bàn học và bàn làm việc (thuộc Dương động) nên tách biệt rõ với giường ngủ (thuộc Âm tĩnh). Ghế làm việc nên tựa lưng vào tường vững, tầm nhìn hướng ra cửa phòng theo góc chéo để nắm thế chủ động và tập trung cao nhất."
+          "Với <strong>phòng ngủ đô thị Việt Nam (10–14 m²)</strong>, hãy kiểm soát thêm 3 yếu tố vật lý quyết định chất lượng giấc ngủ: (1) <strong>Ánh sáng:</strong> dùng rèm cản quang 2 lớp và đèn ngủ nhiệt độ màu ấm <code>2700K–3000K</code>, tránh đèn LED trần rọi thẳng xuống mắt khi nằm; (2) <strong>Độ ẩm & luồng gió điều hòa:</strong> không hướng họng gió lạnh thổi trực diện vào đầu hoặc ngực, thường xuyên phơi thoáng đệm và kiểm tra vách tường giáp hộp kỹ thuật WC để ngừa nấm mốc âm thầm; (3) <strong>An toàn điện & khoảng trống:</strong> giữ ổ cắm sạc điện thoại cách đầu giường ít nhất 40–50 cm và để chừa lối đi thông thoáng hai bên giường.",
+          "Theo nguyên lý phân vùng Âm – Dương, bàn học và bàn làm việc (thuộc Dương động) nên tách biệt rõ với giường ngủ (thuộc Âm tĩnh). Ghế làm việc nên tựa lưng vào tường vững, tầm nhìn hướng ra cửa phòng theo góc chéo để nắm thế chủ động và tập trung cao nhất. Nếu buộc phải đặt bàn làm việc chung trong phòng ngủ nhỏ, hãy dùng thảm sàn hoặc kệ sách thấp tạo ranh giới thị giác rõ ràng và thu gọn màn hình/giấy tờ khi hết giờ làm việc để não bộ chuyển hẳn sang chế độ nghỉ ngơi."
         ],
         "citation": {
           "classic": "Dương Trạch Tam Yếu (Nội Lục Sự là khung hạng mục, không phải tên sách).",
           "drive": "Tuyển tập số 21 · Bài 76; Tuyển tập số 22 · Bài 1, Bài 43 & Bài 61 (tr. 335–339); Tuyển tập số 36 · Bài 91 & Bài 95.",
-          "revision": ""
+          "revision": "Bổ sung tiêu chuẩn chiếu sáng 2700K, luồng gió điều hòa và phân vùng làm việc cho phòng ngủ chung cư 10–14 m²."
         }
       },
       {
         "heading": "3. Đặt Gương và Hồ cá đúng cách để không phản tác dụng",
         "paragraphs": [
-          "Gương trong nhà chỉ nên dùng để mở rộng không gian hẹp hoặc nhân đôi cảnh đẹp (như đặt bên cạnh bàn ăn tượng trưng sung túc), tránh đặt đối diện cửa chính làm đẩy sinh khí ra ngoài và tránh hai gương soi đối diện nhau gây rối loạn khí trường.",
-          "{{thuy-tinh-ho-ca}} thuộc tính Thủy động mạnh: kích thước cần tương xứng diện tích phòng, nước luôn sạch trong và có máy lọc oxy chạy êm. Vị trí đẹp nhất trong Vận 9 là <strong>phương Chính Bắc ({{chinh-than-linh-than}})</strong> hoặc cung có Hướng Tinh vượng (9, 1); tuyệt đối không đặt hồ cá trong phòng ngủ, sau lưng sofa hoặc ngay cạnh bếp."
+          "Gương trong nhà chỉ nên dùng để mở rộng không gian hẹp hoặc nhân đôi cảnh đẹp (như đặt bên cạnh bàn ăn tượng trưng sung túc), tránh đặt đối diện cửa chính làm đẩy sinh khí ra ngoài và tránh hai gương soi đối diện nhau gây rối loạn khí trường. Nếu tủ quần áo bắt buộc có gương lớn trong phòng ngủ nhỏ, hãy gắn gương ở <strong>mặt trong cánh tủ</strong> hoặc dùng cửa lùa kéo che lại trước khi ngủ — vừa gọn đẹp vừa tránh giật mình lúc nửa đêm.",
+          "{{thuy-tinh-ho-ca}} thuộc tính Thủy động mạnh: kích thước cần tương xứng diện tích phòng, nước luôn sạch trong và có máy lọc oxy chạy êm. Vị trí đẹp nhất trong Vận 9 là <strong>phương Chính Bắc ({{chinh-than-linh-than}})</strong> hoặc cung có Hướng Tinh vượng (9, 1); tuyệt đối không đặt hồ cá trong phòng ngủ, sau lưng sofa hoặc ngay cạnh bếp.",
+          "Về mặt vi khí hậu thực tế, một bể cá lớn làm tăng đáng kể độ ẩm trong phòng kín — đặc biệt vào mùa nồm ẩm miền Bắc. Vì vậy cần đặt hồ ở khu vực có thông gió tự nhiên tốt, tránh ánh nắng Tây chiếu trực tiếp (gây mọc rêu xanh và bốc mùi tanh), và vệ sinh định kỳ để giữ nước luôn trong mát. Nếu không có thời gian bảo dưỡng, một bát nước sạch tĩnh nhỏ hoặc đơn giản giữ không gian thông thoáng, sáng sủa vẫn tốt hơn một hồ cá đục nước, hỏng máy lọc."
         ],
         "citation": {
           "classic": "Thẩm Thị Huyền Không Học (Linh Thần thủy pháp).",
           "drive": "Tuyển tập số 21 · Bài 80; Tuyển tập số 22 · Bài 14 & Bài 53; Tuyển tập số 36 · Bài 89.",
-          "revision": ""
+          "revision": "Bổ sung lưu ý kiểm soát độ ẩm mùa nồm và giải pháp gắn gương mặt trong cánh tủ cho căn hộ nhỏ."
+        },
+        "table": {
+          "key": "noi-that-loi-sua",
+          "after": 2
         }
       }
     ]
@@ -759,17 +777,22 @@
         "paragraphs": [
           "Khi xây dựng và đóng đồ nội thất, {{thuoc-lo-ban}} được dùng để chọn kích thước rơi vào các cung tốt. Tuy nhiên cần phân biệt tuyệt đối 3 hệ thước riêng biệt theo nguyên tắc {{thong-thuy-phu-bi}}:",
           "<strong>(1) Thước 52.2 cm (8 cung):</strong> Chuyên đo <strong>Thông thủy</strong> (khoảng trống lọt lòng không tính khung bao) của cửa chính, cửa thông phòng, cửa sổ, {{gieng-troi}}. <strong>(2) Thước 42.9 cm (8 cung):</strong> Chuyên đo <strong>Phủ bì</strong> khối xây và nội thất Dương trạch như bệ bếp, bậc cầu thang, giường, tủ. <strong>(3) Thước 38.8 cm (10 cung):</strong> Chuyên đo <strong>Phủ bì</strong> bàn thờ, tủ thờ và hạng mục Âm phần.",
-          "Năm kích thước <strong>Thước Lỗ Ban thực dụng</strong> hay dùng nhất khi làm nhà và đóng nội thất tại Việt Nam (đều rơi vào cung đỏ Cát): <strong>(1) Cửa phòng ngủ 1 cánh (lọt lòng 52.2 cm):</strong> rộng <code>81 cm</code> × cao <code>212–214 cm</code>; <strong>(2) Cửa chính 2 cánh (lọt lòng 52.2 cm):</strong> rộng <code>126 cm</code>, <code>133 cm</code> hoặc <code>153 cm</code> × cao <code>212 cm</code>; <strong>(3) Cửa nhà vệ sinh (lọt lòng 52.2 cm):</strong> rộng <code>72–75 cm</code> (Thiên Tài · Đỏ) × cao <code>203–208 cm</code> (Tể Tướng · Đỏ) hoặc <code>209–215 cm</code> (Quý Nhân · Đỏ) — lưu ý không dùng <code>69 cm</code> đo lọt lòng vì <code>69 cm</code> chỉ đỏ trên thước 42.9 cm phủ bì, còn trên thước 52.2 cm lại rơi vào cung Đen (Thiên Tai); <strong>(4) Bàn thờ đứng (phủ bì chuẩn thước 38.8 cm — các số đẹp này đồng thời rơi vào cung Cát trên cả thước 42.9 cm):</strong> cao <code>127 cm</code>, rộng <code>107 / 127 / 153 cm</code>, sâu <code>61 / 69 cm</code>; <strong>(5) Tủ bếp dưới (phủ bì 42.9 cm):</strong> cao <code>81–86 cm</code>, sâu <code>60 cm</code>. Bạn có thể kiểm tra tức thì mọi số đo bằng công cụ <strong>Lỗ Ban</strong> trong app."
+          "Năm kích thước <strong>Thước Lỗ Ban thực dụng</strong> hay dùng nhất khi làm nhà và đóng nội thất tại Việt Nam (đều rơi vào cung đỏ Cát): <strong>(1) Cửa phòng ngủ 1 cánh (lọt lòng 52.2 cm):</strong> rộng <code>81 cm</code> × cao <code>212–214 cm</code>; <strong>(2) Cửa chính 2 cánh (lọt lòng 52.2 cm):</strong> rộng <code>126 cm</code>, <code>133 cm</code> hoặc <code>153 cm</code> × cao <code>212 cm</code>; <strong>(3) Cửa nhà vệ sinh (lọt lòng 52.2 cm):</strong> rộng <code>72–75 cm</code> (Thiên Tài · Đỏ) × cao <code>203–208 cm</code> (Tể Tướng · Đỏ) hoặc <code>209–215 cm</code> (Quý Nhân · Đỏ) — lưu ý không dùng <code>69 cm</code> đo lọt lòng vì <code>69 cm</code> chỉ đỏ trên thước 42.9 cm phủ bì, còn trên thước 52.2 cm lại rơi vào cung Đen (Thiên Tai); <strong>(4) Bàn thờ đứng (phủ bì chuẩn thước 38.8 cm — các số đẹp này đồng thời rơi vào cung Cát trên cả thước 42.9 cm):</strong> cao <code>127 cm</code>, rộng <code>107 / 127 / 153 cm</code>, sâu <code>61 / 69 cm</code>; <strong>(5) Tủ bếp dưới (phủ bì 42.9 cm):</strong> cao <code>81–86 cm</code>, sâu <code>60 cm</code>. Bạn có thể kiểm tra tức thì mọi số đo bằng công cụ <strong>Lỗ Ban</strong> trong app.",
+          "<strong>Ba lỗi thợ hay nhầm nhất khi triển khai thực địa:</strong> (1) Đo kích thước ô chờ xây thô trước khi trát vữa và gắn khuôn cửa (khi hoàn thiện bị hụt mất 6–10 cm lọt lòng, lệch hẳn cung!); (2) Trộn lẫn thước 52.2 cm với thước 42.9 cm tích hợp trên thước cuộn sắt phổ thông ngoài tiệm (chỉ có 2 hàng 42.9 và 38.8 cm — không có thước 52.2 cm!); (3) Hy sinh công năng nhân trắc học chỉ để lấy số đẹp (ví dụ làm mặt bếp cao 95 cm cho người thấp dễ mỏi vai, hoặc cửa đi quá hẹp khó khiêng nội thất). Hãy luôn ưu tiên công năng thoải mái và an toàn PCCC trước, rồi tinh chỉnh ±1–2 cm vào cung tốt."
         ],
         "citation": {
           "classic": "Ba thước theo quy ước đang dùng ở Việt Nam (38.8 cm là Đinh Lan xích).",
           "drive": "Tuyển tập số 9 · Bài 35 (tr. 166–168) & Bài 44 (tr. 210–214); Tuyển tập số 36 · Bài 47 & Bài 66.",
-          "revision": "Bổ sung 5 bộ kích thước Lỗ Ban tiêu chuẩn thực dụng nhất tại Việt Nam, đồng bộ với công cụ Thước Lỗ Ban."
+          "revision": "Bổ sung 5 bộ kích thước Lỗ Ban tiêu chuẩn thực dụng nhất tại Việt Nam và 3 lỗi đo thường gặp của thợ, đồng bộ với công cụ Thước Lỗ Ban."
         },
         "callout": "Nhớ quy tắc không bao giờ nhầm: Khoảng rỗng thông thủy (cửa đi, cửa sổ, ô thoáng) đo thước <strong>52.2 cm</strong>; khối đặc nội thất Dương trạch phủ bì (giường, tủ bếp, bậc thang) đo thước <strong>42.9 cm</strong>; riêng bàn thờ, tủ thờ và đồ thờ đo phủ bì theo thước <strong>38.8 cm</strong>.",
         "diagram": {
           "key": "lo-ban-lot-long-phu-bi",
           "after": 1
+        },
+        "table": {
+          "key": "lo-ban-kich-thuoc-vn",
+          "after": 3
         }
       },
       {
@@ -1174,6 +1197,10 @@
         "diagram": {
           "key": "quy-trinh-15-phut-xem-nha",
           "after": 1
+        },
+        "table": {
+          "key": "xem-nha-15-phut-bang",
+          "after": 2
         }
       }
     ]

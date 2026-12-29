@@ -1,4 +1,4 @@
-# Kham Dư v31.4 — Cấu hình Cache & Bảo mật chuẩn cho Cloudflare Pages & Netlify
+# Kham Dư v31.5 — Cấu hình Cache & Bảo mật chuẩn cho Cloudflare Pages & Netlify
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
