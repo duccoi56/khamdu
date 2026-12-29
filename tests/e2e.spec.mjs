@@ -1,11 +1,11 @@
-// Kham Dư v31.7 — Bộ kiểm thử E2E tự động (Playwright)
+// Kham Dư v32.0 — Bộ kiểm thử E2E tự động (Playwright)
 // Chạy cục bộ: npm run test:e2e
 import { test, expect } from "@playwright/test";
 
 const BASE = process.env.KD_BASE_URL || "http://localhost:4173";
 
-test.describe("Kham Dư v31.7 — Kiểm thử E2E đa thiết bị", () => {
-  test("1. Mở trang chủ, nạp đủ 9 mô-đun JS & không có lỗi console", async ({ page }) => {
+test.describe("Kham Dư v32.0 — Kiểm thử E2E đa thiết bị", () => {
+  test("1. Mở trang chủ, nạp đủ mô-đun JS & không có lỗi console", async ({ page }) => {
     const errors = [];
     page.on("pageerror", (err) => errors.push(String(err)));
     await page.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });
@@ -46,5 +46,35 @@ test.describe("Kham Dư v31.7 — Kiểm thử E2E đa thiết bị", () => {
     await page.waitForTimeout(300);
     const thumbCount = await page.locator('#ag-grid img[src^="./assets/thumbs/"]').count();
     expect(thumbCount).toBe(145);
+  });
+
+  test("6. Hồi quy App-Shell iOS & Công cụ Thực Địa Gói A (v32.0)", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });
+    await page.locator('.article-open-card[data-article-id="ch-18"]').first().click();
+    await page.waitForTimeout(300);
+    await page.evaluate(() => {
+      const sc = document.getElementById("app-scroll");
+      sc.scrollTop = Math.round((sc.scrollHeight - sc.clientHeight) * 0.65);
+    });
+    await page.waitForTimeout(400);
+    await page.locator("#nav-back-btn").click();
+    await page.waitForTimeout(300);
+    const shell = await page.evaluate(() => ({
+      winY: window.scrollY,
+      scTop: document.getElementById("app-scroll").scrollTop,
+      nbTop: Math.round(document.getElementById("ios-navbar").getBoundingClientRect().top),
+      tbBottom: Math.round(document.getElementById("ios-tabbar").getBoundingClientRect().bottom)
+    }));
+    expect(shell).toEqual({ winY: 0, scTop: 0, nbTop: 0, tbBottom: 844 });
+
+    await page.locator('.tab-btn[data-tab="tools"]').click();
+    await page.locator('.tool-seg-btn[data-sub="van9"]').click();
+    await page.locator("#van9-toggle-shift-btn").click();
+    await expect(page.locator("#van9-shift-panel")).toBeVisible();
+    await page.locator('.tool-seg-btn[data-sub="trachnhat"]').click();
+    await expect(page.locator(".tn-hour-pick")).toHaveCount(12);
+    await page.locator('.tool-seg-btn[data-sub="loban"]').click();
+    await expect(page.locator(".kd-tp-tape-svg")).toBeVisible();
   });
 });

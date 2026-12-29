@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <!-- Kham Dư v31.7 -->
+  <!-- Kham Dư v32.0 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -1616,13 +1616,13 @@
     }
   </style>
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=31.7" />
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=31.7" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=31.7" />
-  <link rel="apple-touch-startup-image" href="icons/splash-1170x2532.png?v=31.7" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
-  <link rel="apple-touch-startup-image" href="icons/splash-1179x2556.png?v=31.7" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" />
-  <link rel="apple-touch-startup-image" href="icons/splash-1290x2796.png?v=31.7" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" />
-  <link rel="stylesheet" href="./css/editorial-v31.css?v=31.7" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=32.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=32.0" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=32.0" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1170x2532.png?v=32.0" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1179x2556.png?v=32.0" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1290x2796.png?v=32.0" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="stylesheet" href="./css/editorial-v31.css?v=32.0" />
 </head>
 <body data-theme="light" data-font="sans">
 
@@ -2409,6 +2409,7 @@
   <script src="./data/plates-catalog.js"></script>
   <script src="./data/gallery-catalog.js"></script>
   <script src="./js/before-after.js"></script>
+  <script src="./js/tools-pro.js"></script>
   <script>
     // =========================================================================
     // 5. STATE MANAGEMENT (Persisted safely in localStorage with try/catch)
@@ -2506,6 +2507,19 @@
       fpScale: 0.92,
       fpImgRot: 0,            // -180..+180 deg rotation for skewed floorplan photo
       fpImgMirror: false,     // horizontal mirror flip for floorplan photo
+      activeHomeId: "",
+      fpToolMode: "center",
+      fpActivePinType: "door",
+      fpPoly: [],
+      fpPins: {},
+      tnHourIdx: -1,
+      fsShowShiftCompare: false,
+      fsCompareOldPeriod: 8,
+      lobanMode: "1d",
+      lobanHeightMm: 2150,
+      lobanDepthMm: 610,
+      lobanActiveDim: "w",
+      lobanSavedList: [],
       tnYear: 2026,
       tnMonth: 12,
       tnDay: 26,
@@ -2648,6 +2662,19 @@
           fpScale: state.fpScale,
           fpImgRot: Number(state.fpImgRot) || 0,
           fpImgMirror: !!state.fpImgMirror,
+          activeHomeId: state.activeHomeId || "",
+          fpToolMode: state.fpToolMode || "center",
+          fpActivePinType: state.fpActivePinType || "door",
+          fpPoly: Array.isArray(state.fpPoly) ? state.fpPoly : [],
+          fpPins: (state.fpPins && typeof state.fpPins === "object") ? state.fpPins : {},
+          tnHourIdx: Number.isInteger(state.tnHourIdx) ? state.tnHourIdx : -1,
+          fsShowShiftCompare: !!state.fsShowShiftCompare,
+          fsCompareOldPeriod: Number(state.fsCompareOldPeriod) || 8,
+          lobanMode: state.lobanMode || "1d",
+          lobanHeightMm: Number(state.lobanHeightMm) || 2150,
+          lobanDepthMm: Number(state.lobanDepthMm) || 610,
+          lobanActiveDim: state.lobanActiveDim || "w",
+          lobanSavedList: Array.isArray(state.lobanSavedList) ? state.lobanSavedList : [],
           tnYear: state.tnYear,
           tnMonth: state.tnMonth,
           tnDay: state.tnDay,
@@ -2656,6 +2683,22 @@
         }));
         if (window.KhamDuIDB && Array.isArray(state.homeProfiles)) window.KhamDuIDB.syncHomeProfiles(state.homeProfiles);
       } catch (e) {}
+    }
+
+    function getActiveFloorplanKey() {
+      return state.activeHomeId ? ("home:" + state.activeHomeId) : "current";
+    }
+    function getActiveLoBanMm() {
+      if (state.lobanMode === "1d") return Number(state.lobanMm) || 810;
+      if (state.lobanActiveDim === "h") return Number(state.lobanHeightMm) || 2150;
+      if (state.lobanActiveDim === "d" && state.lobanMode === "3d") return Number(state.lobanDepthMm) || 610;
+      return Number(state.lobanMm) || 810;
+    }
+    function setActiveLoBanMm(mm) {
+      const v = Math.max(10, Math.min(5000, Math.round(Number(mm) || 810)));
+      if (state.lobanMode !== "1d" && state.lobanActiveDim === "h") state.lobanHeightMm = v;
+      else if (state.lobanMode === "3d" && state.lobanActiveDim === "d") state.lobanDepthMm = v;
+      else state.lobanMm = v;
     }
 
     // =========================================================================
@@ -5272,7 +5315,7 @@
         `;
       } else if (sub === "loban") {
         // Tìm gợi ý kích thước đẹp gần nhất trong phạm vi ±60 mm (Cát đồng thời 52.2 & 42.9, ưu tiên cả 3 thước)
-        const baseMm = state.lobanMm;
+        const baseMm = getActiveLoBanMm();
         const nearAll3 = [];
         const nearDual = [];
         for (let d = 10; d <= 60; d += 10) {
@@ -5288,9 +5331,10 @@
         const currGoodCount = LOBAN_RULERS.filter(r => evalLoBan(baseMm, r).cung.good).length;
         const suggestList = nearAll3.length ? nearAll3 : nearDual;
         const suggestLabel = nearAll3.length ? "Đẹp cả 3 thước gần nhất:" : "Đẹp Thông Thủy + Dương Trạch gần nhất:";
+        const dimLbl = state.lobanMode !== "1d" ? (state.lobanActiveDim === "h" ? " (Cao)" : (state.lobanActiveDim === "d" && state.lobanMode === "3d" ? " (Sâu)" : " (Rộng)")) : "";
 
         const rulerCards = LOBAN_RULERS.map(r => {
-          const ev = evalLoBan(state.lobanMm, r);
+          const ev = evalLoBan(baseMm, r);
           const isGood = ev.cung.good;
           const pinPct = Math.max(1.5, Math.min(98.5, ev.pct));
           return `
@@ -5328,17 +5372,18 @@
 
         content = `
           <div class="space-y-3.5">
+            ${window.KhamDuToolsPro ? window.KhamDuToolsPro.renderLoBanProPanelHTML(state, LOBAN_RULERS, evalLoBan) : ""}
             <div class="ios-card p-4 space-y-3">
               <div class="flex items-center justify-between gap-2 flex-wrap">
-                <label for="loban-mm-input" class="text-[13.5px] font-semibold" style="color: var(--text-secondary);">Kích thước đo</label>
+                <label for="loban-mm-input" class="text-[13.5px] font-semibold" style="color: var(--text-secondary);">Kích thước đo${dimLbl}</label>
                 <div class="flex items-center gap-1.5">
                   <button type="button" class="loban-step w-8 h-8 rounded-lg text-[15px] font-bold flex items-center justify-center active:opacity-70" data-delta="-10" aria-label="Giảm 10 mm" style="background: var(--bg-subtle); color: var(--text-primary); border: 0.5px solid var(--border-hairline);">−</button>
-                  <input id="loban-mm-input" type="number" min="10" max="5000" value="${state.lobanMm}" class="w-20 px-2 py-1.5 rounded-lg text-[16px] font-bold text-center outline-none" style="background: var(--bg-subtle); color: var(--accent); border: 0.5px solid var(--border-hairline);" />
+                  <input id="loban-mm-input" type="number" min="10" max="5000" value="${baseMm}" class="w-20 px-2 py-1.5 rounded-lg text-[16px] font-bold text-center outline-none" style="background: var(--bg-subtle); color: var(--accent); border: 0.5px solid var(--border-hairline);" />
                   <button type="button" class="loban-step w-8 h-8 rounded-lg text-[15px] font-bold flex items-center justify-center active:opacity-70" data-delta="10" aria-label="Tăng 10 mm" style="background: var(--bg-subtle); color: var(--text-primary); border: 0.5px solid var(--border-hairline);">+</button>
-                  <span class="text-[12.5px] font-semibold whitespace-nowrap pl-0.5" style="color: var(--text-tertiary);">mm (${(state.lobanMm / 10).toFixed(1)} cm)</span>
+                  <span class="text-[12.5px] font-semibold whitespace-nowrap pl-0.5" style="color: var(--text-tertiary);">mm (${(baseMm / 10).toFixed(1)} cm)</span>
                 </div>
               </div>
-              <input id="loban-slider" type="range" min="100" max="2600" step="10" value="${Math.min(2600, state.lobanMm)}" class="ios-slider" aria-label="Kéo chọn kích thước mm" />
+              <input id="loban-slider" type="range" min="100" max="2600" step="10" value="${Math.min(2600, baseMm)}" class="ios-slider" aria-label="Kéo chọn kích thước mm" />
               <div class="flex flex-wrap gap-1.5 pt-0.5">
                 ${[
                   { label: "Cửa 81 cm", mm: 810 },
@@ -5347,13 +5392,13 @@
                   { label: "Bàn thờ 127 cm", mm: 1270 },
                   { label: "Bàn thờ 153 cm", mm: 1530 }
                 ].map(p => {
-                  const isAct = state.lobanMm === p.mm;
+                  const isAct = baseMm === p.mm;
                   return `<button type="button" class="loban-preset px-2.5 py-1 rounded-lg text-[12px] font-semibold transition-colors" data-mm="${p.mm}" style="background: ${isAct ? "var(--accent)" : "var(--bg-subtle)"}; color: ${isAct ? "#FFFFFF" : "var(--text-secondary)"}; border: 0.5px solid ${isAct ? "var(--accent)" : "var(--border-hairline)"};">${p.label}</button>`;
                 }).join("")}
               </div>
               ${currGoodCount === 3 ? `
                 <div class="text-[12px] font-semibold px-3 py-1.5 rounded-xl flex items-center gap-1.5" style="background: var(--accent-soft); color: var(--accent);">
-                  <span>✓</span> <span>Mốc ${state.lobanMm} mm (${(state.lobanMm / 10).toFixed(1)} cm) đang rơi vào CÁT trên cả 3 thước.</span>
+                  <span>✓</span> <span>Mốc ${baseMm} mm (${(baseMm / 10).toFixed(1)} cm) đang rơi vào CÁT trên cả 3 thước.</span>
                 </div>
               ` : (suggestList.length ? `
                 <div class="text-[12px] px-3 py-2 rounded-xl flex items-center flex-wrap gap-1.5" style="background: var(--bg-subtle); color: var(--text-secondary); border: 0.5px solid var(--border-hairline);">
@@ -5491,6 +5536,11 @@
                 <span>Xuất Báo cáo Khảo sát (PDF)</span>
               </button>
             </div>
+            <button type="button" id="van9-toggle-shift-btn" class="w-full py-2.5 px-3.5 rounded-xl text-[13px] font-semibold flex items-center justify-center gap-1.5 active:opacity-80 border" style="background: ${state.fsShowShiftCompare ? "var(--accent-solid)" : "var(--bg-subtle)"}; color: ${state.fsShowShiftCompare ? "#FFFFFF" : "var(--accent)"}; border-color: ${state.fsShowShiftCompare ? "var(--accent-solid)" : "var(--accent-mid)"};">
+              <i data-lucide="columns-2" class="w-4 h-4"></i>
+              <span>${state.fsShowShiftCompare ? "Ẩn So sánh Đổi Vận" : "So sánh Đổi Vận (Vận cũ ↔ Vận 9)"}</span>
+            </button>
+            ${window.KhamDuToolsPro ? window.KhamDuToolsPro.renderPeriodShiftCompareHTML(state, calcFlyingStarChart, LOSHU_PALACES, describeNow) : ""}
 
             <!-- Diagnosis Banner: Tọa-Hướng + Phân Kim + Cách Cục -->
             <div class="ios-card p-4 space-y-2.5">
@@ -5610,6 +5660,7 @@
                 ${selAnn ? `<div><strong>Lưu Niên ${state.fsAnnualYear} — Sao ${selAnn} (${STAR_INFO[selAnn].name}):</strong> ${STAR_INFO[selAnn].roleV9}. ${starNowInfo(selAnn).visit}</div>` : ""}
                 ${selMonth ? `<div><strong style="color:var(--gold);">Lưu Nguyệt ${SOLAR_MONTH_LABELS[state.fsMonth]} — Sao ${selMonth} (${STAR_INFO[selMonth].name}):</strong> ${starNowInfo(selMonth).visit}${selAnn === 5 || selAnn === 2 ? ` Cung này năm nay đang có sao ${selAnn} (${STAR_INFO[selAnn].name}) nên vẫn phải giữ yên, dù sao tháng tốt.` : ""}</div>` : ""}
               </div>
+              ${window.KhamDuToolsPro ? window.KhamDuToolsPro.renderMonthlyHeatmapHTML(state, chart, selPalace, getMonthlyCenterStar, flyLoShu, STAR_INFO, SOLAR_MONTH_LABELS) : ""}
               <button type="button" id="open-combo81-btn" class="w-full py-2.5 px-3.5 rounded-xl text-[13px] font-semibold flex items-center justify-center gap-1.5 active:opacity-80 border" style="background: var(--bg-subtle); border-color: var(--border); color: var(--accent);">
                 <i data-lucide="book-open" class="w-4 h-4"></i>
                 <span>Tra cứu trọn bộ 81 Tổ hợp Song Tinh (1–1 → 9–9)</span>
@@ -5718,10 +5769,10 @@
 
             <!-- Interactive Canvas Stage -->
             <div class="ios-card p-3 space-y-2.5">
-              <div class="flex items-center justify-between gap-2 px-1">
-                <span class="text-[12px] font-medium" style="color: var(--text-secondary);">Chạm &amp; kéo <strong>tâm tròn đỏ (Thái Cực)</strong> trên sơ đồ để đặt đúng tâm nhà</span>
-                <button type="button" id="fp-reset-center-btn" class="text-[12px] font-semibold shrink-0" style="color: var(--accent);">Về giữa</button>
-              </div>
+              ${window.KhamDuToolsPro
+                ? window.KhamDuToolsPro.renderFloorPlanProControlsHTML(state, ((state.homeProfiles || []).find(p => p.id === state.activeHomeId) || {}).name || "")
+                : `<div class="flex items-center justify-between gap-2 px-1"><span class="text-[12px] font-medium" style="color: var(--text-secondary);">Chạm &amp; kéo <strong>tâm tròn đỏ (Thái Cực)</strong> trên sơ đồ để đặt đúng tâm nhà</span><button type="button" id="fp-reset-center-btn" class="text-[12px] font-semibold shrink-0" style="color: var(--accent);">Về giữa</button></div>`
+              }
               <div class="relative rounded-2xl overflow-hidden border" style="border-color: var(--border-hairline); background: #F8F7F4;">
                 <canvas id="fp-canvas" class="w-full block select-none" style="touch-action: none; aspect-ratio: 4 / 3; cursor: crosshair;"></canvas>
               </div>
@@ -5744,6 +5795,7 @@
                 </button>
               </div>
             </div>
+            ${window.KhamDuToolsPro ? window.KhamDuToolsPro.renderFloorPlanProAnalysisHTML(state, chart, qm, getMountainByDeg) : ""}
 
             <!-- Compass Alignment & Fine-Tune Controls -->
             <div class="ios-card p-4 space-y-3.5">
@@ -5942,6 +5994,7 @@
                   </div>
                 </div>
               ` : ""}
+              ${window.KhamDuToolsPro ? window.KhamDuToolsPro.renderTrachNhatFinderHTML(window._tnNextDays || null, purposeLabels[purpose], selInfo) : ""}
             </div>
 
             <!-- Interactive Month Grid -->
@@ -5980,6 +6033,7 @@
             ${(() => {
               const selLun = window.KhamDuLunar ? window.KhamDuLunar.solarToLunar(selInfo.d, tnM, tnY) : null;
               const selLunTxt = selLun ? window.KhamDuLunar.formatLunarFull(selLun) : "";
+              const tnHours = window.KhamDuToolsPro ? window.KhamDuToolsPro.evalTrachNhatHours(selInfo, sitMt, state.quaiYear || 1993, TN_STEMS, TN_BRANCHES, MT_TO_BRANCH) : [];
               return `
             <div class="ios-card p-4 space-y-2.5">
               <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -6009,6 +6063,7 @@
                 revision: "12 Trực chấm theo từng việc: Cát là Trực quyển 11 ghi nên, Dùng được là Trực thuộc nhóm tốt ở quyển 4. Mãn với động thổ thì quyển 4 kỵ (Thổ Ôn) còn quyển 10 cho sửa nhà, app theo bên thận trọng. Năm phạm tọa theo Hiệp Kỷ quyển 34 ('Thái Tuế khả tọa bất khả hướng, Tam Sát khả hướng bất khả tọa') và quyển 3 (nơi Tuế Phá không được hưng tạo, dời chỗ). Quy 24 Sơn về 12 Chi theo Song Sơn, quyển 2. Mức chặn hay chỉ cảnh báo là quy ước của app. Tính Can Chi Ngày từ số ngày Julian (JDN), Tháng Tiết Khí từ kinh độ Mặt Trời và Âm lịch Việt Nam (UTC+7) theo thuật toán thiên văn Hồ Ngọc Đức — 100% offline."
               }, "tool-trachnhat")}
             </div>
+            ${window.KhamDuToolsPro ? window.KhamDuToolsPro.renderTrachNhatHoursAndICSHTML(selInfo, tnHours, state.tnHourIdx) : ""}
 
             <!-- Offline Solar <-> Lunar Quick Converter -->
             <details class="ios-card p-4" id="lunar-conv-card">
@@ -6158,7 +6213,7 @@
             <h1 class="text-[31px] font-bold tracking-tight leading-tight">Công cụ</h1>
             ${(() => {
               const profiles = Array.isArray(state.homeProfiles) ? state.homeProfiles : [];
-              const matchedHome = profiles.find(p => Number(p.deg) === Number(state.fsDeg) && Number(p.period) === Number(state.fsPeriod));
+              const matchedHome = profiles.find(p => state.activeHomeId && p.id === state.activeHomeId) || profiles.find(p => Number(p.deg) === Number(state.fsDeg) && Number(p.period) === Number(state.fsPeriod));
               if (!profiles.length) return "";
               return `
                 <select id="quick-load-home-select" class="px-3 py-1.5 rounded-full font-medium border outline-none shrink-0 truncate" style="background: var(--bg-subtle); border-color: var(--border-hairline); color: var(--text-primary); max-width: min(260px, 56vw); text-overflow: ellipsis;" aria-label="Đổi nhanh Hồ sơ Nhà">
@@ -7230,7 +7285,7 @@
                 ${state.confirmResetStep ? "Chạm thêm 1 lần nữa để xác nhận xóa toàn bộ" : "Đặt lại dữ liệu ứng dụng"}
               </button>
             </div>
-            <p class="text-center text-[11.5px] pt-1" style="color: var(--text-tertiary);">Kham Dư v31.7 · Kiểm định toàn diện (${ARTICLES.length} Chương · ${Object.values(CHAPTER_QUIZZES).reduce((s, q) => s + q.length, 0)} Quiz · ${Object.keys(GLOSSARY).length} Thuật ngữ · 47 Flashcards) · 100% Offline</p>
+            <p class="text-center text-[11.5px] pt-1" style="color: var(--text-tertiary);">Kham Dư v32.0 · Kiểm định toàn diện (${ARTICLES.length} Chương · ${Object.values(CHAPTER_QUIZZES).reduce((s, q) => s + q.length, 0)} Quiz · ${Object.keys(GLOSSARY).length} Thuật ngữ · 47 Flashcards) · 100% Offline</p>
           </div>
         `;
       }
@@ -7385,6 +7440,7 @@
           if (!id) return;
           const hp = (state.homeProfiles || []).find(p => p.id === id);
           if (!hp) return;
+          state.activeHomeId = hp.id;
           state.fsPeriod = hp.period || 9;
           state.fsDeg = Number(hp.deg || 0);
           state.quaiYear = hp.ownerYear || 1993;
@@ -7392,6 +7448,43 @@
           state.quaiDay = hp.ownerDay || 15;
           state.quaiGender = hp.ownerGender || "male";
           state.ckHouseType = hp.houseType || "nha-pho";
+          window._tnNextDays = null;
+          if (window.KhamDuIDB && window.KhamDuIDB.isAvailable()) {
+            const fpKey = getActiveFloorplanKey();
+            window.KhamDuIDB.loadFloorplan(fpKey).then((rec) => {
+              if (state.activeHomeId !== hp.id) return;
+              if (rec && rec.dataUrl) {
+                const m = rec.meta || {};
+                window._fpCustomDataUrl = rec.dataUrl;
+                window._fpCustomName = m.name || "";
+                if (Array.isArray(m.poly)) state.fpPoly = m.poly;
+                if (m.pins && typeof m.pins === "object") state.fpPins = m.pins;
+                if (Number.isFinite(m.centerX)) state.fpCenterX = m.centerX;
+                if (Number.isFinite(m.centerY)) state.fpCenterY = m.centerY;
+                if (Number.isFinite(m.northOffset)) state.fpNorthOffset = m.northOffset;
+                if (Number.isFinite(m.imgRot)) state.fpImgRot = m.imgRot;
+                if (typeof m.imgMirror === "boolean") state.fpImgMirror = m.imgMirror;
+                if (Number.isFinite(m.scale)) state.fpScale = m.scale;
+                const img = new Image();
+                img.onload = () => {
+                  window._fpCustomImg = img;
+                  state.fpSample = "custom";
+                  saveState();
+                  if (state.tab === "tools" && state.toolSubTab === "floorplan") render();
+                };
+                img.src = rec.dataUrl;
+              } else {
+                window._fpCustomImg = null;
+                window._fpCustomDataUrl = null;
+                window._fpCustomName = "";
+                state.fpPoly = [];
+                state.fpPins = {};
+                if (state.fpSample === "custom") state.fpSample = "apartment";
+                saveState();
+                if (state.tab === "tools" && state.toolSubTab === "floorplan") render();
+              }
+            }).catch(() => {});
+          }
           saveState();
           render();
           showToast(`Đã nạp hồ sơ: ${hp.name}`, "home");
@@ -7462,34 +7555,101 @@
         });
       });
 
-      // Thước Lỗ Ban inputs
+      // Thước Lỗ Ban inputs (1D/2D/3D + Tape Ruler + Saved List)
       const lbInput = document.getElementById("loban-mm-input");
       const lbSlider = document.getElementById("loban-slider");
       if (lbInput) {
         lbInput.addEventListener("change", (e) => {
-          state.lobanMm = Math.max(10, Math.min(5000, parseInt(e.target.value, 10) || 810));
+          setActiveLoBanMm(parseInt(e.target.value, 10) || 810);
           saveState(); render();
         });
       }
       if (lbSlider) {
         lbSlider.addEventListener("input", (e) => {
-          state.lobanMm = parseInt(e.target.value, 10);
+          setActiveLoBanMm(parseInt(e.target.value, 10));
           saveState(); render();
         });
       }
       document.querySelectorAll(".loban-preset").forEach(btn => {
         btn.addEventListener("click", () => {
-          state.lobanMm = parseInt(btn.dataset.mm, 10);
+          setActiveLoBanMm(parseInt(btn.dataset.mm, 10));
           saveState(); render();
         });
       });
       document.querySelectorAll(".loban-step").forEach(btn => {
         btn.addEventListener("click", () => {
           const delta = parseInt(btn.dataset.delta, 10) || 0;
-          state.lobanMm = Math.max(10, Math.min(5000, state.lobanMm + delta));
+          setActiveLoBanMm(getActiveLoBanMm() + delta);
           saveState(); render();
         });
       });
+      if (window.KhamDuToolsPro && document.getElementById("loban-pro-panel")) {
+        window.KhamDuToolsPro.bindLoBanProEvents({
+          onMode: (m) => {
+            state.lobanMode = m || "1d";
+            if (state.lobanMode === "1d") state.lobanActiveDim = "w";
+            else if (state.lobanMode === "2d" && state.lobanActiveDim === "d") state.lobanActiveDim = "w";
+            saveState(); render();
+          },
+          onActiveDim: (dim) => { state.lobanActiveDim = dim || "w"; saveState(); render(); },
+          onOptimize: (dim, mm) => {
+            if (dim === "h") state.lobanHeightMm = mm;
+            else if (dim === "d") state.lobanDepthMm = mm;
+            else state.lobanMm = mm;
+            saveState(); render();
+            showToast(`Đã tối ưu về ${mm} mm (${(mm / 10).toFixed(1)} cm)`, "ruler");
+          },
+          onComboPreset: ({ mode, w, d, h }) => {
+            state.lobanMode = mode || "2d";
+            state.lobanMm = w;
+            state.lobanDepthMm = d;
+            state.lobanHeightMm = h;
+            state.lobanActiveDim = "w";
+            saveState(); render();
+          },
+          onTapeCommit: (mm) => { setActiveLoBanMm(mm); saveState(); render(); },
+          onSave: (label) => {
+            const list = Array.isArray(state.lobanSavedList) ? state.lobanSavedList : [];
+            const mode = state.lobanMode || "1d";
+            const item = {
+              id: "lb-" + Date.now(),
+              label: label || `Mốc ${list.length + 1}`,
+              mode,
+              w: Number(state.lobanMm) || 810,
+              d: Number(state.lobanDepthMm) || 610,
+              h: Number(state.lobanHeightMm) || 2150
+            };
+            state.lobanSavedList = [item, ...list].slice(0, 24);
+            saveState(); render();
+            showToast(`Đã lưu: ${item.label}`, "check-circle-2");
+          },
+          onLoadSaved: (sid) => {
+            const it = (state.lobanSavedList || []).find(x => x.id === sid);
+            if (!it) return;
+            state.lobanMode = it.mode || "1d";
+            state.lobanMm = Number(it.w) || 810;
+            state.lobanDepthMm = Number(it.d) || 610;
+            state.lobanHeightMm = Number(it.h) || 2150;
+            state.lobanActiveDim = "w";
+            saveState(); render();
+            showToast(`Đã nạp: ${it.label}`, "ruler");
+          },
+          onDeleteSaved: (sid) => {
+            state.lobanSavedList = (state.lobanSavedList || []).filter(x => x.id !== sid);
+            saveState(); render();
+          },
+          onCopyList: () => {
+            const lines = (state.lobanSavedList || []).map((it, i) => {
+              const txt = it.mode === "3d" ? `${it.w}×${it.d}×${it.h} mm` : (it.mode === "2d" ? `${it.w}×${it.h} mm` : `${it.w} mm`);
+              return `${i + 1}. ${it.label}: ${txt}`;
+            });
+            const body = "Danh sách kích thước Lỗ Ban (Kham Dư):\n" + lines.join("\n");
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(body).then(() => showToast("Đã sao chép danh sách gửi thợ", "copy")).catch(() => showToast("Không thể sao chép tự động", "alert-circle"));
+            }
+          }
+        });
+      }
 
       // Flying Star 24-Mountain controls
       const fsPeriod = document.getElementById("fs-period-select");
@@ -7602,6 +7762,33 @@
           render();
         });
       });
+      const v9ShiftBtn = document.getElementById("van9-toggle-shift-btn");
+      if (v9ShiftBtn) {
+        v9ShiftBtn.addEventListener("click", () => {
+          state.fsShowShiftCompare = !state.fsShowShiftCompare;
+          saveState(); render();
+        });
+      }
+      const v9OldSel = document.getElementById("van9-old-period-select");
+      if (v9OldSel) {
+        v9OldSel.addEventListener("change", (e) => {
+          state.fsCompareOldPeriod = parseInt(e.target.value, 10) || 8;
+          saveState(); render();
+        });
+      }
+      document.querySelectorAll(".van9-heat-month-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.fsMonth = parseInt(btn.dataset.m, 10) || 0;
+          saveState(); render();
+        });
+      });
+      const v9EnAnn = document.getElementById("van9-enable-annual-btn");
+      if (v9EnAnn) {
+        v9EnAnn.addEventListener("click", () => {
+          state.fsAnnualYear = 2026;
+          saveState(); render();
+        });
+      }
 
       // 3-Type Checklist controls
       document.querySelectorAll(".ck-type-btn").forEach(btn => {
@@ -7941,7 +8128,7 @@
       function buildBackupJSON() {
         return JSON.stringify({
           app: "Kham Du - Phong Thuy Chinh Tong",
-          version: "31.7",
+          version: "32.0",
           exportedAt: new Date().toISOString(),
           data: state
         }, null, 2);
@@ -8040,19 +8227,69 @@
       document.querySelectorAll(".tn-purpose-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           state.tnPurpose = btn.dataset.p;
+          window._tnNextDays = null;
           saveState(); render();
         });
       });
       const tnM = document.getElementById("tn-month-select");
-      if (tnM) tnM.addEventListener("change", () => { state.tnMonth = Number(tnM.value); state.tnDay = 1; saveState(); render(); });
+      if (tnM) tnM.addEventListener("change", () => { state.tnMonth = Number(tnM.value); state.tnDay = 1; state.tnHourIdx = -1; window._tnNextDays = null; saveState(); render(); });
       const tnY = document.getElementById("tn-year-select");
-      if (tnY) tnY.addEventListener("change", () => { state.tnYear = Number(tnY.value); state.tnDay = 1; saveState(); render(); });
+      if (tnY) tnY.addEventListener("change", () => { state.tnYear = Number(tnY.value); state.tnDay = 1; state.tnHourIdx = -1; window._tnNextDays = null; saveState(); render(); });
       document.querySelectorAll(".tn-day-pick").forEach(btn => {
         btn.addEventListener("click", () => {
           state.tnDay = Number(btn.dataset.day);
+          state.tnHourIdx = -1;
           saveState(); render();
         });
       });
+      const tnFindBtn = document.getElementById("tn-find-next-btn");
+      if (tnFindBtn && window.KhamDuToolsPro) {
+        tnFindBtn.addEventListener("click", () => {
+          const ch = calcFlyingStarChart(state.fsPeriod, state.fsDeg, state.fsAnnualYear, state.fsMode, 0);
+          window._tnNextDays = window.KhamDuToolsPro.findNextGoodDays(
+            state.tnYear || 2026, state.tnMonth || 12, state.tnDay || 1,
+            ch.sitting.name, state.quaiYear || 1993, state.tnPurpose || "nhap-trach",
+            evalTrachNhatDay, 5
+          );
+          render();
+        });
+      }
+      document.querySelectorAll(".tn-jump-date-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.tnYear = Number(btn.dataset.y);
+          state.tnMonth = Number(btn.dataset.m);
+          state.tnDay = Number(btn.dataset.d);
+          state.tnHourIdx = -1;
+          saveState(); render();
+          showToast(`Đã chuyển đến ngày ${String(state.tnDay).padStart(2,"0")}/${String(state.tnMonth).padStart(2,"0")}/${state.tnYear}`, "calendar-clock");
+        });
+      });
+      document.querySelectorAll(".tn-hour-pick").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.tnHourIdx = parseInt(btn.dataset.hidx, 10);
+          saveState(); render();
+        });
+      });
+      const tnIcsBtn = document.getElementById("tn-export-ics-btn");
+      if (tnIcsBtn && window.KhamDuToolsPro) {
+        tnIcsBtn.addEventListener("click", () => {
+          const ch = calcFlyingStarChart(state.fsPeriod, state.fsDeg, state.fsAnnualYear, state.fsMode, 0);
+          const sitMt = ch.sitting.name;
+          const pKey = state.tnPurpose || "nhap-trach";
+          const pLabels = { "nhap-trach": "Nhập trạch / Về nhà mới", "dong-tho": "Động thổ / Sửa chữa", "khai-truong": "Khai trương / Bàn giao" };
+          const dInfo = evalTrachNhatDay(state.tnYear || 2026, state.tnMonth || 12, state.tnDay || 1, sitMt, state.quaiYear || 1993, pKey);
+          const hrs = window.KhamDuToolsPro.evalTrachNhatHours(dInfo, sitMt, state.quaiYear || 1993, TN_STEMS, TN_BRANCHES, MT_TO_BRANCH);
+          let hIdx = state.tnHourIdx;
+          if (!Number.isInteger(hIdx) || hIdx < 0 || hIdx > 11) {
+            const bDay = hrs.find(h => h.status === "best" && h.isDaytime) || hrs.find(h => h.status === "best");
+            hIdx = bDay ? bDay.idx : 5;
+          }
+          const selLun = window.KhamDuLunar ? window.KhamDuLunar.solarToLunar(dInfo.d, dInfo.m, dInfo.y) : null;
+          const lunTxt = selLun ? window.KhamDuLunar.formatLunarFull(selLun) : "";
+          window.KhamDuToolsPro.downloadTrachNhatICS(dInfo, hrs[hIdx], lunTxt, pLabels[pKey], sitMt, state.quaiYear || 1993);
+          showToast("Đã xuất tệp Lịch (.ics)", "calendar-clock");
+        });
+      }
       const lcToLunar = document.getElementById("lc-to-lunar-btn");
       const lcToSolar = document.getElementById("lc-to-solar-btn");
       const lcRes = document.getElementById("lc-result");
@@ -8970,6 +9207,7 @@
         drawSampleBlueprint(ctx, w, h, state.fpSample || "apartment");
       }
       ctx.restore();
+      if (window.KhamDuToolsPro) window.KhamDuToolsPro.drawFloorPlanPolygon(ctx, w, h, state.fpPoly || [], state.fpToolMode === "poly");
 
       // 2. Compute Feng Shui geometry
       const cx = (state.fpCenterX ?? 0.5) * w;
@@ -9197,6 +9435,9 @@
       ctx.fillText("N", nx, ny + 0.5);
 
       ctx.restore();
+      if (window.KhamDuToolsPro) {
+        window.KhamDuToolsPro.drawFloorPlanPins(ctx, w, h, state.fpPins || {}, { x: state.fpCenterX ?? 0.5, y: state.fpCenterY ?? 0.5 });
+      }
 
       // 4. Draggable Center Point (Thái Cực Điểm) always crisp at full opacity
       ctx.beginPath();
@@ -9208,37 +9449,118 @@
       ctx.stroke();
     }
 
+    function syncFloorplanMetaIDB() {
+      if (!window.KhamDuIDB || !window._fpCustomDataUrl) return;
+      window.KhamDuIDB.saveFloorplan(getActiveFloorplanKey(), window._fpCustomDataUrl, {
+        name: window._fpCustomName || "",
+        poly: Array.isArray(state.fpPoly) ? state.fpPoly : [],
+        pins: (state.fpPins && typeof state.fpPins === "object") ? state.fpPins : {},
+        centerX: state.fpCenterX,
+        centerY: state.fpCenterY,
+        northOffset: state.fpNorthOffset,
+        imgRot: Number(state.fpImgRot) || 0,
+        imgMirror: !!state.fpImgMirror,
+        scale: state.fpScale
+      });
+    }
+
     function bindFloorPlanEvents() {
       const canvas = document.getElementById("fp-canvas");
       if (!canvas) return;
       drawFloorPlanCanvas();
 
+      const refreshAnalysisCard = () => {
+        if (!window.KhamDuToolsPro) return;
+        const card = document.getElementById("fp-pro-analysis-card");
+        if (!card) return;
+        const c = calcFlyingStarChart(state.fsPeriod, state.fsDeg, state.fsAnnualYear, state.fsMode, state.fsMonth);
+        const q = calcQuaiMenh(state.quaiYear, state.quaiGender, state.quaiMonth, state.quaiDay);
+        card.outerHTML = window.KhamDuToolsPro.renderFloorPlanProAnalysisHTML(state, c, q, getMountainByDeg);
+      };
+
       let dragging = false;
-      const moveCenter = (clientX, clientY) => {
+      const getNormPt = (clientX, clientY) => {
         const rect = canvas.getBoundingClientRect();
-        const nx = (clientX - rect.left) / rect.width;
-        const ny = (clientY - rect.top) / rect.height;
-        state.fpCenterX = Math.max(0.12, Math.min(0.88, nx));
-        state.fpCenterY = Math.max(0.12, Math.min(0.88, ny));
-        drawFloorPlanCanvas();
+        return {
+          x: Math.max(0.03, Math.min(0.97, (clientX - rect.left) / rect.width)),
+          y: Math.max(0.03, Math.min(0.97, (clientY - rect.top) / rect.height))
+        };
+      };
+      const applyDrag = (clientX, clientY) => {
+        const pt = getNormPt(clientX, clientY);
+        if (state.fpToolMode === "pin") {
+          if (!state.fpPins || typeof state.fpPins !== "object") state.fpPins = {};
+          state.fpPins[state.fpActivePinType || "door"] = { x: Math.max(0.04, Math.min(0.96, pt.x)), y: Math.max(0.04, Math.min(0.96, pt.y)) };
+          drawFloorPlanCanvas();
+        } else {
+          state.fpCenterX = Math.max(0.12, Math.min(0.88, pt.x));
+          state.fpCenterY = Math.max(0.12, Math.min(0.88, pt.y));
+          drawFloorPlanCanvas();
+        }
       };
 
       canvas.addEventListener("pointerdown", (e) => {
+        if (state.fpToolMode === "poly") {
+          const pt = getNormPt(e.clientX, e.clientY);
+          const poly = Array.isArray(state.fpPoly) ? [...state.fpPoly] : [];
+          if (poly.length >= 12) { showToast("Tối đa 12 đỉnh khung nhà", "alert-circle"); return; }
+          poly.push(pt);
+          state.fpPoly = poly;
+          saveState(); syncFloorplanMetaIDB(); render();
+          return;
+        }
         dragging = true;
         if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
-        moveCenter(e.clientX, e.clientY);
+        applyDrag(e.clientX, e.clientY);
       });
       canvas.addEventListener("pointermove", (e) => {
         if (!dragging) return;
-        moveCenter(e.clientX, e.clientY);
+        applyDrag(e.clientX, e.clientY);
       });
       const endDrag = () => {
         if (!dragging) return;
         dragging = false;
-        saveState();
+        saveState(); syncFloorplanMetaIDB();
+        if (state.fpToolMode === "pin") render();
+        else refreshAnalysisCard();
       };
       canvas.addEventListener("pointerup", endDrag);
       canvas.addEventListener("pointercancel", endDrag);
+
+      if (window.KhamDuToolsPro) {
+        window.KhamDuToolsPro.bindFloorPlanProEvents({
+          onMode: (m) => { state.fpToolMode = m || "center"; saveState(); render(); },
+          onPinType: (k) => { state.fpActivePinType = k || "door"; saveState(); render(); },
+          onPolyCalc: () => {
+            const poly = Array.isArray(state.fpPoly) ? state.fpPoly : [];
+            const cen = window.KhamDuToolsPro.computePolygonCentroid(poly);
+            if (!cen) return;
+            state.fpCenterX = cen.cx;
+            state.fpCenterY = cen.cy;
+            const miss = window.KhamDuToolsPro.analyzeMissingCorners(poly, { x: cen.cx, y: cen.cy }, state.fpNorthOffset, 4 / 3);
+            saveState(); syncFloorplanMetaIDB(); render();
+            showToast(miss && !miss.isRegular ? `Đã đặt Tâm · Phát hiện ${miss.missing.length} cung khuyết` : "Đã tự động đặt Tâm Thái Cực", "sparkles");
+          },
+          onPolyUndo: () => {
+            if (!Array.isArray(state.fpPoly) || !state.fpPoly.length) return;
+            state.fpPoly = state.fpPoly.slice(0, -1);
+            saveState(); syncFloorplanMetaIDB(); render();
+          },
+          onPolyClear: () => {
+            state.fpPoly = [];
+            saveState(); syncFloorplanMetaIDB(); render();
+          },
+          onPinDeleteOne: () => {
+            if (!state.fpPins) return;
+            delete state.fpPins[state.fpActivePinType || "door"];
+            saveState(); syncFloorplanMetaIDB(); render();
+          },
+          onPinClearAll: () => {
+            state.fpPins = {};
+            saveState(); syncFloorplanMetaIDB(); render();
+          }
+        });
+      }
 
       const uploadInp = document.getElementById("fp-upload-input");
       if (uploadInp) {
@@ -9247,18 +9569,25 @@
           if (!file) return;
           const reader = new FileReader();
           reader.onload = () => {
+            const dataUrl = String(reader.result || "");
             const img = new Image();
             img.onload = () => {
               window._fpCustomImg = img;
+              window._fpCustomDataUrl = dataUrl;
+              window._fpCustomName = file.name || "";
               state.fpSample = "custom";
               state.fpCenterX = 0.5;
               state.fpCenterY = 0.5;
               saveState();
               render();
-              if (window.KhamDuIDB) window.KhamDuIDB.saveFloorplan("current", String(reader.result || ""), { name: file.name || "" });
-              showToast("Đã tải & lưu offline ảnh mặt bằng — kéo tâm đỏ để căn Thái Cực", "image");
+              if (window.KhamDuIDB) window.KhamDuIDB.saveFloorplan(getActiveFloorplanKey(), dataUrl, {
+                name: window._fpCustomName, poly: state.fpPoly || [], pins: state.fpPins || {},
+                centerX: 0.5, centerY: 0.5, northOffset: state.fpNorthOffset,
+                imgRot: Number(state.fpImgRot) || 0, imgMirror: !!state.fpImgMirror, scale: state.fpScale
+              });
+              showToast("Đã tải & lưu offline ảnh mặt bằng — kéo tâm đỏ hoặc vẽ khung nhà", "image");
             };
-            img.src = String(reader.result || "");
+            img.src = dataUrl;
           };
           reader.readAsDataURL(file);
         });
@@ -9267,10 +9596,13 @@
       document.querySelectorAll(".fp-sample-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           window._fpCustomImg = null;
-          if (window.KhamDuIDB) window.KhamDuIDB.clearFloorplan("current");
+          window._fpCustomDataUrl = null;
+          if (window.KhamDuIDB) window.KhamDuIDB.clearFloorplan(getActiveFloorplanKey());
           state.fpSample = btn.dataset.sample;
           state.fpCenterX = 0.5;
           state.fpCenterY = 0.5;
+          state.fpPoly = [];
+          state.fpPins = {};
           saveState();
           render();
         });
@@ -9399,7 +9731,8 @@
       if (expPng) {
         expPng.addEventListener("click", () => {
           try {
-            const url = canvas.toDataURL("image/png");
+            const outCanvas = (typeof buildAnnotatedFloorplanCanvas === "function" && buildAnnotatedFloorplanCanvas()) || canvas;
+            const url = outCanvas.toDataURL("image/png");
             const a = document.createElement("a");
             a.href = url;
             a.download = `kham-du-mat-bang-van${state.fsPeriod}-${Math.round(state.fsDeg)}deg.png`;
@@ -12359,7 +12692,7 @@ function closeDiagramLightbox() {
         </div>
 
         <div class="pt-2 border-t text-[11px] flex items-center justify-between" style="border-color: var(--border-hairline); color: var(--text-tertiary);">
-          <span>Nguồn quy ước: Kham Dư v31.7 (70% Loan Đầu · 20% Huyền Không · 10% Bát Trạch)</span>
+          <span>Nguồn quy ước: Kham Dư v32.0 (70% Loan Đầu · 20% Huyền Không · 10% Bát Trạch)</span>
           <span>100% Offline · Không dùng vật phẩm mê tín</span>
         </div>
       `;
@@ -12446,7 +12779,7 @@ function closeDiagramLightbox() {
       const todayStr = new Date().toLocaleDateString("vi-VN");
       const issues = (sum.activeIssues || []);
       const lines = [
-        `KHAM DƯ v31.7 · TÓM TẮT KHẢO SÁT NHÀ Ở`,
+        `KHAM DƯ v32.0 · TÓM TẮT KHẢO SÁT NHÀ Ở`,
         `Nhà: ${auditWiz.name} (${todayStr})`,
         `Vận ${auditWiz.period} · Hướng ${auditWiz.deg}° (${sum.chart.sitting.name} Tọa – ${sum.chart.facing.name} Hướng)`,
         `Tổng điểm: ${sum.total}/100 (${sum.grade.label})`,
@@ -12899,10 +13232,15 @@ function closeDiagramLightbox() {
     });
 
 
-    // v29.0: Khôi phục ảnh mặt bằng đã lưu từ IndexedDB khi mở lại ứng dụng
+    // v29.0 + v32.0: Khôi phục ảnh mặt bằng & metadata đã lưu từ IndexedDB theo hồ sơ nhà
     if (window.KhamDuIDB && window.KhamDuIDB.isAvailable()) {
-      window.KhamDuIDB.loadFloorplan("current").then((rec) => {
+      window.KhamDuIDB.loadFloorplan(getActiveFloorplanKey()).then((rec) => {
         if (rec && rec.dataUrl) {
+          const m = rec.meta || {};
+          window._fpCustomDataUrl = rec.dataUrl;
+          window._fpCustomName = m.name || "";
+          if (Array.isArray(m.poly) && m.poly.length) state.fpPoly = m.poly;
+          if (m.pins && typeof m.pins === "object" && Object.keys(m.pins).length) state.fpPins = m.pins;
           const img = new Image();
           img.onload = () => {
             window._fpCustomImg = img;
@@ -13005,12 +13343,19 @@ function closeDiagramLightbox() {
       const src = document.getElementById("fp-canvas");
       if (!src || !src.width || !src.height) return null;
       const chart = calcFlyingStarChart(state.fsPeriod, state.fsDeg, state.fsAnnualYear, state.fsMode, state.fsMonth);
+      const qm = calcQuaiMenh(state.quaiYear, state.quaiGender, state.quaiMonth, state.quaiDay);
+      const center = { x: state.fpCenterX ?? 0.5, y: state.fpCenterY ?? 0.5 };
+      const tp = window.KhamDuToolsPro;
+      const missingInfo = (tp && Array.isArray(state.fpPoly) && state.fpPoly.length >= 3) ? tp.analyzeMissingCorners(state.fpPoly, center, state.fpNorthOffset, 4 / 3) : null;
+      const pinEvals = (tp && state.fpPins) ? tp.FP_PIN_ORDER.map(k => state.fpPins[k] ? tp.evaluateFloorPlanPin(k, state.fpPins[k], center, state.fpNorthOffset, state.fpScale, chart, qm, getMountainByDeg, 4 / 3) : null).filter(Boolean) : [];
+      const extraLines = tp ? tp.getFloorPlanExportLines(pinEvals, missingInfo) : [];
+      const extraH = extraLines.length ? (extraLines.length * 22 + 30) : 0;
       const pad = 28;
       const headH = 68;
       const footH = 40;
       const out = document.createElement("canvas");
       out.width = src.width + pad * 2;
-      out.height = src.height + headH + footH + pad;
+      out.height = src.height + headH + extraH + footH + pad;
       const ctx = out.getContext("2d");
       ctx.fillStyle = "#F6F3EC";
       ctx.fillRect(0, 0, out.width, out.height);
@@ -13018,7 +13363,7 @@ function closeDiagramLightbox() {
       // Editorial Header
       ctx.fillStyle = "#0F6A56";
       ctx.font = "bold 20px Georgia, serif";
-      ctx.fillText(`KHAM DƯ v31.7 · Tọa ${chart.sitting.name} Hướng ${chart.facing.name} (${chart.deg.toFixed(1)}°) · Vận ${chart.period}`, pad, 34);
+      ctx.fillText(`KHAM DƯ v32.0 · Tọa ${chart.sitting.name} Hướng ${chart.facing.name} (${chart.deg.toFixed(1)}°) · Vận ${chart.period}`, pad, 34);
       ctx.fillStyle = "#5C564C";
       ctx.font = "600 14px -apple-system, BlinkMacSystemFont, sans-serif";
       const modeLbl = state.fpOverlay === "la-kinh" ? "La Kinh 24 Sơn" : state.fpOverlay === "bat-trach" ? "Bát Trạch" : "Cửu Cung Huyền Không";
@@ -13030,10 +13375,15 @@ function closeDiagramLightbox() {
       ctx.lineWidth = 2;
       ctx.strokeRect(pad, headH, src.width, src.height);
 
+      let footY = headH + src.height + 12;
+      if (tp && extraH) {
+        footY += tp.drawFloorPlanExportFooter(ctx, out.width, footY, pinEvals, missingInfo);
+      }
+
       // Footer
       ctx.fillStyle = "#7A7368";
       ctx.font = "500 12px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText("70% Loan Đầu · 20% Huyền Không · 10% Bát Trạch — Kham Dư 100% Offline", pad, headH + src.height + 26);
+      ctx.fillText("70% Loan Đầu · 20% Huyền Không · 10% Bát Trạch — Kham Dư 100% Offline", pad, footY + 18);
       return out;
     }
 
@@ -13073,7 +13423,7 @@ function closeDiagramLightbox() {
       const knownFc = Array.isArray(state.flashKnown) ? state.flashKnown.length : 0;
 
       const lines = [
-        `# Sổ tay Cá nhân · Kham Dư v31.7`,
+        `# Sổ tay Cá nhân · Kham Dư v32.0`,
         ``,
         `- **Ngày xuất:** ${todayStr}`,
         `- **Tiến độ đọc:** ${doneCh}/${ARTICLES.length} chương`,
@@ -13116,13 +13466,13 @@ function closeDiagramLightbox() {
         lines.push(`_(Chưa tô sáng trích dẫn nào)_`);
       }
       lines.push(`---`);
-      lines.push(`_Xuất từ ứng dụng Kham Dư v31.7 · 100% Offline_`);
+      lines.push(`_Xuất từ ứng dụng Kham Dư v32.0 · 100% Offline_`);
       return lines.join("\n");
     }
 
     function encodeSyncCode() {
       const payload = {
-        v: "31.7",
+        v: "32.0",
         ts: Date.now(),
         readDone: state.readDone || [],
         bookmarks: state.bookmarks || [],

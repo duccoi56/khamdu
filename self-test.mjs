@@ -58,6 +58,7 @@ const MODULE_FILES = [
   "data/plates-catalog.js",
   "data/gallery-catalog.js",
   "js/before-after.js",
+  "js/tools-pro.js",
 ];
 const moduleContents = MODULE_FILES.map(f => fs.readFileSync(path.join(__dirname, f), "utf8"));
 const fullText = html + "\n" + moduleContents.join("\n");
@@ -642,6 +643,78 @@ check("19. Kiểm định v31.7: App-Shell (#app-shell / #app-scroll) chống bu
   const cssTxt = fs.readFileSync(path.join(__dirname, "css/editorial-v31.css"), "utf8");
   assert(cssTxt.includes("#app-shell {") && cssTxt.includes("#app-scroll {") && cssTxt.includes("overflow: visible !important;"), "editorial-v31.css thiếu CSS App-Shell hoặc @media print override");
   return "App-Shell fixed · #app-scroll · gỡ syncVV/translate3d · resetAppScroll OK";
+});
+
+// 20. Kiểm định Gói A (v32.0): Mặt Bằng đa giác/ghim, Trạch Nhật 12 Giờ + .ics, Đổi Vận 8↔9 & Lỗ Ban 2D/3D
+check("20. Kiểm định Gói A (v32.0): Mặt Bằng đa giác/ghim, Trạch Nhật 12 Giờ + .ics, Đổi Vận 8↔9 & Lỗ Ban 2D/3D", () => {
+  const tpPath = path.join(__dirname, "js/tools-pro.js");
+  assert(fs.existsSync(tpPath), "Thiếu tệp js/tools-pro.js");
+  assert(html.includes("./js/tools-pro.js"), "index.html thiếu thẻ nạp ./js/tools-pro.js");
+  assert(sw.includes("./js/tools-pro.js"), "sw.js CORE_ASSETS thiếu ./js/tools-pro.js");
+  const htmlSizeKb = Math.round(Buffer.byteLength(html, "utf8") / 1024);
+  assert(htmlSizeKb < 860, `index.html vượt ngưỡng 860 KB (${htmlSizeKb} KB)`);
+
+  const engStart = mainJs.indexOf("const QUAI_INFO =");
+  const engEnd = mainJs.indexOf("const NON_SUPERSTITION_MYTHS =", engStart);
+  const tnStart = mainJs.indexOf("const TN_STEMS =");
+  const tnEnd = mainJs.indexOf("function renderCasesView()", tnStart);
+  const sb = {};
+  vm.createContext(sb);
+  vm.runInContext(
+    fs.readFileSync(path.join(__dirname, "js/sanitize.js"), "utf8") + "\n" +
+    fs.readFileSync(tpPath, "utf8") + "\n" +
+    mainJs.slice(engStart, engEnd) + "\n" +
+    mainJs.slice(tnStart, tnEnd) + "\n" +
+    "this.TP = KhamDuToolsPro; this.calcFlyingStarChart = calcFlyingStarChart; this.calcQuaiMenh = calcQuaiMenh; this.evalTrachNhatDay = evalTrachNhatDay; this.evalLoBan = evalLoBan; this.LOBAN_RULERS = LOBAN_RULERS; this.TN_STEMS = TN_STEMS; this.TN_BRANCHES = TN_BRANCHES; this.MT_TO_BRANCH = MT_TO_BRANCH; this.getMountainByDeg = getMountainByDeg;",
+    sb
+  );
+  const TP = sb.TP;
+  assert(TP, "Không nạp được KhamDuToolsPro trong Node VM");
+
+  // 20a. L-shape polygon centroid & missing corner detection
+  const lPoly = [
+    { x: 0.2, y: 0.2 }, { x: 0.8, y: 0.2 }, { x: 0.8, y: 0.5 },
+    { x: 0.5, y: 0.5 }, { x: 0.5, y: 0.8 }, { x: 0.2, y: 0.8 }
+  ];
+  const cen = TP.computePolygonCentroid(lPoly);
+  assert(cen && cen.cx < 0.48 && cen.cy < 0.48, `Tâm L-shape lệch: ${JSON.stringify(cen)}`);
+  const miss = TP.analyzeMissingCorners(lPoly, { x: 0.5, y: 0.5 }, 0, 4 / 3);
+  assert(miss && !miss.isRegular && miss.missing.length >= 1, "Không phát hiện cung khuyết cho nhà chữ L");
+
+  // 20b. Evaluate all 5 pin types including Trung Cung (gua=5) & outer sector
+  const chart = sb.calcFlyingStarChart(9, 180, 2026, "ha-quai", 0);
+  const qm = sb.calcQuaiMenh(1993, "male", 6, 15);
+  const center = { x: 0.5, y: 0.5 };
+  for (const k of ["door", "kitchen", "altar", "bed", "wc"]) {
+    const evC = TP.evaluateFloorPlanPin(k, { x: 0.5, y: 0.5 }, center, 0, 0.92, chart, qm, sb.getMountainByDeg, 4 / 3);
+    assert(evC && evC.gua === 5 && evC.badge && evC.summary, `Ghim ${k} tại Trung Cung lỗi`);
+    const evO = TP.evaluateFloorPlanPin(k, { x: 0.5, y: 0.8 }, center, 0, 0.92, chart, qm, sb.getMountainByDeg, 4 / 3);
+    assert(evO && evO.gua !== 5 && evO.dir === "Nam", `Ghim ${k} phía Nam lỗi: ${evO && evO.dir}`);
+  }
+
+  // 20c. 12 Canh Giờ on Giáp Tý day (Tọa Tý, 1990)
+  const hrs = TP.evalTrachNhatHours({ canChi: "Giáp Tý" }, "Tý", 1990, sb.TN_STEMS, sb.TN_BRANCHES, sb.MT_TO_BRANCH);
+  assert(hrs.length === 12 && hrs[0].canChi === "Giáp Tý", "Giờ đầu ngày Giáp Tý phải là Giáp Tý");
+  const hdIdx = hrs.filter(h => h.isHoangDao).map(h => h.idx).join(",");
+  assert(hdIdx === "0,1,3,6,8,9", `6 giờ Hoàng Đạo ngày Tý sai: ${hdIdx}`);
+  assert(hrs[6].xungToa === true && hrs[6].status === "bad", "Giờ Ngọ phải phạm Xung Tọa Tý");
+
+  // 20d. Cross-month finder & RFC 5545 .ics
+  const found = TP.findNextGoodDays(2026, 12, 1, "Tý", 1993, "nhap-trach", sb.evalTrachNhatDay, 3);
+  assert(found && (found.good.length >= 1 || found.ok.length >= 1), "findNextGoodDays không tìm được ngày");
+  const sampleDay = (found.good[0] || found.ok[0]);
+  const ics = TP.buildTrachNhatICS(sampleDay, hrs[5], "Mùng 1 tháng 11", "Nhập trạch", "Tý", 1993);
+  assert(ics.includes("BEGIN:VCALENDAR") && ics.includes("BEGIN:VEVENT") && ics.includes("VALARM") && ics.includes("END:VCALENDAR"), ".ics thiếu khối chuẩn RFC 5545");
+
+  // 20e. Period Shift 8 <-> 9 & Lo Ban SVG tape
+  const shift = TP.comparePeriodShift(8, 180, "ha-quai", sb.calcFlyingStarChart);
+  assert(shift.oldChart.period === 8 && shift.newChart.period === 9 && shift.headline && shift.detail, "comparePeriodShift lỗi");
+  const tape = TP.renderLoBanTapeSVG(810, sb.LOBAN_RULERS, sb.evalLoBan);
+  assert(tape.startsWith("<svg"), "renderLoBanTapeSVG không trả về thẻ <svg");
+  const opt = TP.findNearestGoodLoBan(830, sb.evalLoBan, sb.LOBAN_RULERS, 0);
+  assert(opt && opt.best.length >= 1, "findNearestGoodLoBan không gợi ý được mốc");
+
+  return `index.html ${htmlSizeKb} KiB · L-shape/5 ghim · 12 giờ Hoàng Đạo & .ics · Đổi Vận 8↔9 · Tape Lỗ Ban OK`;
 });
 
 console.log(`\n=== KẾT QUẢ: ${passed}/${passed + failed} ĐẠT${failed ? ` · ${failed} LỖI` : " · SẴN SÀNG PHÁT HÀNH"} ===`);

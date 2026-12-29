@@ -1,5 +1,5 @@
-// Kham Dư v31.7 — Service Worker 2 tầng cache độc lập (Shell + 145 Tranh bất biến)
-const SHELL_CACHE = 'kham-du-v31-7-offline';
+// Kham Dư v32.0 — Service Worker 2 tầng cache độc lập (Shell + 145 Tranh bất biến)
+const SHELL_CACHE = 'kham-du-v32-0-offline';
 const MEDIA_CACHE = 'kham-du-plates-v4';
 
 // Tầng 1: Core Shell gọn nhẹ (bỏ icon-1024.png ~91 KB khỏi precache)
@@ -14,6 +14,7 @@ const CORE_ASSETS = [
   './js/a11y-enhancer.js',
   './js/ui-v31.js',
   './js/before-after.js',
+  './js/tools-pro.js',
   './css/editorial-v31.css',
   './data/glossary.js',
   './data/articles.js',
@@ -240,8 +241,10 @@ self.addEventListener('fetch', (e) => {
 
   e.respondWith(
     caches.open(targetCacheName).then((cache) =>
-      cache.match(e.request).then((cached) => {
+      cache.match(e.request).then(async (cached) => {
         if (cached) return cached;
+        const noQuery = await cache.match(e.request, { ignoreSearch: true });
+        if (noQuery) return noQuery;
         return fetch(e.request)
           .then((res) => {
             if (res && res.ok) {
