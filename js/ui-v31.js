@@ -1,4 +1,4 @@
-// Kham Dư v32.0 — Command Palette Hợp Nhất (⌘K / Ctrl+K / /), Hover Preview Thuật ngữ & Edge-Fade (100% Offline)
+// Kham Dư v33.0 — Command Palette Hợp Nhất (⌘K / Ctrl+K / /), Hover Preview Thuật ngữ & Edge-Fade (100% Offline)
 (function (global) {
   "use strict";
 

@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <!-- Kham Dư v32.0 -->
+  <!-- Kham Dư v33.0 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -508,99 +508,7 @@
     }
 
   </style>
-  <script id="offline-lucide">
-    /* 100% Offline Inline Lucide SVG Renderer (Zero CDN) */
-    window.lucide = (function() {
-      const ICONS = {
-
-      "alert-circle": `<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>`,
-      "arrow-left-circle": `<circle cx="12" cy="12" r="10"/><path d="M16 12H8"/><path d="m12 8-4 4 4 4"/>`,
-      "arrow-right": `<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>`,
-      "arrow-right-circle": `<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="m12 16 4-4-4-4"/>`,
-      "book-a": `<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="m8 13 4-7 4 7"/><path d="M9.1 11h5.7"/>`,
-      "book-open": `<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>`,
-      "bookmark": `<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>`,
-      "calendar-clock": `<path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/>`,
-      "check": `<path d="M20 6 9 17l-5-5"/>`,
-      "check-circle-2": `<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>`,
-      "chevron-down": `<path d="m6 9 6 6 6-6"/>`,
-      "chevron-left": `<path d="m15 18-6-6 6-6"/>`,
-      "chevron-right": `<path d="m9 18 6-6-6-6"/>`,
-      "chevron-up": `<path d="m18 15-6-6-6 6"/>`,
-      "compass": `<path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/>`,
-      "copy": `<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>`,
-      "dot": `<circle cx="12.1" cy="12.1" r="1.5"/>`,
-      "download": `<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>`,
-      "file-down": `<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>`,
-      "file-text": `<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>`,
-      "home": `<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>`,
-      "image": `<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>`,
-      "image-plus": `<path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/>`,
-      "layers": `<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>`,
-      "map": `<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/>`,
-      "notebook-pen": `<path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/>`,
-      "plus": `<path d="M5 12h14"/><path d="M12 5v14"/>`,
-      "printer": `<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>`,
-      "quote": `<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>`,
-      "rotate-ccw": `<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>`,
-      "ruler": `<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/>`,
-      "scale": `<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>`,
-      "search": `<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>`,
-      "sparkles": `<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>`,
-      "trash-2": `<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>`,
-      "pause": `<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>`,
-      "award": `<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/>`,
-      "columns-2": `<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/>`,
-      "eye": `<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>`,
-      "images": `<path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/>`,
-      "list": `<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>`,
-      "maximize-2": `<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/>`,
-      "play": `<polygon points="6 3 20 12 6 21 6 3"/>`,
-      "share-2": `<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>`,
-      "smartphone": `<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>`,
-      "square": `<rect width="18" height="18" x="3" y="3" rx="2"/>`,
-      "volume-2": `<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>`,
-      "x": `<path d="M18 6 6 18"/><path d="m6 6 12 12"/>`
-      };
-      function createIcons(options) {
-        const roots = (options && Array.isArray(options.nodes) && options.nodes.length)
-          ? options.nodes
-          : [document];
-        roots.forEach(root => {
-          if (!root) return;
-          const targets = [];
-          if (root.nodeType === 1 && root.hasAttribute && root.hasAttribute("data-lucide")) {
-            targets.push(root);
-          }
-          if (root.querySelectorAll) {
-            root.querySelectorAll("[data-lucide]").forEach(el => targets.push(el));
-          }
-          targets.forEach(el => {
-            const name = el.getAttribute("data-lucide");
-            const inner = ICONS[name];
-            if (!inner) return;
-            const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-            svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-            svg.setAttribute("viewBox", "0 0 24 24");
-            svg.setAttribute("fill", "none");
-            svg.setAttribute("stroke", "currentColor");
-            svg.setAttribute("stroke-width", "1.5");
-            svg.setAttribute("stroke-linecap", "round");
-            svg.setAttribute("stroke-linejoin", "round");
-            svg.setAttribute("aria-hidden", "true");
-            for (let i = 0; i < el.attributes.length; i++) {
-              const attr = el.attributes[i];
-              if (attr.name === "data-lucide") continue;
-              svg.setAttribute(attr.name, attr.value);
-            }
-            svg.innerHTML = inner;
-            if (el.parentNode) el.parentNode.replaceChild(svg, el);
-          });
-        });
-      }
-      return { createIcons };
-    })();
-  </script>
+  <script src="./js/icons-offline.js"></script>
   <style>
     :root {
       /* Kham Dư Editorial Design System — Giấy Dó ấm · Ngọc Bích trầm · Chu Sa · Vàng Đồng */
@@ -1616,13 +1524,13 @@
     }
   </style>
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=32.0" />
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=32.0" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=32.0" />
-  <link rel="apple-touch-startup-image" href="icons/splash-1170x2532.png?v=32.0" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
-  <link rel="apple-touch-startup-image" href="icons/splash-1179x2556.png?v=32.0" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" />
-  <link rel="apple-touch-startup-image" href="icons/splash-1290x2796.png?v=32.0" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" />
-  <link rel="stylesheet" href="./css/editorial-v31.css?v=32.0" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=33.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=33.0" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=33.0" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1170x2532.png?v=33.0" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1179x2556.png?v=33.0" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="icons/splash-1290x2796.png?v=33.0" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="stylesheet" href="./css/editorial-v31.css?v=33.0" />
 </head>
 <body data-theme="light" data-font="sans">
 
@@ -2406,16 +2314,21 @@
   <script src="./data/study-data.js"></script>
   <script src="./data/cases-and-compare.js"></script>
   <script src="./data/star-combos.js"></script>
+  <script src="./js/fengshui-engine.js"></script>
   <script src="./data/plates-catalog.js"></script>
   <script src="./data/gallery-catalog.js"></script>
+  <script src="./js/diagrams-svg.js"></script>
   <script src="./js/before-after.js"></script>
   <script src="./js/tools-pro.js"></script>
+  <script src="./js/qr-offline.js"></script>
+  <script src="./js/home-dossier.js"></script>
   <script>
     // =========================================================================
     // 5. STATE MANAGEMENT (Persisted safely in localStorage with try/catch)
     // =========================================================================
     const _esc = (val) => (window.KhamDuSanitize ? window.KhamDuSanitize.escHtml(val) : String(val == null ? "" : val).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"));
     let lastScrollY = 0;
+    const _listScrollMem = { read: 0, tools: 0, glossary: 0, plan: 0, saved: 0 };
     function getAppScroller() {
       return document.getElementById("app-scroll") || document.scrollingElement || document.documentElement;
     }
@@ -2734,305 +2647,52 @@
 
     // Build collapsible 3-layer citation component (hidden by default unless showAllCites is true)
     // Bảng trong bài học lấy số liệu từ chính công cụ, nên không thể lệch với Tinh Bàn và Trạch Nhật.
-    const LESSON_TABLES = {
-      "v9-24-son": () => {
-        const cell = (deg) => {
-          const c = calcFlyingStarChart(9, deg, 0, "ha-quai", 0);
-          const front = c.pattern === "Song Tinh Hội Hướng";
-          const flags = [];
-          if (c.specials.some(x => x.includes("Hợp Thập"))) flags.push("Hợp Thập");
-          if (c.phanNgam.sit || c.phanNgam.fac) flags.push("Phản Ngâm");
-          if (c.phucNgam.sit || c.phucNgam.fac) flags.push("Phục Ngâm");
-          return `<div class="font-bold whitespace-nowrap">${c.facing.name} ${deg}°</div><div class="font-semibold whitespace-nowrap" style="color: ${front ? "var(--accent)" : "var(--gold)"};">${front ? "Hội Hướng" : "Hội Tọa"}</div>${flags.map(f => `<div class="text-[11px] whitespace-nowrap" style="color: var(--text-tertiary);">${f}</div>`).join("")}`;
-        };
-        const dirs = [["Bắc", 0], ["Đông Bắc", 45], ["Đông", 90], ["Đông Nam", 135], ["Nam", 180], ["Tây Nam", 225], ["Tây", 270], ["Tây Bắc", 315]];
-        return {
-          caption: "Nhà Vận 9 lập Hạ Quái: 24 sơn hướng",
-          head: ["Hướng", "Địa Nguyên", "Thiên Nguyên", "Nhân Nguyên"],
-          rows: dirs.map(([n, d]) => [`<strong>${n}</strong>`, cell((d + 345) % 360), cell(d), cell(d + 15)]),
-          note: "Hội Hướng: hai sao 9 ở phía trước nhà. Hội Tọa: hai sao 9 ở phía sau. Số độ là tâm sơn, dùng được khi lệch không quá 3°."
-        };
-      },
-      "12-truc": () => {
-        const color = { nen: "var(--accent)", duoc: "var(--text-primary)", can: "var(--gold)", ky: "var(--danger)" };
-        return {
-          caption: "12 Trực theo từng việc",
-          head: ["Trực", "Dọn về ở", "Động thổ", "Khai trương"],
-          rows: TN_TRUC.map(t => [`<strong>${t.name}</strong>`, ...t.use.map(u => `<span class="font-semibold whitespace-nowrap" style="color: ${color[u]};">${TN_USE_LABELS[u]}</span>`)]),
-          note: "Nên và Kỵ: sách ghi rõ cho việc đó. Được: sách không nêu, nhưng Trực thuộc nhóm tốt. Cân nhắc: sách không nêu, Trực thuộc nhóm nên tránh. Riêng Mãn với động thổ, quyển 4 kỵ (Thổ Ôn) còn quyển 10 cho sửa nhà; app theo bên thận trọng."
-        };
-      },
-      "hinh-sat-do-thi": () => ({
-        caption: "Bảng tra nhanh 7 Hình sát đô thị & cách hóa giải Lớp 1",
-        head: ["Hình sát", "Tác động thực tế", "Giải pháp ưu tiên (Lớp 1)"],
-        rows: [
-          ["<strong>Lộ Xung Sát</strong>", "Đèn pha, bụi, ồn & cảm giác xe lao thẳng", "Lùi sảnh đệm, bồn cây dày, cổng lệch trục"],
-          ["<strong>Phản Cung Sát</strong>", "Nằm lưng ngoài khúc cua, dễ va chạm/ồn", "Tường cong đệm, hàng tre xanh dày nhiều lớp"],
-          ["<strong>Thiên Trảm Sát</strong>", "Khe hở giữa 2 cao ốc tạo gió rít mạnh", "Kính cách âm dày, lam chắn gió, cây ban công"],
-          ["<strong>Cắt Cước Sát</strong>", "Xe lớn/nước xiết áp sát chân tường", "Nâng bậc thềm, rào cách ồn, lùi khoảng đệm"],
-          ["<strong>Quang Sát</strong>", "Chói nắng phản xạ từ kính, LED nhấp nháy", "Rèm 2 lớp (voan tán sáng + vải cản quang)"],
-          ["<strong>Thanh Sát</strong>", "Tiếng ồn giao thông/công trình kéo dài", "Gioăng cao su kín khít, cửa kính 2 lớp"],
-          ["<strong>Thám Đầu Sát</strong>", "Mái/khối nhà đối diện chắn sáng & tầm nhìn", "Mở giếng trời, tăng sáng ấm nội thất"]
-        ],
-        note: "Lưu ý: Nắng chiều hướng Tây là bất lợi vi khí hậu (nhiệt), xử lý bằng lam gỗ, gạch bông gió và phim cách nhiệt — không xếp vào hình sát trấn yểm."
-      }),
-      "bat-trach-du-nien": () => ({
-        caption: "Phân nhóm Đông / Tây Tứ Trạch & 8 sao Du Niên",
-        head: ["Nhóm / Sao", "Ý nghĩa cốt lõi", "Gợi ý bố trí công năng"],
-        rows: [
-          ["<strong>Đông Tứ</strong>", "Khảm (1) · Ly (9) · Chấn (3) · Tốn (4)", "Phối hợp khi Quái Mệnh thuộc Đông Tứ"],
-          ["<strong>Tây Tứ</strong>", "Càn (6) · Khôn (2) · Cấn (8) · Đoài (7)", "Phối hợp khi Quái Mệnh thuộc Tây Tứ"],
-          ["<span style='color:var(--accent);font-weight:700;'>Sinh Khí (Cát)</span>", "Năng lượng sinh trưởng, thăng tiến", "Cửa chính, phòng khách, bàn làm việc"],
-          ["<span style='color:var(--accent);font-weight:700;'>Thiên Y (Cát)</span>", "Sức khỏe, hồi phục, quý nhân", "Phòng ngủ chính, phòng người lớn tuổi"],
-          ["<span style='color:var(--accent);font-weight:700;'>Diên Niên (Cát)</span>", "Ổn định, hòa khí gia đạo", "Phòng khách, phòng vợ chồng, phòng ăn"],
-          ["<span style='color:var(--accent);font-weight:700;'>Phục Vị (Cát)</span>", "Bình an, tập trung, học tập", "Bàn học, phòng thiền/đọc sách, bàn thờ"],
-          ["<span style='color:var(--danger);font-weight:700;'>4 Cung Hung</span>", "Tuyệt Mệnh · Ngũ Quỷ · Lục Sát · Họa Hại", "WC, kho chứa, cầu thang phụ, tọa bếp"]
-        ],
-        note: "Trạch quái của ngôi nhà tính theo TỌA (lưng nhà), không tính theo Hướng cửa. Bát Trạch chỉ là lớp tham khảo cá nhân (20%), luôn ưu tiên Loan Đầu (70%) trước."
-      }),
-      "tam-tang-tai-vi": () => ({
-        caption: "Phân biệt nhanh Cửa chính · Phòng khách · Minh Tài Vị vs Ám Tài Vị",
-        head: ["Vị trí", "Cách xác định", "Nguyên tắc giữ vượng"],
-        rows: [
-          ["<strong>Huyền Quan</strong>", "Sảnh đệm sau cửa chính vào nhà", "Đủ sáng, tủ giày gọn, chắn tầm nhìn thẳng"],
-          ["<strong>Nội Minh Đường</strong>", "Khoảng thoáng giữa phòng khách", "Rộng sạch, không chắn luồng đi lại trung tâm"],
-          ["<strong>Minh Tài Vị</strong>", "Góc chéo 45° từ cửa chính (Loan Đầu)", "Tựa tường đặc, đèn ấm, cây lá tròn xanh"],
-          ["<strong>Ám Tài Vị</strong>", "Cung sao 9 hoặc 1 trên Tinh Bàn (Lý Khí)", "Giữ gọn sáng, kích hoạt động nhẹ nếu hợp cục"]
-        ],
-        note: "Với căn hộ open-plan không có tường ở góc 45°, hãy dùng tủ kệ thấp tạo điểm tựa giả và ưu tiên chăm sóc Ám Tài Vị theo Tinh Bàn."
-      }),
-      "noi-that-loi-sua": () => ({
-        caption: "Bảng tra lỗi nội thất phổ biến & cách sửa chi phí thấp (0 đồng → nhẹ)",
-        head: ["Hạng mục", "Lỗi thường gặp", "Cách sửa ưu tiên"],
-        rows: [
-          ["<strong>Bếp nấu</strong><div class='text-[10.5px] font-bold' style='color:var(--danger);'>Ưu tiên cao</div>", "Sát chậu rửa / đối diện cửa WC", "Chừa đệm ≥60cm; tay co đóng cửa WC"],
-          ["<strong>Bếp nấu</strong><div class='text-[10.5px] font-bold' style='color:var(--gold);'>Trung bình</div>", "Gió lùa trực diện / thiếu hút mùi", "Vách kính lửng, hút mùi thoát ngoài"],
-          ["<strong>Giường ngủ</strong><div class='text-[10.5px] font-bold' style='color:var(--danger);'>Ưu tiên cao</div>", "Dầm ngang đè trực tiếp trên giường", "Dịch né dầm hoặc đóng trần phẳng"],
-          ["<strong>Giường ngủ</strong><div class='text-[10.5px] font-bold' style='color:var(--gold);'>Trung bình</div>", "Tựa cửa sổ hoặc vách hộp WC", "Dịch tựa tường đặc; bọc cách ẩm"],
-          ["<strong>Gương soi</strong><div class='text-[10.5px] font-bold' style='color:var(--gold);'>Trung bình</div>", "Chiếu thẳng giường / đối cửa chính", "Xoay sang hông hoặc trong cánh tủ"],
-          ["<strong>Bàn làm việc</strong><div class='text-[10.5px] font-bold' style='color:var(--accent);'>Nhẹ</div>", "Quay lưng ra cửa phòng / lối đi", "Xoay góc chéo thấy cửa, tựa tường"],
-          ["<strong>Hồ cá</strong><div class='text-[10.5px] font-bold' style='color:var(--danger);'>Ưu tiên cao</div>", "Đặt trong phòng ngủ / cạnh bếp", "Dời ra phòng khách (cung Thủy Vận 9)"]
-        ],
-        note: "Ưu tiên giải pháp công năng, ánh sáng, thông gió và an toàn trước khi nghĩ tới vật phẩm trang trí."
-      }),
-      "lo-ban-kich-thuoc-vn": () => {
-        const fmt = (mm, rIdx) => {
-          const ev = evalLoBan(mm, LOBAN_RULERS[rIdx]);
-          const col = ev.cung.good ? "var(--accent)" : "var(--danger)";
-          return `<span class="font-bold whitespace-nowrap">${mm} mm</span> <span class="text-[11px] font-semibold" style="color:${col};">(${ev.cung.name})</span>`;
-        };
-        return {
-          caption: "Kích thước phổ biến tại Việt Nam (đối chiếu trực tiếp công cụ Lỗ Ban)",
-          head: ["Hạng mục", "Hệ thước", "Rộng chuẩn", "Cao / Sâu chuẩn"],
-          rows: [
-            ["<strong>Cửa phòng ngủ 1 cánh</strong>", "52.2 cm (Lọt lòng)", fmt(810, 0), fmt(2140, 0)],
-            ["<strong>Cửa chính 2 cánh</strong>", "52.2 cm (Lọt lòng)", `${fmt(1260, 0)} / ${fmt(1530, 0)}`, fmt(2120, 0)],
-            ["<strong>Cửa nhà vệ sinh</strong>", "52.2 cm (Lọt lòng)", fmt(720, 0), fmt(2080, 0)],
-            ["<strong>Tủ bếp dưới</strong>", "42.9 cm (Phủ bì)", fmt(600, 1) + " sâu", fmt(860, 1)],
-            ["<strong>Bàn thờ đứng</strong>", "38.8 cm (Phủ bì)", fmt(1270, 2), `${fmt(1270, 2)} cao · ${fmt(610, 2)} sâu`]
-          ],
-          note: "Mọi cung xanh/đỏ đều được tính tự động từ hàm evalLoBan() trong app. Lưu ý cửa WC không lấy lọt lòng 690 mm vì rơi vào cung xấu trên thước 52.2 cm."
-        };
-      },
-      "xem-nha-15-phut-bang": () => ({
-        caption: "Bảng sàng lọc 15 phút khi đi xem mua / thuê nhà",
-        head: ["Nhóm", "Dấu hiệu kiểm tra", "Quyết định nhanh"],
-        rows: [
-          ["<span style='color:var(--danger);font-weight:700;'>Đèn Đỏ (1–3)</span>", "Ngoại sát nặng · tối bí kín · ngập/ồn gắt", "Bỏ qua ngay"],
-          ["<span style='color:var(--danger);font-weight:700;'>Đèn Đỏ (4–5)</span>", "Thấm dột/nứt kết cấu · khuyết góc > 1/3", "Bỏ qua ngay"],
-          ["<span style='color:var(--danger);font-weight:700;'>Đèn Đỏ (6)</span>", "1 thang thoát nạn, chuồng cọp bịt kín", "Loại vì an toàn tính mạng"],
-          ["<span style='color:var(--danger);font-weight:700;'>Đèn Đỏ (7)</span>", "Chưa có sổ / tranh chấp / vướng quy hoạch", "Tuyệt đối không đặt cọc"],
-          ["<span style='color:var(--gold);font-weight:700;'>Đèn Vàng</span>", "Không hợp tuổi, xuyên đường, nắng Tây nhẹ", "Thương lượng giá & sửa được"]
-        ],
-        note: "Dành 15 phút chấm điểm trong công cụ Khảo sát Loan Đầu trước khi xuống cọc — xem nhà ở 2 khung giờ (sáng và chiều muộn) nếu có thể."
-      })
-    };
-    const MODULE_SEALS = {
-      "Học phần I": "形",
-      "Học phần II": "宅",
-      "Học phần III": "氣",
-      "Học phần IV": "尺",
-      "Học phần V": "居"
-    };
+    // (LESSON_TABLES, renderLessonDiagram*, renderLessonTable đã tách sang js/diagrams-svg.js)
 
-
-
-    function renderFeatureHeroPlate(key) {
-      const p = FEATURE_HERO_PLATES[key];
-      if (!p) return "";
-      const safeCap = p.caption.replace(/"/g, '&quot;');
-      const safeBadge = p.badge.replace(/"/g, '&quot;');
-      return `
-        <figure class="chapter-hero-plate diag-zoomable" data-feature-plate="${key}" data-diag-title="${safeBadge}" data-diag-badge="Tranh kiến trúc · High-Res" data-diag-caption="${safeCap}" style="margin: 2px 0 4px;">
-          <div class="chapter-hero-img-wrap">
-            <img src="${p.src}" alt="${safeCap}" loading="eager" decoding="async" class="chapter-hero-img" onerror="this.closest('figure').style.display='none'" />
-          </div>
-          <div class="chapter-hero-bar">
-            <div class="chapter-hero-meta">
-              <div class="chapter-hero-kicker">${p.badge}</div>
-              <figcaption class="chapter-hero-caption">${p.caption}</figcaption>
-            </div>
-            <button type="button" class="diag-zoom-btn shrink-0" aria-label="Phóng lớn tranh minh họa">
-              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
-              <span>Phóng lớn</span>
-            </button>
-          </div>
-        </figure>
-      `;
+    function buildAppShareUrl(paramsObj) {
+      const u = new URL(location.href);
+      u.search = "";
+      u.hash = "";
+      Object.keys(paramsObj || {}).forEach(k => {
+        const v = paramsObj[k];
+        if (v !== undefined && v !== null && String(v) !== "") u.searchParams.set(k, String(v));
+      });
+      return u.toString();
     }
 
-    function renderChapterHeroPlate(artId) {
-      const p = CHAPTER_HERO_PLATES[artId];
-      if (!p) return "";
-      const safeCap = p.caption.replace(/"/g, '&quot;');
-      return `
-        <figure class="chapter-hero-plate diag-zoomable" data-chapter-plate="${artId}" data-diag-title="${p.badge}" data-diag-badge="Tranh kiến trúc · High-Res" data-diag-caption="${safeCap}">
-          <div class="chapter-hero-img-wrap">
-            <img src="${p.src}" alt="${safeCap}" loading="eager" decoding="async" class="chapter-hero-img" onerror="this.closest('figure').style.display='none'">
-          </div>
-          <div class="chapter-hero-bar">
-            <figcaption class="text-[12px] leading-snug" style="color: var(--text-secondary);">${p.caption}</figcaption>
-            <button type="button" class="diag-zoom-btn shrink-0" aria-label="Phóng to tranh minh họa">
-              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
-              <span>Xem lớn</span>
-            </button>
-          </div>
-        </figure>
-      `;
-    }
-
-
-    function renderModulePlate(modId) {
-      const p = MODULE_PLATES[modId];
-      if (!p) return MODULE_VIGNETTES[modId] ? `<div class="px-1 -mb-1 opacity-90">${MODULE_VIGNETTES[modId]}</div>` : "";
-      return `
-        <figure class="module-plate-card" data-module-plate="${modId}">
-          <img src="${p.src}" alt="${p.alt}" loading="lazy" decoding="async" class="module-plate-img" onerror="this.closest('figure').style.display='none'">
-          <span class="module-plate-tag han-glyph">${p.han}</span>
-        </figure>
-      `;
-    }
-
-    const MODULE_VIGNETTES = {
-      "Học phần I": `<svg viewBox="0 0 420 44" class="w-full h-11 block select-none" aria-hidden="true">
-        <path d="M12 34 Q58 8 104 26 T196 18 T288 28 T382 14 L408 34" fill="none" stroke="var(--border)" stroke-width="1.2"/>
-        <path d="M24 38 Q92 22 160 32 T296 28 T396 36" fill="none" stroke="var(--accent)" stroke-width="1.35" stroke-linecap="round"/>
-        <circle cx="210" cy="24" r="3.5" fill="var(--ink-seal)"/>
-        <circle cx="210" cy="24" r="8" fill="none" stroke="var(--ink-seal)" stroke-width="0.9" stroke-dasharray="2 2"/>
-        <text x="404" y="13" text-anchor="end" class="han-glyph" font-size="11" fill="var(--text-tertiary)">龍脈 · 巒頭</text>
-      </svg>`,
-      "Học phần II": `<svg viewBox="0 0 420 44" class="w-full h-11 block select-none" aria-hidden="true">
-        <rect x="20" y="10" width="96" height="26" fill="none" stroke="var(--border)" stroke-width="1.2"/>
-        <path d="M46 36 L68 18 L96 24" fill="none" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="3 2"/>
-        <circle cx="46" cy="36" r="2.8" fill="var(--accent)"/><circle cx="68" cy="18" r="2.8" fill="var(--gold)"/><circle cx="96" cy="24" r="2.8" fill="var(--ink-seal)"/>
-        <polygon points="210,6 224,12 228,24 220,36 200,36 192,24 196,12" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
-        <circle cx="210" cy="22" r="4" fill="none" stroke="var(--gold)" stroke-width="1.1"/>
-        <line x1="250" y1="22" x2="340" y2="22" stroke="var(--border)" stroke-width="1"/>
-        <text x="404" y="26" text-anchor="end" class="han-glyph" font-size="11" fill="var(--text-tertiary)">三要 · 八宅</text>
-      </svg>`,
-      "Học phần III": `<svg viewBox="0 0 420 44" class="w-full h-11 block select-none" aria-hidden="true">
-        <g transform="translate(24,6)" stroke="var(--border)" stroke-width="1.1" fill="none">
-          <rect x="0" y="0" width="32" height="32"/>
-          <line x1="10.7" y1="0" x2="10.7" y2="32"/><line x1="21.3" y1="0" x2="21.3" y2="32"/>
-          <line x1="0" y1="10.7" x2="32" y2="10.7"/><line x1="0" y1="21.3" x2="32" y2="21.3"/>
-          <circle cx="16" cy="16" r="2.2" fill="var(--ink-seal)" stroke="none"/>
-        </g>
-        <g transform="translate(210,22)">
-          <circle r="16" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
-          <circle r="10" fill="none" stroke="var(--gold)" stroke-width="0.9" stroke-dasharray="2 2"/>
-          <line x1="-22" y1="0" x2="22" y2="0" stroke="var(--border)" stroke-width="0.9"/>
-          <line x1="0" y1="-20" x2="0" y2="20" stroke="var(--border)" stroke-width="0.9"/>
-        </g>
-        <text x="404" y="26" text-anchor="end" class="han-glyph" font-size="11" fill="var(--text-tertiary)">洛書 · 玄空</text>
-      </svg>`,
-      "Học phần IV": `<svg viewBox="0 0 420 44" class="w-full h-11 block select-none" aria-hidden="true">
-        <line x1="20" y1="26" x2="280" y2="26" stroke="var(--accent)" stroke-width="1.3"/>
-        <path d="M20 20v12 M46 22v8 M72 20v12 M98 22v8 M124 20v12 M150 22v8 M176 20v12 M202 22v8 M228 20v12 M254 22v8 M280 20v12" stroke="var(--border)" stroke-width="1.1"/>
-        <rect x="72" y="12" width="52" height="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="0.9"/>
-        <rect x="176" y="12" width="52" height="6" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="0.9"/>
-        <text x="404" y="26" text-anchor="end" class="han-glyph" font-size="11" fill="var(--text-tertiary)">魯班 · 節氣</text>
-      </svg>`,
-      "Học phần V": `<svg viewBox="0 0 420 44" class="w-full h-11 block select-none" aria-hidden="true">
-        <g stroke="var(--border)" stroke-width="1.2" fill="none">
-          <rect x="20" y="12" width="64" height="26"/>
-          <line x1="20" y1="25" x2="84" y2="25"/>
-          <rect x="46" y="12" width="12" height="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-          <path d="M52 34 L52 6" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="2.5 2"/>
-          <rect x="116" y="6" width="38" height="32"/>
-          <line x1="116" y1="14" x2="154" y2="14"/><line x1="116" y1="22" x2="154" y2="22"/><line x1="116" y1="30" x2="154" y2="30"/>
-        </g>
-        <text x="404" y="26" text-anchor="end" class="han-glyph" font-size="11" fill="var(--text-tertiary)">都宅 · 實戰</text>
-      </svg>`
-    };
-
-    function diagFrame(key, title, badge, viewBox, innerSvg, captionNote) {
-      return `
-        <figure class="ios-card p-4 diag-zoomable" style="margin: 20px 0;" data-lesson-diagram="${key}" data-diag-title="${title.replace(/"/g, '&quot;')}" data-diag-badge="${badge.replace(/"/g, '&quot;')}" data-diag-caption="${(captionNote || '').replace(/"/g, '&quot;')}">
-          <div class="flex items-start justify-between gap-2 mb-2.5">
-            <figcaption class="font-editorial text-[14.5px] font-bold leading-snug" style="color: var(--accent);">${title}</figcaption>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md" style="background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border-hairline);">${badge}</span>
-              <button type="button" class="diag-zoom-btn" aria-label="Phóng to sơ đồ ${title.replace(/"/g, '&quot;')}">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
-                <span>Soi to</span>
-              </button>
-            </div>
-          </div>
-          <svg viewBox="${viewBox}" class="w-full h-auto block rounded-xl select-none" style="background: var(--bg-subtle); border: 1px solid var(--border-hairline);" role="img" aria-label="${title}">
-            ${innerSvg}
-          </svg>
-          ${captionNote ? `<div class="text-[12px] leading-relaxed mt-2.5 pt-2 border-t" style="border-color: var(--border-hairline); color: var(--text-tertiary);">${captionNote}</div>` : ""}
-        </figure>
-      `;
-    }
-
-    const LESSON_DIAGRAMS = {}; // Đã nâng cấp trọn bộ 21/21 sang LESSON_DIAGRAM_PLATES (High-Res WebP)
-
-
-    function renderLessonDiagramPlate(key) {
-      const p = LESSON_DIAGRAM_PLATES[key];
-      if (!p) return "";
-      const safeCap = p.caption.replace(/"/g, '&quot;');
-      const safeBadge = p.badge.replace(/"/g, '&quot;');
-      return `
-        <figure class="chapter-hero-plate diag-zoomable" data-lesson-diag-plate="${key}" data-diag-title="${safeBadge}" data-diag-badge="Sơ đồ kiến trúc bài học · High-Res" data-diag-caption="${safeCap}" style="margin: 18px 0;">
-          <div class="chapter-hero-img-wrap">
-            <img src="${p.src}" alt="${safeCap}" loading="lazy" decoding="async" class="chapter-hero-img" onerror="this.closest('figure').style.display='none'" />
-          </div>
-          <div class="chapter-hero-bar">
-            <div class="chapter-hero-meta">
-              <div class="chapter-hero-kicker">${p.badge}</div>
-              <figcaption class="chapter-hero-caption">${p.caption}</figcaption>
-            </div>
-            <button type="button" class="diag-zoom-btn shrink-0" aria-label="Phóng lớn sơ đồ bài học">
-              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-              Phóng lớn
-            </button>
-          </div>
-        </figure>
-      `;
-    }
-
-    function renderLessonDiagram(key) {
-      if (LESSON_DIAGRAM_PLATES[key]) return renderLessonDiagramPlate(key);
-      const build = LESSON_DIAGRAMS[key];
-      return build ? build() : "";
-    }
-    function renderLessonTable(key) {
-      const build = LESSON_TABLES[key];
-      if (!build) return "";
-      const t = build();
-      return `
-        <figure class="ios-card p-4" style="margin: 20px 0;" data-lesson-table="${key}">
-          <figcaption class="font-editorial text-[14.5px] font-bold mb-2.5" style="color: var(--accent);">${t.caption}</figcaption>
-          <div class="editorial-table-wrap">
-            <table class="editorial-table">
-              <thead><tr>${t.head.map(h => `<th>${h}</th>`).join("")}</tr></thead>
-              <tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
-            </table>
-          </div>
-          <div class="text-[12px] leading-relaxed mt-3 pt-2.5 border-t" style="border-color: var(--border-hairline); color: var(--text-tertiary);">${t.note}</div>
-        </figure>`;
+    function encodeCompactSyncCodeForQR() {
+      const typeMap = ["nha-pho", "chung-cu", "biet-thu"];
+      const trimmedHomes = (state.homeProfiles || []).slice(0, 6).map(hp => {
+        const ti = Math.max(0, typeMap.indexOf(hp.houseType || "nha-pho"));
+        return [
+          hp.id,
+          String(hp.name || "").slice(0, 36),
+          ti,
+          hp.period || 9,
+          Number(hp.deg || 0),
+          hp.ownerYear || 1993,
+          hp.ownerMonth || 6,
+          hp.ownerDay || 15,
+          hp.ownerGender === "female" ? 1 : 0
+        ];
+      });
+      const payload = {
+        v: "33.0",
+        ts: Math.floor(Date.now() / 1000),
+        c: 1,
+        q: [state.quaiYear, state.quaiMonth, state.quaiDay, state.quaiGender === "female" ? 1 : 0],
+        f: [state.fsPeriod, state.fsDeg],
+        h: trimmedHomes
+      };
+      if (Array.isArray(state.readDone) && state.readDone.length) payload.r = state.readDone;
+      if (Array.isArray(state.bookmarks) && state.bookmarks.length) payload.b = state.bookmarks;
+      if (Array.isArray(state.planDone) && state.planDone.length) payload.p = state.planDone;
+      if (Array.isArray(state.studyDaysDone) && state.studyDaysDone.length) payload.sd = state.studyDaysDone;
+      if (Array.isArray(state.flashKnown) && state.flashKnown.length) payload.fk = state.flashKnown;
+      const bytes = new TextEncoder().encode(JSON.stringify(payload));
+      let bin = "";
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return "KD28:" + btoa(bin);
     }
 
     function shareDeepLink(paramsObj, title, label) {
@@ -3125,111 +2785,7 @@
 
     // Exact Universal Bát Trạch Quái Mệnh Formula with Tiết Lập Xuân (3–5/2) adjustment
     // Astronomical Li Chun (Lập Xuân, solar longitude 315°) in Vietnam UTC+7 (Jean Meeus)
-    function getLapXuanVN(year) {
-      function sunLon(jd) {
-        const T = (jd - 2451545.0) / 36525.0;
-        const L0 = (280.46646 + 36000.76983 * T + 0.0003032 * T * T) % 360;
-        const M = (357.52911 + 35999.05029 * T - 0.0001537 * T * T) * Math.PI / 180;
-        const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M)
-                + (0.019993 - 0.000101 * T) * Math.sin(2 * M)
-                + 0.000289 * Math.sin(3 * M);
-        const omega = (125.04 - 1934.136 * T) * Math.PI / 180;
-        let lam = (L0 + C - 0.00569 - 0.00478 * Math.sin(omega)) % 360;
-        if (lam < 0) lam += 360;
-        return lam;
-      }
-      let jd = Date.UTC(year, 1, 4, 0, 0, 0) / 86400000 + 2440587.5;
-      for (let i = 0; i < 6; i++) {
-        let diff = 315.0 - sunLon(jd);
-        if (diff > 180) diff -= 360;
-        if (diff < -180) diff += 360;
-        jd += diff / 1.014;
-      }
-      const msVN = (jd - 2440587.5) * 86400000 + 7 * 3600000;
-      const dt = new Date(msVN);
-      const day = dt.getUTCDate();
-      const month = dt.getUTCMonth() + 1;
-      const hour = dt.getUTCHours();
-      const min = dt.getUTCMinutes();
-      return {
-        day, month, hour, min,
-        shortDate: `${String(day).padStart(2, "0")}/${String(month).padStart(2, "0")}/${year}`,
-        timeStr: `${String(hour).padStart(2, "0")}:${String(min).padStart(2, "0")}`,
-        label: `${String(day).padStart(2, "0")}/${String(month).padStart(2, "0")}/${year} lúc ${String(hour).padStart(2, "0")}:${String(min).padStart(2, "0")} (UTC+7)`
-      };
-    }
-
-    function calcQuaiMenh(year, gender, month = 6, day = 15) {
-      let y = parseInt(year, 10);
-      const m = parseInt(month, 10) || 6;
-      const d = parseInt(day, 10) || 15;
-      if (isNaN(y) || y < 1900 || y > 2099) return null;
-      const lx = getLapXuanVN(y);
-      const beforeLapXuan = (m < lx.month) || (m === lx.month && d < lx.day);
-      const onLapXuanDay = (m === lx.month && d === lx.day);
-      const effYear = beforeLapXuan ? y - 1 : y;
-      const s = ((effYear - 1) % 9) + 1;
-      let num = gender === "male" ? (((11 - s - 1) % 9) + 9) % 9 + 1 : (((s + 4 - 1) % 9) + 9) % 9 + 1;
-      if (num === 5) num = gender === "male" ? 2 : 8;
-      return { num, effYear, beforeLapXuan, onLapXuanDay, lapXuan: lx, ...QUAI_INFO[num] };
-    }
-
-
-    // =========================================================================
-    // 6C. v11.0 BỘ 81 TỔ HỢP SONG TINH HUYỀN KHÔNG (1–1 ĐẾN 9–9)
-    //     Chuẩn Huyền Không Bí Chỉ · Phi Tinh Phú · Thẩm Thị Huyền Không Học
-    // =========================================================================
-
-    function getStarCombo(m, f, period = CURRENT_PERIOD) {
-      const a = Math.min(m, f);
-      const b = Math.max(m, f);
-      const base = STAR_COMBO_PAIRS[`${a}-${b}`] || {
-        name: `Tổ hợp ${m}–${f}`,
-        han: "",
-        tone: "warn",
-        elem: `${STAR_INFO[m].elem} – ${STAR_INFO[f].elem}`,
-        meaning: "Đối chiếu đồng thời bản chất Sơn Tinh (Nhân đinh) và Hướng Tinh (Tài lộc) theo thực địa Loan Đầu.",
-        remedy: "Giữ sạch thoáng, cân bằng ánh sáng và thông gió."
-      };
-      const nextP = (period % 9) + 1;
-      const next2P = (nextP % 9) + 1;
-      const prevP = ((period - 2 + 9) % 9) + 1;
-      const statusOf = (s) => {
-        if (s === period) return "Đương Vận";
-        if (s === nextP) return "Sinh Khí";
-        if (s === next2P) return "Tiến Khí";
-        if (s === prevP) return "Thoái Khí";
-        return "Thất Vận";
-      };
-      const mStatus = statusOf(m);
-      const fStatus = statusOf(f);
-      const mEl = STAR_INFO[m]?.elem || "";
-      const fEl = STAR_INFO[f]?.elem || "";
-      const GEN = { "Mộc": "Hỏa", "Hỏa": "Thổ", "Thổ": "Kim", "Kim": "Thủy", "Thủy": "Mộc" };
-      const CTRL = { "Mộc": "Thổ", "Thổ": "Thủy", "Thủy": "Hỏa", "Hỏa": "Kim", "Kim": "Mộc" };
-      const isMalefic = (s) => [2, 3, 5, 7].includes(s) && s !== period && s !== nextP;
-      let dirRel = "Tỷ hòa đồng hành";
-      if (mEl !== fEl) {
-        if (GEN[mEl] === fEl) {
-          dirRel = isMalefic(f)
-            ? `Sơn (${mEl}) sinh Hướng (${fEl}) — sinh trợ hung tinh ở cột Hướng, làm tăng lực sát`
-            : `Sơn (${mEl}) sinh Hướng (${fEl}) — lợi Tài lộc, cần bồi dưỡng thêm sức khỏe/nhân đinh`;
-        } else if (GEN[fEl] === mEl) {
-          dirRel = isMalefic(m)
-            ? `Hướng (${fEl}) sinh Sơn (${mEl}) — sinh trợ hung tinh ở cột Sơn, làm tăng lực sát lên sức khỏe/nhân đinh`
-            : `Hướng (${fEl}) sinh Sơn (${mEl}) — sinh nhập vượng Nhân đinh & sức khỏe`;
-        } else if (CTRL[mEl] === fEl) dirRel = `Sơn (${mEl}) khắc Hướng (${fEl}) — khắc xuất, kìm lực Tài lộc nếu khí khẩu yếu`;
-        else if (CTRL[fEl] === mEl) dirRel = `Hướng (${fEl}) khắc Sơn (${mEl}) — khắc nhập, cần lưu ý sức khỏe & hòa khí gia đạo`;
-      }
-      const roleNote = `Sơn Tinh ${m} (${mStatus}, chủ Nhân đinh/Sức khỏe) phối Hướng Tinh ${f} (${fStatus}, chủ Tài lộc/Khí khẩu) · Quan hệ chiều: ${dirRel}.`;
-      return {
-        key: `${m}-${f}`,
-        m, f,
-        ...base,
-        mStatus, fStatus, roleNote,
-        periodLabel: `Luận theo thời vận hiện hành (Vận ${period})`
-      };
-    }
+    // (getLapXuanVN, calcQuaiMenh, getStarCombo đã tách sang js/fengshui-engine.js)
 
 
 
@@ -3261,152 +2817,7 @@
       `;
     }
 
-    function renderCaseDiagramSVG(type) {
-      if (!type) return "";
-      const CASE_DIAGRAM_PLATES = {
-        "classic-thandai": {
-          src: "assets/casediag-01-classic-thandai.webp",
-          northDeg: 0,
-          badge: "Án lệ 01 · Thần Đài — Đối chiếu Trước → Sau",
-          caption: "Trước: Nhà cũ Cấn→Khôn mở khí khẩu Đoài bị gió lùa xung khắc · Sau: Dời sang nhà Canh→Giáp bố cục hình bình cổ gọn cổ, tụ khí êm bên trong."
-        },
-        "classic-loxung": {
-          src: "assets/casediag-02-classic-loxung.webp",
-          northDeg: 0,
-          badge: "Án lệ 02 · Lộ Xung hông Nam — Đối chiếu Trước → Sau",
-          caption: "Trước: Nhà Giáp→Canh mặt tiền hướng Tây bị đường thẳng đâm thẳng hông phương Ly (Nam) · Sau: Xây tường chắn kiên cố kết hợp hàng cây đệm hóa giải xung lực."
-        },
-        "classic-ongkhoi": {
-          src: "assets/casediag-03-classic-ongkhoi.webp",
-          northDeg: 0,
-          badge: "Án lệ 03 · Ống khói Đông Nam — Đối chiếu Trước → Sau",
-          caption: "Trước: Ống khói nhà sau áp sát góc Đông Nam (3–7, V5) gây bức xạ nhiệt và nguy cơ hỏa hoạn · Sau: Dựng vách cách nhiệt chống cháy, tạo khe thoáng và thỏa thuận dời ống xả."
-        },
-        "classic-cauthang-dan": {
-          src: "assets/casediag-04-classic-cauthang-dan.webp",
-          northDeg: 0,
-          badge: "Án lệ 04 · Cầu thang phương Dần — Đối chiếu Trước → Sau",
-          caption: "Trước: Đường đâm thẳng cửa Nam, cầu thang góc Dần đổ thẳng ra cửa chính · Sau: Đổi hướng 3 bậc cuối lệch 90°, thêm vách lam Huyền Quan và cặp chậu cây đệm trước cửa."
-        },
-        "apt-xuyenduong": {
-          src: "assets/casediag-05-apt-xuyenduong.webp",
-          northDeg: 0,
-          badge: "Án lệ 05 · Căn hộ Xuyên Đường — Đối chiếu Trước → Sau",
-          caption: "Trước: Cửa chính đối diện sảnh thang máy, gió thổi thẳng một mạch ra ban công gây Xuyên Đường · Sau: Đặt vách lam Huyền Quan đổi dòng khí uốn lượn êm ái quanh phòng khách."
-        },
-        "tube-stair": {
-          src: "assets/casediag-06-tube-stair.webp",
-          northDeg: 45,
-          badge: "Án lệ 06 · Nhà ống cầu thang giữa — Đối chiếu Trước → Sau",
-          caption: "Trước: Cầu thang đặt giữa nhà đối diện cửa chính, hậu trạch bí tối thiếu đối lưu · Sau: Ép thang sát tường bên, thêm vách đệm cửa và mở giếng trời cuối nhà hút gió tự nhiên."
-        },
-        "west-heat": {
-          src: "assets/casediag-07-west-heat.webp",
-          northDeg: 0,
-          badge: "Án lệ 07 · Phòng ngủ nắng Tây — Đối chiếu Trước → Sau",
-          caption: "Trước: Nắng Tây chiếu gắt trực tiếp vào tường và đầu giường gây tích nhiệt khó ngủ · Sau: Dán phim cách nhiệt kèm rèm dày chắn Tây, dời giường sang tường Đông mát tĩnh."
-        },
-        "phancung": {
-          src: "assets/casediag-08-phancung.webp",
-          northDeg: 90,
-          badge: "Án lệ 08 · Đường Phản Cung — Đối chiếu Trước → Sau",
-          caption: "Trước: Cửa chính đặt ngay đỉnh lồi đường cong Phản Cung hứng trọn xung lực xe cộ · Sau: Trồng hàng cây đệm kết hợp tường thấp bo cong đỉnh cung và dời cổng lệch sang góc kín gió."
-        },
-        "thophau": {
-          src: "assets/casediag-09-thophau.webp",
-          northDeg: 180,
-          badge: "Án lệ 09 · Nhà đất thóp hậu — Đối chiếu Trước → Sau",
-          caption: "Trước: Đất hình thang thóp hậu khiến phòng méo góc, kê đồ chật hẹp · Sau: Vuông hóa không gian sinh hoạt 90°, dùng tủ âm tường lấp góc vát và mở giếng trời cuối nhà."
-        },
-        "office-23": {
-          src: "assets/casediag-10-office-23.webp",
-          northDeg: 0,
-          badge: "Án lệ 10 · Văn phòng Đấu Ngưu Sát — Đối chiếu Trước → Sau",
-          caption: "Trước: Phòng họp đặt cung Tây (V2–LN3) dễ tranh cãi, còn cung Đông Bắc vượng khí (9–9) bị làm kho giấy · Sau: Chuyển khu Tây thành góc tĩnh đèn ấm, dời phòng họp chính sang Đông Bắc thoáng sáng."
-        },
-        "altar-wc": {
-          src: "assets/casediag-11-altar-wc.webp",
-          northDeg: 0,
-          badge: "Án lệ 11 · Ban thờ áp tường WC — Đối chiếu Trước → Sau",
-          caption: "Trước: Ban thờ tựa trực tiếp vách nhà vệ sinh ẩm thấp và nằm dưới dầm ngang · Sau: Dời ban thờ sang mảng tường sạch vững chắc góc trên phải, ngăn cách hoàn toàn với khu ướt và dầm."
-        },
-        "kitchen-wc": {
-          src: "assets/casediag-12-kitchen-wc.webp",
-          northDeg: 0,
-          badge: "Án lệ 12 · Bếp xung cửa WC — Đối chiếu Trước → Sau",
-          caption: "Trước: Cửa nhà vệ sinh mở thẳng vào bếp nấu và chậu rửa đặt quá sát bếp · Sau: Dời bếp sang nhánh tường phải lệch trục cửa WC, thêm tủ đệm chắn cửa và nới rộng khoảng sơ chế giữa bếp – chậu."
-        },
-        "classic-buucuc": {
-          src: "assets/casediag-13-classic-buucuc.webp",
-          northDeg: 0,
-          badge: "Án lệ 13 · Bưu cục Đông Bắc (6–7) — Đối chiếu Trước → Sau",
-          caption: "Trước: Quầy tiền đặt góc khuất Đông Bắc (6–7) nhiều điểm mù an ninh, dễ sơ hở thất thoát · Sau: Đóng khung quầy kính an toàn, mở thoáng tầm nhìn từ sảnh chính và phân luồng xếp hàng rõ ràng."
-        },
-        "classic-trinhtran": {
-          src: "assets/casediag-14-classic-trinhtran.webp",
-          northDeg: 0,
-          badge: "Án lệ 14 · Nhà Trịnh Trấn đo độ chuẩn — Đối chiếu Trước → Sau",
-          caption: "Trước: Tầng 2 Tây Bắc êm ấm nhưng góc Đông Nam tầng 1 bị ép sát ngõ hẹp, dễ đo lệch kiêm hướng · Sau: Chỉnh khoảng lùi sân thoáng ngoài trời để đo độ chuẩn xác và cân bằng sinh khí cả hai tầng."
-        },
-        "classic-duongson": {
-          src: "assets/casediag-15-classic-duongson.webp",
-          northDeg: 0,
-          badge: "Án lệ 15 · Nhà Đường Sơn (WC Tây Bắc) — Đối chiếu Trước → Sau",
-          caption: "Trước: WC đặt cung Tây Bắc (Nhị Hắc V7) ẩm bí, dễ gây hoang mang theo tin đồn máy móc · Sau: Giữ WC tọa hung nhưng lắp quạt hút, giữ khô sạch kín cửa và ưu tiên phòng khách – phòng học thoáng sáng."
-        },
-        "classic-mytran": {
-          src: "assets/casediag-16-classic-mytran.webp",
-          northDeg: 0,
-          badge: "Án lệ 16 · Mỹ Trân & Mộ họ Tôn — Đối chiếu Trước → Sau",
-          caption: "Trước: Thế núi sắc nhọn kèm sơn đầu lấp ló phía sau (Thám Đầu Sơn) khiến cát hung xen kẽ · Sau: Khảo sát đồng bộ Loan Đầu – Lý Khí: thế đồi tròn ôm bọc tả hữu, thủy uốn êm trước Minh Đường thoáng rộng."
-        }
-      };
-      if (CASE_DIAGRAM_PLATES[type]) {
-        const p = CASE_DIAGRAM_PLATES[type];
-        const nDeg = p.northDeg || 0;
-        const bx = (-5.2 * Math.sin(nDeg * Math.PI / 180)).toFixed(1);
-        const by = (5.2 * Math.cos(nDeg * Math.PI / 180) + 2).toFixed(1);
-        const northSvg = (cls, lbl) => `<svg viewBox="-12 -12 24 24" width="24" height="24" class="case-north-badge ${cls}" aria-label="${lbl}"><g class="north-arrow"><circle cx="0" cy="0" r="10.5" fill="rgba(246,243,236,0.92)" stroke="var(--accent)" stroke-width="1" /><g transform="rotate(${nDeg})"><path d="M0 -7.5 L-3.2 1.8 L0 -0.4 L3.2 1.8 Z" fill="var(--bad)" /></g><text x="${bx}" y="${by}" text-anchor="middle" font-size="6" font-weight="700" fill="var(--accent)">B</text></g></svg>`;
-        const safeCap = p.caption.replace(/"/g, '&quot;');
-        const safeBadge = p.badge.replace(/"/g, '&quot;');
-        return `
-          <figure class="chapter-hero-plate diag-zoomable kd-ba-card is-slider" data-case-diag-plate="${type}" data-diag-title="${safeBadge}" data-diag-badge="Bản vẽ Án lệ · Kim đỏ B = Bắc" data-diag-caption="${safeCap}" style="margin: 10px 0 8px;">
-            <div class="kd-ba-stage" style="--ba-pos: 50%;">
-              <img src="${p.src}" alt="" loading="lazy" decoding="async" class="kd-ba-img kd-ba-img-after" onerror="this.closest('figure').style.display='none'" />
-              <span class="kd-ba-pill kd-ba-pill-after" aria-hidden="true">SAU · HÓA GIẢI</span>
-              <div class="kd-ba-clip">
-                <img src="${p.src}" alt="${safeCap}" loading="lazy" decoding="async" class="kd-ba-img kd-ba-img-before" />
-                <span class="kd-ba-pill kd-ba-pill-before" aria-hidden="true">TRƯỚC · LỖI</span>
-              </div>
-              ${northSvg('kd-ba-north', 'Mũi tên hướng Bắc')}
-              <input type="range" min="0" max="100" value="50" class="kd-ba-range" aria-label="Kéo so sánh sơ đồ Trước và Sau hóa giải" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" />
-              <div class="kd-ba-divider" aria-hidden="true"><span class="kd-ba-handle">‹ ›</span></div>
-            </div>
-            <div class="chapter-hero-img-wrap">
-              <img src="${p.src}" alt="${safeCap}" loading="lazy" decoding="async" class="chapter-hero-img" onerror="this.closest('figure').style.display='none'" />
-              <span class="ba-tag ba-tag-before" aria-hidden="true">TRƯỚC</span>
-              <span class="ba-tag ba-tag-after" aria-hidden="true">SAU</span>
-              ${northSvg('case-north-left', 'Mũi tên hướng Bắc — Trước cải tạo')}
-              ${northSvg('case-north-right', 'Mũi tên hướng Bắc — Sau cải tạo')}
-            </div>
-            <div class="chapter-hero-bar">
-              <div class="chapter-hero-meta">
-                <span class="chapter-hero-kicker">${p.badge} · Kim đỏ B = Bắc</span>
-                <figcaption class="chapter-hero-caption">${p.caption}</figcaption>
-              </div>
-              <div class="kd-ba-actions">
-                <button type="button" class="kd-ba-mode-btn" aria-pressed="true" title="Xem toàn khung Trước &amp; Sau song song">Song song</button>
-                <button type="button" class="diag-zoom-btn shrink-0" aria-label="Phóng lớn sơ đồ án lệ">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
-                  <span>Phóng lớn</span>
-                </button>
-              </div>
-            </div>
-          </figure>
-        `;
-      }
-      return "";
-    }
+    // (renderCaseDiagramSVG đã tách sang js/diagrams-svg.js)
     // =========================================================================
     // 6E. v14.0 CẨM NANG HÓA GIẢI PHI MÊ TÍN (2 LỚP: KIẾN TRÚC + NGŨ HÀNH)
     // =========================================================================
@@ -3591,836 +3002,12 @@
 ];
 
 
-    function renderVNScenarioPlate(id) {
-      const p = VN_SCENARIO_PLATES[id];
-      if (!p) return "";
-      const safeCap = p.caption.replace(/"/g, '&quot;');
-      const safeBadge = p.badge.replace(/"/g, '&quot;');
-      return `
-        <figure class="chapter-hero-plate diag-zoomable" data-vn-plate="${id}" data-diag-title="${safeBadge}" data-diag-badge="Phối cảnh hóa giải · High-Res" data-diag-caption="${safeCap}" style="margin: 8px 0 6px;">
-          <div class="chapter-hero-img-wrap">
-            <img src="${p.src}" alt="${safeCap}" loading="lazy" decoding="async" class="chapter-hero-img" onerror="this.closest('figure').style.display='none'" />
-          </div>
-          <div class="chapter-hero-bar">
-            <div class="chapter-hero-meta">
-              <div class="chapter-hero-kicker">${p.badge}</div>
-              <figcaption class="chapter-hero-caption">${p.caption}</figcaption>
-            </div>
-            <button type="button" class="diag-zoom-btn shrink-0" aria-label="Phóng lớn tranh phối cảnh">
-              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
-              <span>Phóng lớn</span>
-            </button>
-          </div>
-        </figure>
-      `;
-    }
-
-    // 12 Sơ đồ Mặt bằng / Mặt cắt cho 12 Kịch bản nhà Việt Nam (Gói A)
-
-    function renderVNScenarioDiagramPlate(id) {
-      const p = VN_SCENARIO_DIAGRAM_PLATES[id];
-      if (!p) return "";
-      const safeCap = p.caption.replace(/"/g, '&quot;');
-      const safeBadge = p.badge.replace(/"/g, '&quot;');
-      return `
-        <figure class="chapter-hero-plate diag-zoomable" data-vn-diag-plate="${id}" data-diag-title="${safeBadge}" data-diag-badge="Đối chiếu Trước → Sau · High-Res" data-diag-caption="${safeCap}" style="margin: 10px 0 8px;">
-          <div class="chapter-hero-img-wrap">
-            <img src="${p.src}" alt="${safeCap}" loading="lazy" decoding="async" class="chapter-hero-img" onerror="this.closest('figure').style.display='none'" />
-            <span class="ba-tag ba-tag-before" aria-hidden="true">TRƯỚC</span>
-            <span class="ba-tag ba-tag-after" aria-hidden="true">SAU</span>
-          </div>
-          <div class="chapter-hero-bar">
-            <div class="chapter-hero-meta">
-              <div class="chapter-hero-kicker">${p.badge}</div>
-              <figcaption class="chapter-hero-caption">${p.caption}</figcaption>
-            </div>
-            <button type="button" class="diag-zoom-btn shrink-0" aria-label="Phóng lớn tranh đối chiếu Trước Sau">
-              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-              Phóng lớn
-            </button>
-          </div>
-        </figure>
-      `;
-    }
-
-    function renderVNScenarioDiagram(id, title) {
-      if (VN_SCENARIO_DIAGRAM_PLATES[id]) return renderVNScenarioDiagramPlate(id);
-      const specs = {
-        "vn-lo-xung": {
-          badge: "Mặt bằng · Lộ Xung",
-          before: `
-            <rect x="26" y="34" width="136" height="58" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <line x1="78" y1="92" x2="110" y2="92" stroke="var(--bad)" stroke-width="2.6"/>
-            <rect x="81" y="96" width="26" height="44" fill="var(--bad-soft)"/>
-            <line x1="94" y1="138" x2="94" y2="98" stroke="var(--bad)" stroke-width="1.8" stroke-dasharray="4 2"/>
-            <polygon points="94,94 90,101 98,101" fill="var(--bad)"/>
-            <text x="94" y="58" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-primary)">Phòng khách</text>
-            <text x="94" y="72" text-anchor="middle" font-size="8.4" fill="var(--bad)">Đèn pha &amp; xung thẳng</text>
-          `,
-          after: `
-            <rect x="26" y="34" width="136" height="54" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <line x1="40" y1="88" x2="66" y2="88" stroke="var(--accent)" stroke-width="2.6"/>
-            <rect x="78" y="92" width="32" height="10" rx="3" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>
-            <circle cx="86" cy="97" r="3" fill="var(--accent)"/><circle cx="102" cy="97" r="3" fill="var(--accent)"/>
-            <path d="M94 138 L94 110 Q94 103 53 103 L53 91" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="3 2"/>
-            <text x="94" y="56" text-anchor="middle" font-size="9" font-weight="700" fill="var(--accent)">Cửa dịch lệch trục</text>
-            <text x="94" y="70" text-anchor="middle" font-size="8.4" fill="var(--text-secondary)">Bồn cây + gờ chắn đệm</text>
-          `
-        },
-        "vn-nha-ong-bi": {
-          badge: "Mặt cắt dọc · Nhà ống",
-          before: `
-            <rect x="16" y="42" width="156" height="84" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <line x1="16" y1="84" x2="172" y2="84" stroke="var(--text-secondary)" stroke-width="1.2"/>
-            <line x1="16" y1="98" x2="16" y2="124" stroke="var(--accent)" stroke-width="2.4"/>
-            <path d="M24 112 L56 112" stroke="var(--text-tertiary)" stroke-width="1.2"/>
-            <circle cx="108" cy="105" r="15" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.1" stroke-dasharray="3 2"/>
-            <text x="108" y="108" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--bad)">Khí tù</text>
-            <text x="94" y="66" text-anchor="middle" font-size="8.6" fill="var(--text-secondary)">Mái kín · Bít hậu</text>
-          `,
-          after: `
-            <rect x="16" y="42" width="156" height="84" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <line x1="16" y1="84" x2="80" y2="84" stroke="var(--text-secondary)" stroke-width="1.2"/>
-            <line x1="110" y1="84" x2="172" y2="84" stroke="var(--text-secondary)" stroke-width="1.2"/>
-            <rect x="80" y="34" width="30" height="92" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.1" stroke-dasharray="3 2"/>
-            <path d="M74 34 L116 34" stroke="var(--text-primary)" stroke-width="1.8"/>
-            <path d="M22 110 Q66 110 95 92 L95 44" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
-            <polygon points="95,40 91,47 99,47" fill="var(--accent)"/>
-            <text x="95" y="114" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--accent)">Giếng trời</text>
-            <text x="142" y="66" text-anchor="middle" font-size="8.2" fill="var(--text-secondary)">Quạt hút</text>
-          `
-        },
-        "vn-huong-tay": {
-          badge: "Mặt cắt đứng · Nắng Tây",
-          before: `
-            <circle cx="28" cy="48" r="10" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.4"/>
-            <line x1="39" y1="54" x2="72" y2="74" stroke="var(--bad)" stroke-width="1.5"/>
-            <line x1="37" y1="62" x2="72" y2="88" stroke="var(--bad)" stroke-width="1.5"/>
-            <rect x="74" y="42" width="96" height="86" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <line x1="74" y1="42" x2="74" y2="128" stroke="var(--bad)" stroke-width="3"/>
-            <rect x="82" y="96" width="46" height="22" rx="3" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.1"/>
-            <text x="105" y="110" text-anchor="middle" font-size="8.4" font-weight="700" fill="var(--bad)">Giường sát Tây</text>
-            <text x="122" y="66" text-anchor="middle" font-size="8.5" fill="var(--bad)">Tường bức xạ 40°C</text>
-          `,
-          after: `
-            <circle cx="26" cy="48" r="9" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.3"/>
-            <line x1="56" y1="42" x2="56" y2="126" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 3"/>
-            <line x1="66" y1="42" x2="66" y2="126" stroke="var(--text-primary)" stroke-width="1.8"/>
-            <rect x="66" y="42" width="104" height="86" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <rect x="116" y="96" width="46" height="22" rx="3" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>
-            <text x="139" y="110" text-anchor="middle" font-size="8.4" font-weight="700" fill="var(--accent)">Dời giường</text>
-            <text x="118" y="66" text-anchor="middle" font-size="8.4" fill="var(--accent)">Lam đứng + rèm 2 lớp</text>
-            <text x="44" y="114" text-anchor="middle" font-size="8.2" fill="var(--accent)">Lam</text>
-          `
-        },
-        "vn-huong-nam-v9": {
-          badge: "Mặt bằng · ↑ Bắc Vận 9",
-          before: `
-            <rect x="34" y="42" width="120" height="72" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <line x1="34" y1="42" x2="154" y2="42" stroke="var(--bad)" stroke-width="3"/>
-            <text x="94" y="36" text-anchor="middle" font-size="8.4" font-weight="700" fill="var(--bad)">BẮC · Bít kín</text>
-            <rect x="64" y="118" width="60" height="16" rx="3" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.1"/>
-            <text x="94" y="129" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--bad)">Bể nước lớn Nam</text>
-            <text x="94" y="82" text-anchor="middle" font-size="8.6" fill="var(--text-secondary)">Phạm Chính Thần</text>
-          `,
-          after: `
-            <rect x="34" y="46" width="120" height="68" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <line x1="68" y1="46" x2="120" y2="46" stroke="var(--accent)" stroke-width="3"/>
-            <text x="94" y="38" text-anchor="middle" font-size="8.4" font-weight="700" fill="var(--accent)">BẮC · Mở thông (Linh Thần)</text>
-            <path d="M94 52 L94 74" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="3 2"/>
-            <text x="94" y="88" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--accent)">Đón khí hậu trạch</text>
-            <text x="94" y="128" text-anchor="middle" font-size="8.4" fill="var(--text-secondary)">NAM · Sạch, khô, không bể lớn</text>
-          `
-        },
-        "vn-thap-hon-duong": {
-          badge: "Mặt cắt nền · Chống ngập",
-          before: `
-            <rect x="14" y="72" width="54" height="58" fill="var(--border)" opacity="0.45"/>
-            <line x1="14" y1="72" x2="68" y2="72" stroke="var(--text-primary)" stroke-width="1.8"/>
-            <text x="41" y="65" text-anchor="middle" font-size="8.4" font-weight="700" fill="var(--text-secondary)">Mặt đường</text>
-            <rect x="68" y="44" width="104" height="86" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <rect x="70" y="96" width="100" height="32" fill="var(--bad-soft)"/>
-            <path d="M52 72 Q68 72 78 104" fill="none" stroke="var(--bad)" stroke-width="1.8"/>
-            <text x="120" y="114" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--bad)">Nước tràn nền thấp</text>
-          `,
-          after: `
-            <rect x="14" y="84" width="50" height="46" fill="var(--border)" opacity="0.45"/>
-            <line x1="14" y1="84" x2="64" y2="84" stroke="var(--text-primary)" stroke-width="1.8"/>
-            <rect x="64" y="70" width="8" height="16" fill="var(--accent)"/>
-            <rect x="72" y="44" width="100" height="86" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <line x1="72" y1="78" x2="172" y2="78" stroke="var(--accent)" stroke-width="2"/>
-            <text x="122" y="66" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--accent)">Nâng cốt + Gờ chắn</text>
-            <text x="122" y="106" text-anchor="middle" font-size="8.4" fill="var(--text-secondary)">Van 1 chiều chống trào</text>
-          `
-        },
-        "vn-tang-1-xe-dien": {
-          badge: "Mặt bằng · PCCC Tầng 1",
-          before: `
-            <rect x="20" y="34" width="148" height="96" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <line x1="76" y1="130" x2="112" y2="130" stroke="var(--bad)" stroke-width="2.6"/>
-            <rect x="44" y="84" width="100" height="38" rx="4" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.2"/>
-            <text x="94" y="101" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--bad)">Xe chắn kín cửa ra</text>
-            <text x="94" y="114" text-anchor="middle" font-size="8.2" fill="var(--bad)">Sạc qua đêm · Khói bốc thang</text>
-            <rect x="126" y="42" width="34" height="30" fill="var(--bg-card)" stroke="var(--text-secondary)" stroke-width="1"/>
-            <text x="143" y="60" text-anchor="middle" font-size="8.2" fill="var(--text-secondary)">Thang</text>
-          `,
-          after: `
-            <rect x="20" y="34" width="148" height="96" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <rect x="28" y="80" width="66" height="42" rx="3" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.1"/>
-            <text x="61" y="104" text-anchor="middle" font-size="8.4" font-weight="700" fill="var(--gold)">Khu xe gọn</text>
-            <line x1="100" y1="74" x2="168" y2="74" stroke="var(--accent)" stroke-width="2"/>
-            <path d="M132 128 L132 82" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="3 2"/>
-            <text x="134" y="112" text-anchor="middle" font-size="8.4" font-weight="700" fill="var(--accent)">Lối đi ≥1m</text>
-            <text x="94" y="56" text-anchor="middle" font-size="8.4" font-weight="700" fill="var(--accent)">Vách ngăn khói + Báo cháy</text>
-          `
-        },
-        "vn-mien-bac-nom": {
-          badge: "Mặt cắt · Chống nồm ẩm",
-          before: `
-            <rect x="44" y="40" width="124" height="86" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <line x1="44" y1="68" x2="44" y2="108" stroke="var(--bad)" stroke-width="3" stroke-dasharray="3 2"/>
-            <path d="M16 80 L64 80 M16 94 L64 94" stroke="var(--bad)" stroke-width="1.6"/>
-            <text x="112" y="76" text-anchor="middle" font-size="8.8" font-weight="700" fill="var(--bad)">Mở toang cửa</text>
-            <text x="112" y="92" text-anchor="middle" font-size="8.3" fill="var(--text-secondary)">Gió ẩm 95% đọng sàn</text>
-            <line x1="52" y1="120" x2="160" y2="120" stroke="var(--bad)" stroke-width="2"/>
-          `,
-          after: `
-            <rect x="44" y="40" width="124" height="86" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <line x1="44" y1="40" x2="44" y2="126" stroke="var(--accent)" stroke-width="2.6"/>
-            <rect x="78" y="86" width="56" height="32" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>
-            <text x="106" y="105" text-anchor="middle" font-size="8.4" font-weight="700" fill="var(--accent)">Hút ẩm</text>
-            <text x="106" y="64" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--accent)">Đóng kín cửa</text>
-            <text x="106" y="77" text-anchor="middle" font-size="8.2" fill="var(--text-secondary)">Sàn khô · Ẩm 55%</text>
-          `
-        },
-        "vn-cua-thang-may": {
-          badge: "Mặt bằng · Sảnh chung cư",
-          before: `
-            <rect x="16" y="46" width="38" height="62" rx="3" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.2"/>
-            <text x="35" y="80" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--bad)">Thang</text>
-            <rect x="78" y="36" width="96" height="84" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <line x1="78" y1="64" x2="78" y2="90" stroke="var(--bad)" stroke-width="2.6"/>
-            <line x1="54" y1="77" x2="148" y2="77" stroke="var(--bad)" stroke-width="1.6" stroke-dasharray="3 2"/>
-            <text x="126" y="60" text-anchor="middle" font-size="8.4" fill="var(--bad)">Ồn &amp; nhìn thẳng</text>
-            <text x="126" y="102" text-anchor="middle" font-size="8.4" fill="var(--text-secondary)">Phòng khách</text>
-          `,
-          after: `
-            <rect x="16" y="46" width="38" height="62" rx="3" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1.2"/>
-            <text x="35" y="80" text-anchor="middle" font-size="8.2" fill="var(--text-secondary)">Thang</text>
-            <rect x="78" y="36" width="96" height="84" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <line x1="78" y1="64" x2="78" y2="90" stroke="var(--accent)" stroke-width="2.6"/>
-            <rect x="96" y="56" width="12" height="42" rx="2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
-            <path d="M80 77 L92 77 Q94 106 116 106" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
-            <text x="138" y="74" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--accent)">Vách lam</text>
-            <text x="138" y="88" text-anchor="middle" font-size="8.2" fill="var(--text-secondary)">+ Gioăng cửa</text>
-          `
-        },
-        "vn-cua-ban-cong": {
-          badge: "Mặt bằng · Xuyên Đường",
-          before: `
-            <rect x="22" y="36" width="144" height="90" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <line x1="22" y1="66" x2="22" y2="96" stroke="var(--bad)" stroke-width="2.8"/>
-            <line x1="166" y1="66" x2="166" y2="96" stroke="var(--bad)" stroke-width="2.8"/>
-            <line x1="24" y1="81" x2="164" y2="81" stroke="var(--bad)" stroke-width="1.8" stroke-dasharray="4 2"/>
-            <polygon points="164,81 157,77 157,85" fill="var(--bad)"/>
-            <text x="94" y="64" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--bad)">Gió lùa xuyên thẳng</text>
-            <text x="94" y="106" text-anchor="middle" font-size="8.2" fill="var(--text-secondary)">Cửa chính → Ban công</text>
-          `,
-          after: `
-            <rect x="22" y="36" width="144" height="90" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <line x1="22" y1="66" x2="22" y2="96" stroke="var(--accent)" stroke-width="2.6"/>
-            <line x1="166" y1="66" x2="166" y2="96" stroke="var(--accent)" stroke-width="2.6"/>
-            <rect x="52" y="60" width="12" height="42" rx="2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
-            <circle cx="134" cy="96" r="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.1"/>
-            <path d="M24 81 L48 81 Q56 112 94 112 Q122 112 130 81 L162 81" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
-            <text x="108" y="56" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--accent)">Vách đệm + Rèm lệch</text>
-          `
-        },
-        "vn-studio-nha-tro": {
-          badge: "Mặt bằng · Studio 18–25 m²",
-          before: `
-            <rect x="20" y="36" width="148" height="90" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <rect x="26" y="42" width="46" height="32" rx="3" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.1"/>
-            <text x="49" y="61" text-anchor="middle" font-size="8.4" font-weight="700" fill="var(--bad)">Bếp mở</text>
-            <rect x="82" y="46" width="52" height="36" rx="3" fill="var(--bg-card)" stroke="var(--bad)" stroke-width="1.2"/>
-            <text x="108" y="67" text-anchor="middle" font-size="8.4" font-weight="700" fill="var(--bad)">Giường sát bếp</text>
-            <line x1="162" y1="50" x2="162" y2="82" stroke="var(--bad)" stroke-width="2.4"/>
-            <text x="116" y="108" text-anchor="middle" font-size="8.2" fill="var(--bad)">Gương chiếu giường</text>
-          `,
-          after: `
-            <rect x="20" y="36" width="148" height="90" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <rect x="26" y="42" width="44" height="30" rx="3" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.1"/>
-            <text x="48" y="60" text-anchor="middle" font-size="8.3" font-weight="700" fill="var(--gold)">Bếp + Hút</text>
-            <line x1="78" y1="40" x2="78" y2="108" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 2"/>
-            <rect x="92" y="44" width="68" height="40" rx="3" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
-            <text x="126" y="63" text-anchor="middle" font-size="8.4" font-weight="700" fill="var(--accent)">Giường tựa tường</text>
-            <text x="126" y="76" text-anchor="middle" font-size="8.1" fill="var(--text-secondary)">Rèm ngăn · Che gương</text>
-          `
-        },
-        "vn-ccmn-mot-thang": {
-          badge: "Mặt cắt · PCCC CCMN",
-          before: `
-            <rect x="26" y="36" width="114" height="92" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <line x1="26" y1="82" x2="140" y2="82" stroke="var(--text-secondary)" stroke-width="1.1"/>
-            <rect x="140" y="44" width="26" height="34" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.6"/>
-            <line x1="146" y1="44" x2="146" y2="78" stroke="var(--bad)" stroke-width="1.2"/>
-            <line x1="154" y1="44" x2="154" y2="78" stroke="var(--bad)" stroke-width="1.2"/>
-            <line x1="162" y1="44" x2="162" y2="78" stroke="var(--bad)" stroke-width="1.2"/>
-            <text x="83" y="64" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--bad)">Chuồng cọp hàn kín</text>
-            <text x="83" y="108" text-anchor="middle" font-size="8.3" fill="var(--bad)">1 thang bít lối thoát</text>
-          `,
-          after: `
-            <rect x="26" y="36" width="114" height="92" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <line x1="26" y1="82" x2="140" y2="82" stroke="var(--text-secondary)" stroke-width="1.1"/>
-            <rect x="140" y="44" width="26" height="34" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="3 2"/>
-            <path d="M153 78 L153 124" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="3 2"/>
-            <text x="83" y="62" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--accent)">Cửa thoát khóa nhanh</text>
-            <text x="83" y="104" text-anchor="middle" font-size="8.3" fill="var(--accent)">Thang dây + Mặt nạ</text>
-            <text x="83" y="117" text-anchor="middle" font-size="8.1" fill="var(--text-secondary)">Hành lang thông thoáng</text>
-          `
-        },
-        "vn-bep-wc-sat": {
-          badge: "Mặt bằng · Bếp & WC",
-          before: `
-            <rect x="20" y="38" width="66" height="84" rx="3" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.3"/>
-            <text x="53" y="82" text-anchor="middle" font-size="9" font-weight="700" fill="var(--bad)">WC</text>
-            <line x1="86" y1="66" x2="86" y2="94" stroke="var(--bad)" stroke-width="2.8"/>
-            <rect x="86" y="38" width="82" height="84" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <rect x="116" y="66" width="42" height="28" rx="3" fill="var(--bg-card)" stroke="var(--bad)" stroke-width="1.2"/>
-            <text x="137" y="83" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--bad)">Bếp nấu</text>
-            <line x1="88" y1="80" x2="114" y2="80" stroke="var(--bad)" stroke-width="1.6" stroke-dasharray="3 2"/>
-          `,
-          after: `
-            <rect x="20" y="38" width="66" height="84" rx="3" fill="var(--bg-card)" stroke="var(--text-secondary)" stroke-width="1.3"/>
-            <text x="53" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-secondary)">WC</text>
-            <line x1="36" y1="122" x2="66" y2="122" stroke="var(--accent)" stroke-width="2.6"/>
-            <rect x="86" y="38" width="82" height="84" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
-            <line x1="86" y1="38" x2="86" y2="122" stroke="var(--text-primary)" stroke-width="2"/>
-            <rect x="118" y="46" width="42" height="28" rx="3" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>
-            <text x="139" y="63" text-anchor="middle" font-size="8.4" font-weight="700" fill="var(--accent)">Bếp chữ L</text>
-            <text x="128" y="102" text-anchor="middle" font-size="8.2" fill="var(--accent)">Đổi cửa + Tay co</text>
-          `
-        }
-      };
-      const sp = specs[id];
-      if (!sp) return "";
-      const safeTitle = (title || id).replace(/"/g, '&quot;');
-      return `
-        <div class="mt-2 pt-2 border-t diag-zoomable" data-vn-diagram="${id}" data-diag-title="${safeTitle}" data-diag-badge="${sp.badge}" data-diag-caption="So sánh Trước (lỗi Loan Đầu/vi khí hậu) và Sau (giải pháp kiến trúc Lớp 1)." data-split-vb="0 0 206 150|214 0 206 150" style="border-color: var(--border-hairline);">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-[11px] font-semibold" style="color: var(--text-tertiary);">${sp.badge}</span>
-            <button type="button" class="diag-zoom-btn" aria-label="Phóng to sơ đồ ${safeTitle}">
-              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
-              <span>Soi to</span>
-            </button>
-          </div>
-          <svg viewBox="0 0 420 150" class="w-full h-auto block rounded-lg select-none" style="background: var(--bg-subtle); border: 1px solid var(--border-hairline);" role="img" aria-label="Sơ đồ Trước và Sau: ${safeTitle}">
-            <g transform="translate(8, 5)">
-              <rect x="0" y="0" width="190" height="140" rx="8" fill="var(--bg-card)" stroke="var(--bad)" stroke-width="1.15"/>
-              <rect x="0" y="0" width="190" height="3" rx="1.5" fill="var(--bad)" opacity="0.85"/>
-              <rect x="8" y="8" width="84" height="16" rx="4" fill="var(--bad-soft)"/>
-              <text x="50" y="19" text-anchor="middle" font-size="8.4" font-weight="700" fill="var(--bad)">TRƯỚC · LỖI</text>
-              ${sp.before}
-            </g>
-            <path d="M202 75 L214 75" stroke="var(--accent)" stroke-width="1.8"/>
-            <polygon points="218,75 212,71 212,79" fill="var(--accent)"/>
-            <g transform="translate(222, 5)">
-              <rect x="0" y="0" width="190" height="140" rx="8" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.15"/>
-              <rect x="0" y="0" width="190" height="3" rx="1.5" fill="var(--accent)" opacity="0.85"/>
-              <rect x="8" y="8" width="96" height="16" rx="4" fill="var(--accent-soft)"/>
-              <text x="56" y="19" text-anchor="middle" font-size="8.4" font-weight="700" fill="var(--accent)">SAU · HÓA GIẢI</text>
-              ${sp.after}
-            </g>
-          </svg>
-        </div>
-      `;
-    }
+    // (renderVNScenario* đã tách sang js/diagrams-svg.js)
 
     // =========================================================================
     // 6B. TRẠCH NHẬT ENGINE (Exact JDN Can Chi + Solar-Term Branch + 12 Trực)
     // =========================================================================
-    const TN_STEMS = ["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
-    const TN_BRANCHES = ["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
-    // use: mức dùng của Trực cho [dọn về ở, động thổ, khai trương]
-    //   nen  = Hiệp Kỷ quyển 11 ghi là nên cho việc đó
-    //   duoc = quyển 11 không nêu, quyển 4 xếp vào nhóm tốt (Trừ, Nguy, Định, Chấp, Thành, Khai)
-    //   can  = quyển 11 không nêu, quyển 4 xếp vào nhóm nên tránh (Kiến, Phá, Bình, Thu, Mãn, Bế)
-    //   ky   = sách ghi là kỵ. Mãn với động thổ theo quyển 4 (Thổ Ôn); Chấp với khai trương là ngày Tiểu Hao.
-    const TN_PURPOSES = ["nhap-trach", "dong-tho", "khai-truong"];
-    const TN_PURPOSE_WORDS = { "nhap-trach": "dọn về ở", "dong-tho": "động thổ, sửa lớn", "khai-truong": "khai trương" };
-    const TN_USE_LABELS = { nen: "Nên", duoc: "Được", can: "Cân nhắc", ky: "Kỵ" };
-    const TN_TRUC = [
-      { name: "Kiến",  use: ["can", "ky", "can"],    desc: "Khí tháng mới khởi: hợp nhận việc, đi xa. Kỵ động thổ (Thổ Phủ)." },
-      { name: "Trừ",   use: ["duoc", "duoc", "duoc"], desc: "Bỏ cũ đón mới: hợp dọn dẹp, quét dọn, chữa bệnh." },
-      { name: "Mãn",   use: ["can", "ky", "nen"],    desc: "Đầy đặn: hợp khai trương, giao dịch, nhập kho. Quyển 4 gọi là Thổ Ôn nên tránh động thổ." },
-      { name: "Bình",  use: ["ky", "ky", "ky"],      desc: "San bằng: chỉ hợp sửa tường, san lối đi." },
-      { name: "Định",  use: ["duoc", "nen", "duoc"], desc: "Ổn định: hợp động thổ, lập kế hoạch, ký giao kèo." },
-      { name: "Chấp",  use: ["duoc", "duoc", "ky"],  desc: "Nắm giữ: việc nhà dùng được. Kỵ khai trương, xuất tiền (Tiểu Hao)." },
-      { name: "Phá",   use: ["ky", "ky", "ky"],      desc: "Nguyệt Phá, ngày xung Chi tháng: chỉ hợp phá dỡ, chữa bệnh." },
-      { name: "Nguy",  use: ["duoc", "duoc", "duoc"], desc: "Tên nghe xấu nhưng sách xếp vào nhóm dùng được, ghi rõ hợp kê giường." },
-      { name: "Thành", use: ["nen", "nen", "nen"],   desc: "Việc dễ thành: hợp dọn về, động thổ, khai trương, nhập học." },
-      { name: "Thu",   use: ["ky", "ky", "ky"],      desc: "Thu vào: hợp thu tiền, không hợp khởi việc mới." },
-      { name: "Khai",  use: ["nen", "nen", "nen"],   desc: "Sách coi là ngày tốt nhất: hợp dọn về, động thổ, khai trương. Kỵ chôn cất." },
-      { name: "Bế",    use: ["ky", "ky", "ky"],      desc: "Đóng kín: chỉ hợp đắp bờ, lấp hố, trám vách." }
-    ];
-
-    // Quy 24 Sơn về 12 Chi theo Song Sơn 雙山 (Hiệp Kỷ Biện Phương Thư, quyển 2):
-    // mỗi Chi ghép với Can hoặc Quái đứng ngay trước nó.
-    const MT_TO_BRANCH = {
-      "Nhâm": 0, "Tý": 0,
-      "Quý": 1, "Sửu": 1,
-      "Cấn": 2, "Dần": 2,
-      "Giáp": 3, "Mão": 3,
-      "Ất": 4, "Thìn": 4,
-      "Tốn": 5, "Tỵ": 5,
-      "Bính": 6, "Ngọ": 6,
-      "Đinh": 7, "Mùi": 7,
-      "Khôn": 8, "Thân": 8,
-      "Canh": 9, "Dậu": 9,
-      "Tân": 10, "Tuất": 10,
-      "Càn": 11, "Hợi": 11
-    };
-
-    // Tam Sát tính theo phương, không theo Song Sơn: mỗi phương gồm 3 Chi và 2 Can kẹp giữa
-    // (Phục Binh, Đại Họa — Hiệp Kỷ quyển 3). Bốn sơn góc Càn, Cấn, Tốn, Khôn nằm ngoài.
-    // branches = Chi của năm hoặc ngày khiến Tam Sát đóng ở phương đó.
-    const TAM_SAT_SECTORS = [
-      { name: "Bắc",  mts: ["Hợi", "Nhâm", "Tý", "Quý", "Sửu"],  branches: [2, 6, 10] },
-      { name: "Đông", mts: ["Dần", "Giáp", "Mão", "Ất", "Thìn"], branches: [5, 9, 1] },
-      { name: "Nam",  mts: ["Tỵ", "Bính", "Ngọ", "Đinh", "Mùi"], branches: [8, 0, 4] },
-      { name: "Tây",  mts: ["Thân", "Canh", "Dậu", "Tân", "Tuất"], branches: [11, 3, 7] }
-    ];
-
-    function getTamSatBranches(sitMt) {
-      const sector = TAM_SAT_SECTORS.find(x => x.mts.includes(sitMt));
-      return sector ? sector.branches : [];
-    }
-
-    // Sao nhập Trung Cung của năm: 2024 là 3, mỗi năm lùi một số.
-    function getAnnualCenterStar(solarYear) {
-      return (((3 - (solarYear - 2024) - 1) % 9) + 9) % 9 + 1;
-    }
-
-    // Tầng năm: Tọa Sơn có phạm Tuế Phá, Thái Tuế, Tam Sát hay Ngũ Hoàng của năm (đổi năm tại Lập Xuân) không?
-    function evalYearForSitting(solarYear, sitMt) {
-      const yearBranch = ((solarYear - 4) % 12 + 12) % 12;
-      const yearStem = ((solarYear - 4) % 10 + 10) % 10;
-      const sitBranch = MT_TO_BRANCH[sitMt];
-      const mt = MOUNTAINS_24.find(x => x.name === sitMt);
-      const hits = [];
-      if (sitBranch === (yearBranch + 6) % 12) hits.push({ key: "tue-pha", name: "Tuế Phá" });
-      if (sitBranch === yearBranch) hits.push({ key: "thai-tue", name: "Thái Tuế" });
-      if (getTamSatBranches(sitMt).includes(yearBranch)) hits.push({ key: "tam-sat", name: "Tam Sát" });
-      if (mt && flyLoShu(getAnnualCenterStar(solarYear), true)[mt.gua] === 5) hits.push({ key: "ngu-hoang", name: "Ngũ Hoàng" });
-      return {
-        solarYear, hits,
-        canChi: `${TN_STEMS[yearStem]} ${TN_BRANCHES[yearBranch]}`,
-        names: hits.map(h => h.name).join(", "),
-        startLabel: getLapXuanVN(solarYear)
-      };
-    }
-
-    // Động thổ: phạm bất kỳ điều nào trong bốn điều trên đều không xếp ngày Cát.
-    // Nhập trạch: chỉ Tuế Phá chặn, vì sách nói rõ nơi Tuế Phá không được hưng tạo và dời chỗ (quyển 3);
-    // Tam Sát, Thái Tuế, Ngũ Hoàng thì cảnh báo. Khai trương: chỉ cảnh báo.
-    function isYearBlocked(yearCheck, purpose) {
-      if (purpose === "dong-tho") return yearCheck.hits.length > 0;
-      if (purpose === "nhap-trach") return yearCheck.hits.some(h => h.key === "tue-pha");
-      return false;
-    }
-
-    function findNextOpenYear(solarYear, sitMt, purpose) {
-      for (let y = solarYear + 1; y <= solarYear + 12; y++) {
-        const chk = evalYearForSitting(y, sitMt);
-        if (!isYearBlocked(chk, purpose)) return chk;
-      }
-      return null;
-    }
-
-    function getSolarLonAtNoonVN(y, m, d) {
-      // Noon UTC+7 = 05:00 UTC
-      const jd = Date.UTC(y, m - 1, d, 5, 0, 0) / 86400000 + 2440587.5;
-      const T = (jd - 2451545.0) / 36525.0;
-      const L0 = (280.46646 + 36000.76983 * T + 0.0003032 * T * T) % 360;
-      const M = (357.52911 + 35999.05029 * T - 0.0001537 * T * T) * Math.PI / 180;
-      const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M)
-              + (0.019993 - 0.000101 * T) * Math.sin(2 * M)
-              + 0.000289 * Math.sin(3 * M);
-      const omega = (125.04 - 1934.136 * T) * Math.PI / 180;
-      let lam = (L0 + C - 0.00569 - 0.00478 * Math.sin(omega)) % 360;
-      if (lam < 0) lam += 360;
-      return lam;
-    }
-
-    // sit: tên Tọa Sơn trong 24 Sơn (nên dùng), hoặc số thứ tự Chi 0..11
-    function evalTrachNhatDay(y, m, d, sit, ownerYear, purpose) {
-      const sitMt = MT_TO_BRANCH[sit] !== undefined ? sit : (TN_BRANCHES[sit] || "Tý");
-      const sitBranch = MT_TO_BRANCH[sitMt];
-      const rawY = parseInt(y, 10);
-      const rawM = parseInt(m, 10);
-      const rawD = parseInt(d, 10);
-      y = Number.isFinite(rawY) ? Math.max(1900, Math.min(2099, rawY)) : 2026;
-      m = Number.isFinite(rawM) ? Math.max(1, Math.min(12, rawM)) : 1;
-      const maxDay = new Date(y, m, 0).getDate();
-      d = Number.isFinite(rawD) ? Math.max(1, Math.min(maxDay, rawD)) : 1;
-      const a = Math.floor((14 - m) / 12);
-      const yy = y + 4800 - a;
-      const mm = m + 12 * a - 3;
-      const jdn = d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
-      const stem = ((jdn + 9) % 10 + 10) % 10;
-      const branch = ((jdn + 1) % 12 + 12) % 12;
-
-      const lon = getSolarLonAtNoonVN(y, m, d);
-      const solarMonthIdx = Math.floor(((lon - 315 + 360) % 360) / 30); // 0=Dần .. 11=Sửu
-      const solarMonthBranch = (solarMonthIdx + 2) % 12;
-      const trucIdx = (branch - solarMonthBranch + 12) % 12;
-      const truc = TN_TRUC[trucIdx];
-
-      // Effective solar year for Thái Tuế
-      const lx = getLapXuanVN(y);
-      const effSolarYear = (m < lx.month || (m === lx.month && d < lx.day)) ? y - 1 : y;
-      const yearBranch = ((effSolarYear - 4) % 12 + 12) % 12;
-      const ownerBranch = ((ownerYear - 4) % 12 + 12) % 12;
-
-      const xungToa = ((branch + 6) % 12) === sitBranch;
-      const tuePha = ((branch + 6) % 12) === yearBranch;
-      const xungOwner = ((branch + 6) % 12) === ownerBranch;
-      const tamSatToa = getTamSatBranches(sitMt).includes(branch);
-      const nguyetPha = trucIdx === 6;
-      const yearCheck = evalYearForSitting(effSolarYear, sitMt);
-      const yearBlocked = isYearBlocked(yearCheck, purpose);
-
-      const pKey = TN_PURPOSES.includes(purpose) ? purpose : "nhap-trach";
-      const trucUse = truc.use[TN_PURPOSES.indexOf(pKey)];
-
-      const warns = [];
-      if (xungToa) warns.push(`Xung Tọa Sơn (ngày ${TN_BRANCHES[branch]} xung ${TN_BRANCHES[sitBranch]}) — Chí kỵ`);
-      if (tuePha) warns.push(`Ngày Tuế Phá (xung năm ${TN_BRANCHES[yearBranch]})`);
-      if (nguyetPha) warns.push("Ngày Nguyệt Phá (Trực Phá)");
-      if (xungOwner) warns.push(`Xung tuổi gia chủ (${TN_BRANCHES[ownerBranch]})`);
-      if (tamSatToa) warns.push(`Phạm Tam Sát Tọa Sơn (${sitMt})`);
-
-      if (trucUse === "ky" && !nguyetPha) warns.push(`Trực ${truc.name} kỵ ${TN_PURPOSE_WORDS[pKey]}`);
-
-      // good: Trực nên dùng cho việc này · ok: dùng được · warn: cân nhắc · bad: kỵ
-      let rating = "warn";
-      if (xungToa || tuePha || nguyetPha || trucUse === "ky") rating = "bad";
-      else if (xungOwner || tamSatToa) rating = "warn";
-      else if (trucUse === "nen") rating = "good";
-      else if (trucUse === "duoc") rating = "ok";
-      // Năm phạm tọa thì ngày sạch đến mấy cũng không xếp Cát.
-      const dayRating = rating;
-      if (yearBlocked && (rating === "good" || rating === "ok")) rating = "warn";
-
-      return {
-        y, m, d, sitMt, dayRating, yearCheck, yearBlocked,
-        canChi: `${TN_STEMS[stem]} ${TN_BRANCHES[branch]}`,
-        branchName: TN_BRANCHES[branch],
-        solarMonthName: TN_BRANCHES[solarMonthBranch],
-        truc, trucIdx, trucUse, rating, warns,
-        xungToa, tuePha, xungOwner, tamSatToa, nguyetPha
-      };
-    }
-
-
-    // Exact Thẩm Thị Huyền Không Học 24-Mountain Flying Star Engine (Hạ Quái)
-    function flyLoShu(centerStar, forward) {
-      // Order of Lo Shu palaces: 5 -> 6 -> 7 -> 8 -> 9 -> 1 -> 2 -> 3 -> 4
-      const order = [5, 6, 7, 8, 9, 1, 2, 3, 4];
-      const map = {};
-      for (let i = 0; i < 9; i++) {
-        const val = forward
-          ? ((centerStar - 1 + i) % 9) + 1
-          : (((centerStar - 1 - i) % 9) + 9) % 9 + 1;
-        map[order[i]] = val;
-      }
-      return map;
-    }
-
-    // Ngưỡng Phân Kim dùng chung cho Tinh Bàn, La bàn, Trợ lý 5 Bước và bài học (Ch09):
-    // ≤3° Hạ Quái · trên 3° đến dưới 6° Thế Quái · từ 6° Tiểu Không Vong · ±1,5° quanh ranh hai quẻ là Đại Không Vong.
-    const KIEM_DEG = 3.0;
-    const TIEU_KHONG_VONG_DEG = 6.0;
-    const DAI_KHONG_VONG_DEG = 1.5;
-
-    function getMountainByDeg(rawDeg) {
-      const parsed = parseFloat(rawDeg);
-      const safeDeg = Number.isFinite(parsed) ? parsed : 180;
-      const deg = ((safeDeg % 360) + 360) % 360;
-      const idx = Math.floor(((deg + 7.5) % 360) / 15);
-      const mt = MOUNTAINS_24[idx];
-      let delta = deg - mt.center;
-      if (delta > 180) delta -= 360;
-      if (delta < -180) delta += 360;
-      const absDelta = Math.abs(delta);
-
-      // Check Đại Không Vong (between two 45° Trigrams: 22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5)
-      const guaBoundaries = [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5];
-      let minGuaDist = 999;
-      for (const b of guaBoundaries) {
-        let diff = Math.abs(deg - b);
-        if (diff > 180) diff = 360 - diff;
-        if (diff < minGuaDist) minGuaDist = diff;
-      }
-
-      let phanKimStatus = "Chính Hướng (Hạ Quái chuẩn)";
-      let phanKimTone = "good";
-      let phanKimAdvice = "Độ số nằm gọn trong biên độ ±3° quanh tâm sơn — khí trường thuần khiết, lập Tinh Bàn Hạ Quái chuẩn xác.";
-      let khongVong = null;
-      if (minGuaDist <= DAI_KHONG_VONG_DEG) {
-        khongVong = "dai";
-        phanKimStatus = "Cảnh báo ĐẠI KHÔNG VONG (Xuất Quái)";
-        phanKimTone = "bad";
-        phanKimAdvice = "Độ hướng rơi sát ranh giới giữa hai quẻ 45° (±1,5°), khí hai bên lẫn vào nhau. Đừng luận nhà theo bàn này: đo lại 3 lần, đứng xa kim loại. Nếu vẫn ra số cũ thì cân nhắc xoay nhẹ cửa.";
-      } else if (absDelta >= TIEU_KHONG_VONG_DEG) {
-        khongVong = "tieu";
-        phanKimStatus = "Cảnh báo Tiểu Không Vong";
-        phanKimTone = "bad";
-        phanKimAdvice = "Độ hướng nằm sát vạch ranh giữa hai sơn trong cùng quẻ (lệch từ 6° trở lên). Bàn này chỉ để tham khảo: đo lại 3 lần, đứng xa kim loại, rồi mới luận.";
-      } else if (absDelta > KIEM_DEG) {
-        phanKimStatus = "Kiêm Hướng (Cần xét Thế Quái)";
-        phanKimTone = "warn";
-        phanKimAdvice = `Độ hướng lệch ${absDelta.toFixed(1)}° so với tâm sơn ${mt.name} (${mt.center}°). Ở chế độ Tự động, ứng dụng đã tự động lập Tinh Bàn theo phép Khởi Thế Quái (Thẩm Trúc Nhưng); bạn có thể bấm nút Hạ Quái / Thế Quái phía trên để so sánh. Ngưỡng 3° là cách phổ biến; có sách chỉ dùng Thế Quái khi lệch 4–6°.`;
-      }
-
-      const sittingIdx = (idx + 12) % 24;
-      const sittingMt = MOUNTAINS_24[sittingIdx];
-      return { deg, facing: mt, sitting: sittingMt, delta, khongVong, phanKimStatus, phanKimTone, phanKimAdvice };
-    }
-
-    // Exact Thẩm Thị Thế Quái Ca Quyết (all 24 mountains -> replacement star)
-    const THE_QUAI_MAP = {
-      "Tý": 1, "Quý": 1, "Giáp": 1, "Thân": 1,
-      "Nhâm": 2, "Mão": 2, "Ất": 2, "Mùi": 2, "Khôn": 2,
-      "Càn": 6, "Hợi": 6, "Thìn": 6, "Tốn": 6, "Tỵ": 6, "Tuất": 6,
-      "Dậu": 7, "Tân": 7, "Sửu": 7, "Cấn": 7, "Bính": 7,
-      "Dần": 9, "Ngọ": 9, "Canh": 9, "Đinh": 9
-    };
-
-    const SOLAR_MONTH_LABELS = [
-      "Tắt",
-      "Th.1 · Dần (Lập Xuân 3–5/2)",
-      "Th.2 · Mão (Kinh Trập ~05/03)",
-      "Th.3 · Thìn (Thanh Minh ~05/04)",
-      "Th.4 · Tỵ (Lập Hạ ~05/05)",
-      "Th.5 · Ngọ (Mang Chủng ~06/06)",
-      "Th.6 · Mùi (Tiểu Thử ~07/07)",
-      "Th.7 · Thân (Lập Thu ~07/08)",
-      "Th.8 · Dậu (Bạch Lộ ~07/09)",
-      "Th.9 · Tuất (Hàn Lộ ~08/10)",
-      "Th.10 · Hợi (Lập Đông ~07/11)",
-      "Th.11 · Tý (Đại Tuyết ~07/12)",
-      "Th.12 · Sửu (Tiểu Hàn ~05/01)"
-    ];
-
-    function getMonthlyCenterStar(year, monthIdx) {
-      if (!year || !monthIdx || monthIdx < 1 || monthIdx > 12) return null;
-      // Branch index: (year - 4) % 12 -> 0:Tý, 1:Sửu, 2:Dần, 3:Mão, 4:Thìn, 5:Tỵ, 6:Ngọ, 7:Mùi, 8:Thân, 9:Dậu, 10:Tuất, 11:Hợi
-      const b = ((year - 4) % 12 + 12) % 12;
-      let startStar = 8; // Tý(0), Mão(3), Ngọ(6), Dậu(9) -> 8
-      if (b === 1 || b === 4 || b === 7 || b === 10) startStar = 5; // Sửu, Thìn, Mùi, Tuất -> 5
-      else if (b === 2 || b === 5 || b === 8 || b === 11) startStar = 2; // Dần, Tỵ, Thân, Hợi -> 2
-      return ((startStar - (monthIdx - 1) - 1) % 9 + 9) % 9 + 1;
-    }
-
-    // Tìm cung tài khí và cung đinh khí theo Vận đang hành trong bàn gốc của ngôi nhà.
-    // Sao đương vận (9) đứng trước, sinh khí (1) đứng sau. Sao 9 ở Trung Cung là "lệnh tinh nhập tù" thì mượn cung có sao 1.
-    function readCurrentStars(mountainMap, facingMap, info) {
-      const guaOf = (map, star) => [1, 2, 3, 4, 5, 6, 7, 8, 9].find(g => map[g] === star);
-      const pick = (map) => {
-        const gua9 = guaOf(map, CURRENT_PERIOD);
-        const gua1 = guaOf(map, NEXT_PERIOD);
-        const jailed = gua9 === 5;
-        const gua = jailed ? gua1 : gua9;
-        return {
-          gua, star: jailed ? NEXT_PERIOD : CURRENT_PERIOD, name: GUA_SHORT[gua], jailed,
-          gua9, gua1,
-          atFacing: gua === info.facing.gua, atSitting: gua === info.sitting.gua
-        };
-      };
-      return { wealth: pick(facingMap), health: pick(mountainMap) };
-    }
-
-    function calcFlyingStarChart(period, rawDeg, annualYear, chartMode = "auto", monthlyMonth = 0) {
-      const p = Math.max(1, Math.min(9, parseInt(period, 10) || 9));
-      const info = getMountainByDeg(rawDeg);
-      const baseMap = flyLoShu(p, true);
-
-      const sitBaseStar = baseMap[info.sitting.gua];
-      const facBaseStar = baseMap[info.facing.gua];
-
-      const isKiem = Math.abs(info.delta) > KIEM_DEG;
-      const usedTheQuai = chartMode === "the-quai" || (chartMode === "auto" && isKiem);
-
-      function resolveStarFlight(baseStar, originalMt, useReplacement) {
-        if (baseStar === 5) {
-          // Ngũ Hoàng không có bản cung nên không có sao thế: luôn giữ 5 nhập Trung Cung,
-          // chỉ mượn Âm Dương của chính Tọa/Hướng Sơn để định bay thuận hay nghịch.
-          return { startStar: 5, forward: originalMt.yang, matchedMt: originalMt.name, replaced: false };
-        }
-        const matched = MOUNTAINS_24.find(m => m.gua === baseStar && m.yuan === originalMt.yuan);
-        const forward = matched ? matched.yang : originalMt.yang;
-        if (useReplacement && matched && THE_QUAI_MAP[matched.name]) {
-          const rep = THE_QUAI_MAP[matched.name];
-          return { startStar: rep, forward, matchedMt: matched.name, replaced: rep !== baseStar };
-        }
-        return { startStar: baseStar, forward, matchedMt: matched ? matched.name : null, replaced: false };
-      }
-
-      const sitFlight = resolveStarFlight(sitBaseStar, info.sitting, usedTheQuai);
-      const facFlight = resolveStarFlight(facBaseStar, info.facing, usedTheQuai);
-
-      const sitForward = sitFlight.forward;
-      const facForward = facFlight.forward;
-
-      const mountainMap = flyLoShu(sitFlight.startStar, sitForward);
-      const facingMap = flyLoShu(facFlight.startStar, facForward);
-      const annualMeta = annualYear && ANNUAL_INFO[annualYear] ? ANNUAL_INFO[annualYear] : null;
-      const annualMap = annualMeta ? flyLoShu(annualMeta.center, true) : null;
-
-      const monthCenter = (annualYear && monthlyMonth >= 1 && monthlyMonth <= 12)
-        ? getMonthlyCenterStar(annualYear, monthlyMonth)
-        : null;
-      const monthlyMap = monthCenter ? flyLoShu(monthCenter, true) : null;
-
-      // Detect Cách Cục (Chart Pattern)
-      const sAtSit = mountainMap[info.sitting.gua] === p;
-      const sAtFac = mountainMap[info.facing.gua] === p;
-      const fAtFac = facingMap[info.facing.gua] === p;
-      const fAtSit = facingMap[info.sitting.gua] === p;
-
-      let pattern = "Bình Hòa / Biến Cách";
-      let patternTone = "warn";
-      let patternNote = "Kiểm tra phân bố sao đương vận và Loan Đầu thực địa.";
-      if (sAtSit && fAtFac) {
-        pattern = "Vượng Sơn Vượng Hướng";
-        patternTone = "good";
-        patternNote = "Cách cục đẹp nhất: Sơn Tinh đương vận ở Tọa (vượng nhân đinh, sức khỏe), Hướng Tinh đương vận ở Hướng (vượng tài lộc).";
-      } else if (fAtSit && sAtFac) {
-        pattern = "Thượng Sơn Hạ Thủy";
-        patternTone = "bad";
-        patternNote = "Thế đảo nghịch: sao Tài lên núi (Tọa), sao Đinh xuống nước (Hướng). Cần tận dụng địa hình đặc thù hoặc mượn Thành Môn để hóa giải.";
-      } else if (sAtFac && fAtFac) {
-        pattern = "Song Tinh Hội Hướng";
-        patternTone = "good";
-        patternNote = "Cả Sơn Tinh và Hướng Tinh đương vận cùng tụ phía trước. Phía trước cần có Minh Đường/Thủy sạch rồi mới có Án Sơn vừa tầm thì Đinh Tài lưỡng vượng.";
-      } else if (sAtSit && fAtSit) {
-        pattern = "Song Tinh Hội Tọa";
-        patternTone = "warn";
-        patternNote = "Hai sao đương vận cùng tụ phía sau lưng: mạnh về sức khỏe, gia đạo; muốn phát tài mạnh cần có nước/khoảng thoáng hợp lý hoặc dùng Thành Môn.";
-      }
-
-      // Special patterns: Phục Ngâm, Phản Ngâm, Hợp Thập, Tam Ban Quái, Thất Tinh Đả Kiếp
-      const specials = [];
-      if (usedTheQuai) {
-        specials.push(`Khởi Thế Quái (${sitFlight.replaced ? `Sơn ${sitBaseStar}→${sitFlight.startStar}` : `Sơn giữ ${sitFlight.startStar}`} · ${facFlight.replaced ? `Hướng ${facBaseStar}→${facFlight.startStar}` : `Hướng giữ ${facFlight.startStar}`})`);
-      }
-      if (mountainMap[5] === 5 && sitForward) specials.push("Sơn Tinh Phục Ngâm");
-      if (facingMap[5] === 5 && facForward) specials.push("Hướng Tinh Phục Ngâm");
-      if (mountainMap[5] === 5 && !sitForward) specials.push("Sơn Tinh Phản Ngâm");
-      if (facingMap[5] === 5 && !facForward) specials.push("Hướng Tinh Phản Ngâm");
-
-      const allGua = [1,2,3,4,5,6,7,8,9];
-      if (allGua.every(g => mountainMap[g] + baseMap[g] === 10)) specials.push("Sơn – Vận Toàn Bàn Hợp Thập");
-      if (allGua.every(g => facingMap[g] + baseMap[g] === 10)) specials.push("Hướng – Vận Toàn Bàn Hợp Thập");
-
-      const triads = allGua.map(g => [mountainMap[g], facingMap[g], baseMap[g]].sort((a,b) => a - b));
-      const isPhuMau = triads.every(t => (t[0] === 1 && t[1] === 4 && t[2] === 7) || (t[0] === 2 && t[1] === 5 && t[2] === 8) || (t[0] === 3 && t[1] === 6 && t[2] === 9));
-      const isLienChau = triads.every(t => (t[1] - t[0] === 1 && t[2] - t[1] === 1) || (t[0] === 1 && t[1] === 2 && t[2] === 9) || (t[0] === 1 && t[1] === 8 && t[2] === 9));
-      if (isPhuMau) specials.push("Phụ Mẫu Tam Ban Quái (1–4–7 / 2–5–8 / 3–6–9)");
-      else if (isLienChau) specials.push("Liên Châu Tam Ban Quái");
-
-      // Thất Tinh Đả Kiếp: Song Tinh Hội Hướng, và Hướng Tinh ở ba cung cùng nhóm hợp thành 1–4–7, 2–5–8 hoặc 3–6–9.
-      // - Hướng nhà ở Ly, Chấn hoặc Càn (9–3–6): Ly Cung Đả Kiếp — chân.
-      // - Hướng nhà ở Khảm, Tốn hoặc Đoài (1–4–7): Khảm Cung Đả Kiếp — giả.
-      const isTriad = (arr) => {
-        const s = [...arr].sort((a,b) => a - b);
-        return (s[0]===1 && s[1]===4 && s[2]===7) || (s[0]===2 && s[1]===5 && s[2]===8) || (s[0]===3 && s[1]===6 && s[2]===9);
-      };
-      let thatTinh = { ok: false, type: null, label: "" };
-      if (sAtFac && fAtFac) {
-        const LY_GROUP = [9, 3, 6];
-        const KHAM_GROUP = [1, 4, 7];
-        const inTriad = (grp) => grp.includes(info.facing.gua) && isTriad(grp.map(g => facingMap[g]));
-        if (inTriad(LY_GROUP)) {
-          thatTinh = { ok: true, type: "ly-cung", label: "Ly Cung Đả Kiếp (chân · Ly–Chấn–Càn)" };
-        } else if (inTriad(KHAM_GROUP)) {
-          thatTinh = { ok: false, type: "kham-cung-gia", label: "Khảm Cung Đả Kiếp (giả · Khảm–Tốn–Đoài, chỉ tham khảo)" };
-        }
-        if (thatTinh.type) specials.push(thatTinh.label);
-      }
-
-      // Thành Môn Quyết chuẩn Thẩm Thị Huyền Không Học (2 cung kề trái/phải của cung Hướng):
-      // - Chính hay Phụ là theo vị trí: cung kề hợp số Hà Đồ với cung Hướng (1–6, 2–7, 3–8, 4–9) là Chính, cung kề kia là Phụ.
-      // - Dùng được hay không là theo phi tinh: Vận Tinh tại cung kề nhập Trung Cung, bay theo Âm Dương của sơn cùng Nguyên Long;
-      //   chỉ khi bay nghịch thì sao đương vận (p) mới về đúng cung kề đó.
-      const HA_DO_PAIR = { 1: 6, 6: 1, 2: 7, 7: 2, 3: 8, 8: 3, 4: 9, 9: 4 };
-      const RING_8 = [1, 8, 3, 4, 9, 2, 7, 6];
-      const fIdx = RING_8.indexOf(info.facing.gua);
-      const gateLeft = RING_8[(fIdx + 7) % 8];
-      const gateRight = RING_8[(fIdx + 1) % 8];
-      const castleGates = [gateLeft, gateRight].map(g => {
-        const gateBaseStar = baseMap[g];
-        const gateSelfMt = MOUNTAINS_24.find(m => m.gua === g && m.yuan === info.facing.yuan);
-        const gateRefMt = gateBaseStar === 5
-          ? gateSelfMt
-          : MOUNTAINS_24.find(m => m.gua === gateBaseStar && m.yuan === info.facing.yuan);
-        const gateForward = gateRefMt ? gateRefMt.yang : info.facing.yang;
-        const gateMap = flyLoShu(gateBaseStar, gateForward);
-        return {
-          gua: g,
-          name: GUA_SHORT[g],
-          facingStar: facingMap[g],
-          isMain: HA_DO_PAIR[info.facing.gua] === g,
-          usable: gateMap[g] === p
-        };
-      }).sort((a, b) => Number(b.isMain) - Number(a.isMain));
-      const usableGates = castleGates.filter(g => g.usable);
-      // Thành Môn chỉ đắc dụng trong Vận lập bàn; hết Vận đó thì ghi rõ là đã qua.
-      const isCurrentPeriod = p === CURRENT_PERIOD;
-      usableGates.forEach(g => {
-        specials.push(`${g.isMain ? "Chính" : "Phụ"} Thành Môn dùng được: ${g.name}${isCurrentPeriod ? "" : ` (chỉ trong Vận ${p}, đã qua)`}`);
-      });
-
-      // Đọc bàn theo Vận đang hành: Hướng Tinh 9 và 1 quản tài khí, Sơn Tinh 9 và 1 quản đinh khí.
-      const now = readCurrentStars(mountainMap, facingMap, info);
-      if (now.wealth.jailed) specials.push(`Hướng Tinh ${CURRENT_PERIOD} Nhập Tù`);
-      if (now.health.jailed) specials.push(`Sơn Tinh ${CURRENT_PERIOD} Nhập Tù`);
-
-      const phucNgam = {
-        sit: mountainMap[5] === 5 && sitForward,
-        fac: facingMap[5] === 5 && facForward
-      };
-      const phanNgam = {
-        sit: mountainMap[5] === 5 && !sitForward,
-        fac: facingMap[5] === 5 && !facForward
-      };
-      const alerts = [];
-      if (now.wealth.jailed) alerts.push(`<strong>Hướng Tinh ${CURRENT_PERIOD} Nhập Tù:</strong> sao tài của Vận ${CURRENT_PERIOD} nằm ở Trung Cung, giữa nhà, nên tài khí bí. Ngoại lệ: trước cửa có sông hồ lớn hoặc đường rộng uốn lượn êm thì sách coi là “nhập tù nhưng không bị giam hãm”.`);
-      if (now.health.jailed) alerts.push(`<strong>Sơn Tinh ${CURRENT_PERIOD} Nhập Tù:</strong> sao quản sức khỏe của Vận ${CURRENT_PERIOD} nằm ở Trung Cung. Giữ giữa nhà sáng, thoáng, không đặt nhà vệ sinh hay kho chật ở đó.`);
-      if (phucNgam.fac || phucNgam.sit) alerts.push(`<strong>${[phucNgam.sit ? "Sơn Tinh" : "", phucNgam.fac ? "Hướng Tinh" : ""].filter(Boolean).join(" và ")} Phục Ngâm:</strong> sao 5 vào Trung Cung bay thuận, các sao trùng số gốc của cung nên khí ì lại. Sách xếp vào cách xấu; cần Loan Đầu thật thoáng để bù.`);
-      if (phanNgam.fac || phanNgam.sit) alerts.push(`<strong>${[phanNgam.sit ? "Sơn Tinh" : "", phanNgam.fac ? "Hướng Tinh" : ""].filter(Boolean).join(" và ")} Phản Ngâm:</strong> sao 5 vào Trung Cung bay nghịch, sao vượng của Vận ${p} vẫn về đúng chỗ nên tự nó không xấu. Tốt hay xấu đều đến nhanh, nên phải kiểm kỹ đường đâm và nước xấu ngoài nhà.`);
-
-      return {
-        period: p, ...info,
-        baseMap, mountainMap, facingMap, annualMap, annualMeta,
-        monthlyMap, monthCenter, monthlyMonth,
-        sitForward, facForward, usedTheQuai, isKiem, sitFlight, facFlight, castleGates,
-        thatTinh, thanhMon: usableGates,
-        pattern, patternTone, patternNote, specials, alerts,
-        now, phucNgam, phanNgam, isCurrentPeriod
-      };
-    }
-
-    function evalLoBan(mm, ruler) {
-      const num = Number(mm);
-      const isValid = Number.isFinite(num) && num > 0;
-      const val = isValid ? Math.max(1, Math.round(num)) : 1;
-      const rem = ((val - 1) % ruler.cycle) + 1;
-      const segSize = ruler.cycle / ruler.cungs.length;
-      const idx = Math.min(ruler.cungs.length - 1, Math.floor((rem - 0.001) / segSize));
-      return { cung: ruler.cungs[idx], idx, rem, pct: (rem / ruler.cycle) * 100, invalid: !isValid };
-    }
+    // 6B. TRẠCH NHẬT — đã tách sang js/fengshui-engine.js
 
     // =========================================================================
     // 7. APPEARANCE & SHEETS
@@ -5446,6 +4033,9 @@
                   <p class="text-[12.5px] mt-0.5" style="color: var(--text-secondary);">Nhập Vận nhập trạch &amp; Độ số La Kinh Hướng Nhà (0°–360°).</p>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" id="qr-van9-btn" class="w-8 h-8 rounded-full flex items-center justify-center active:opacity-75" style="background: var(--bg-subtle); color: var(--accent); border: 0.5px solid var(--border-hairline);" aria-label="Mã QR Tinh Bàn này" title="Hiện mã QR Tinh Bàn offline">
+                    <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                  </button>
                   <button type="button" id="share-van9-btn" class="w-8 h-8 rounded-full flex items-center justify-center active:opacity-75" style="background: var(--bg-subtle); color: var(--accent); border: 0.5px solid var(--border-hairline);" aria-label="Chia sẻ liên kết Tinh Bàn này" title="Chia sẻ liên kết Tinh Bàn">
                     <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
                   </button>
@@ -6804,7 +5394,7 @@
       if (rest.houseType === undefined && type !== undefined) rest.houseType = type;
       if (rest.ownerYear === undefined && birthYear !== undefined) rest.ownerYear = birthYear;
       if (rest.ownerGender === undefined && gender !== undefined) rest.ownerGender = gender;
-      return rest;
+      return window.KhamDuDossier ? window.KhamDuDossier.normalizeDossierFields(rest) : rest;
     }
 
     // 5 năm tới tính từ năm hiện tại, nằm trong khoảng app có dữ liệu.
@@ -7101,11 +5691,14 @@
 
                   ${hp.note ? `<p class="text-[13.5px] leading-relaxed mb-0" style="color: var(--text-secondary);">${_esc(hp.note)}</p>` : ""}
 
-                  <div class="flex items-center gap-2 pt-0.5">
+                  ${window.KhamDuDossier ? window.KhamDuDossier.renderHomeDossierStripHTML(hp, scoreHomeProfile(hp), CHECKLIST_BY_TYPE[hp.houseType || "nha-pho"]) : ""}
+
+                  <div class="flex items-center gap-1.5 pt-0.5 flex-wrap">
                     <button type="button" class="hp-load-btn flex-1 py-2 px-3 rounded-xl text-[13px] font-semibold text-white active:opacity-80 whitespace-nowrap" data-hp-id="${hp.id}" style="background: var(--accent);">Mở phân tích</button>
-                    <button type="button" class="hp-report-btn py-2 px-3 rounded-xl text-[13px] font-semibold active:opacity-80 whitespace-nowrap" data-hp-id="${hp.id}" style="background: var(--bg-subtle); color: var(--text-primary);">PDF</button>
-                    <button type="button" class="hp-edit-btn py-2 px-2.5 rounded-xl text-[12.5px] font-semibold active:opacity-70" data-hp-id="${hp.id}" style="color: var(--text-secondary);">Sửa</button>
-                    <button type="button" class="hp-del-btn py-2 px-2.5 rounded-xl text-[12.5px] font-semibold active:opacity-70" data-hp-id="${hp.id}" style="color: var(--danger);">Xóa</button>
+                    <button type="button" class="hp-report-btn py-2 px-2.5 rounded-xl text-[12.5px] font-semibold active:opacity-80 whitespace-nowrap" data-hp-id="${hp.id}" style="background: var(--bg-subtle); color: var(--text-primary);">PDF</button>
+                    <button type="button" class="hp-qr-btn py-2 px-2.5 rounded-xl text-[12.5px] font-semibold active:opacity-80 flex items-center justify-center" data-hp-id="${hp.id}" style="background: var(--bg-subtle); color: var(--accent);" aria-label="Mã QR Tinh Bàn nhà này" title="Mã QR offline"><i data-lucide="qr-code" class="w-3.5 h-3.5"></i></button>
+                    <button type="button" class="hp-edit-btn py-2 px-2 rounded-xl text-[12.5px] font-semibold active:opacity-70" data-hp-id="${hp.id}" style="color: var(--text-secondary);">Sửa</button>
+                    <button type="button" class="hp-del-btn py-2 px-2 rounded-xl text-[12.5px] font-semibold active:opacity-70" data-hp-id="${hp.id}" style="color: var(--danger);">Xóa</button>
                   </div>
                 </div>
               `;
@@ -7258,8 +5851,9 @@
               </div>
               <p class="text-[12.5px]" style="color: var(--text-secondary);">Tạo chuỗi mã gọn <code>KD28:…</code> chứa Hồ sơ Nhà, tiến độ 30 ngày, 64 Quiz, 47 Flashcards và Ghi chú để dán sang điện thoại hoặc máy tính khác.</p>
               <textarea id="sync-code-input" rows="2" placeholder="Dán mã bắt đầu bằng KD28:... tại đây để khôi phục" class="w-full p-2.5 rounded-xl text-[12px] font-mono border outline-none" style="background: var(--bg-subtle); border-color: var(--border); color: var(--text-primary);"></textarea>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <button type="button" id="gen-sync-code-btn" class="py-2.5 px-3 rounded-xl text-[13px] font-bold text-white active:opacity-80" style="background: var(--accent);">Tạo &amp; Sao chép Mã</button>
+                <button type="button" id="qr-sync-code-btn" class="py-2.5 px-3 rounded-xl text-[13px] font-semibold border flex items-center justify-center gap-1.5 active:opacity-80" style="background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent);"><i data-lucide="qr-code" class="w-4 h-4 shrink-0"></i><span>Mã QR đồng bộ</span></button>
                 <button type="button" id="apply-sync-code-btn" class="py-2.5 px-3 rounded-xl text-[13px] font-semibold border active:opacity-80" style="background: var(--bg-subtle); border-color: var(--border); color: var(--text-primary);">Nạp Mã đồng bộ</button>
               </div>
             </div>
@@ -7285,7 +5879,7 @@
                 ${state.confirmResetStep ? "Chạm thêm 1 lần nữa để xác nhận xóa toàn bộ" : "Đặt lại dữ liệu ứng dụng"}
               </button>
             </div>
-            <p class="text-center text-[11.5px] pt-1" style="color: var(--text-tertiary);">Kham Dư v32.0 · Kiểm định toàn diện (${ARTICLES.length} Chương · ${Object.values(CHAPTER_QUIZZES).reduce((s, q) => s + q.length, 0)} Quiz · ${Object.keys(GLOSSARY).length} Thuật ngữ · 47 Flashcards) · 100% Offline</p>
+            <p class="text-center text-[11.5px] pt-1" style="color: var(--text-tertiary);">Kham Dư v33.0 · Kiểm định toàn diện (${ARTICLES.length} Chương · ${Object.values(CHAPTER_QUIZZES).reduce((s, q) => s + q.length, 0)} Quiz · ${Object.keys(GLOSSARY).length} Thuật ngữ · 47 Flashcards) · 100% Offline</p>
           </div>
         `;
       }
@@ -7372,6 +5966,7 @@
       // Article cards
       document.querySelectorAll(".article-open-card").forEach(el => {
         el.addEventListener("click", () => {
+          if (state.tab === "read" && !state.articleId) _listScrollMem.read = Math.round(getAppScrollTop());
           state.tab = "read";
           state.articleId = el.dataset.articleId;
           state.lastArticleId = el.dataset.articleId;
@@ -7885,6 +6480,21 @@
           );
         });
       }
+      const _qrVan9Btn = document.getElementById("qr-van9-btn");
+      if (_qrVan9Btn && window.KhamDuQR) {
+        _qrVan9Btn.addEventListener("click", () => {
+          const chart = calcFlyingStarChart(state.fsPeriod, state.fsDeg, 0);
+          const url = buildAppShareUrl({ deg: state.fsDeg, p: state.fsPeriod });
+          window.KhamDuQR.openQRSheet({
+            title: `Tinh Bàn ${Number(state.fsDeg).toFixed(0)}° · Vận ${state.fsPeriod}`,
+            subtitle: `Tọa ${chart.sitting.name} – Hướng ${chart.facing.name} · ${chart.pattern}`,
+            payload: url,
+            ecc: "M",
+            filename: `kham-du-tinh-ban-v${state.fsPeriod}-${Math.round(state.fsDeg)}deg`,
+            caption: "Quét bằng camera để mở đúng Tinh Bàn này trên thiết bị khác (tạo 100% offline)."
+          });
+        });
+      }
       document.querySelectorAll(".case-filter-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           state.caseFilter = btn.dataset.cat;
@@ -8037,10 +6647,13 @@
             ownerDay: state.quaiDay,
             ownerGender: state.quaiGender,
             checklistPct: getChecklistPctForType(state.ckHouseType || "nha-pho"),
+            checklistDone: (state.checklistDone || []).filter(id => ((CHECKLIST_BY_TYPE[state.ckHouseType || "nha-pho"] || {}).items || []).some(it => it.id === id)),
+            todos: [],
             note: `Lưu nhanh từ Bộ công cụ: ${chart.pattern}, góc ${Number(state.fsDeg).toFixed(1)}°.`,
             updatedAt: today
           };
           state.homeProfiles = [newProfile, ...(state.homeProfiles || [])];
+          state.activeHomeId = newProfile.id;
           state.editingHomeId = null;
           saveState();
           render();
@@ -8078,8 +6691,15 @@
           };
           const list = Array.isArray(state.homeProfiles) ? [...state.homeProfiles] : [];
           const idx = list.findIndex(x => x.id === item.id);
-          // Giữ lại các lỗi Loan Đầu đã chấm ở Trợ lý 5 Bước khi sửa hồ sơ
-          if (idx >= 0 && Array.isArray(list[idx].auditIssues)) item.auditIssues = list[idx].auditIssues;
+          // Giữ lại các lỗi Loan Đầu, danh sách To-do & bản chụp khảo sát khi sửa hồ sơ
+          if (idx >= 0) {
+            if (Array.isArray(list[idx].auditIssues)) item.auditIssues = list[idx].auditIssues;
+            if (Array.isArray(list[idx].todos)) item.todos = list[idx].todos;
+            if (list[idx].houseType === item.houseType && Array.isArray(list[idx].checklistDone)) {
+              item.checklistDone = list[idx].checklistDone;
+              if (Number.isFinite(list[idx].checklistPct)) item.checklistPct = list[idx].checklistPct;
+            }
+          }
           if (idx >= 0) list[idx] = item;
           else list.unshift(item);
           state.homeProfiles = list;
@@ -8093,6 +6713,7 @@
         btn.addEventListener("click", () => {
           const hp = (state.homeProfiles || []).find(x => x.id === btn.dataset.hpId);
           if (!hp) return;
+          state.activeHomeId = hp.id;
           state.fsPeriod = hp.period || 9;
           state.fsDeg = hp.deg || 0;
           state.ckHouseType = hp.houseType || "nha-pho";
@@ -8128,7 +6749,7 @@
       function buildBackupJSON() {
         return JSON.stringify({
           app: "Kham Du - Phong Thuy Chinh Tong",
-          version: "32.0",
+          version: "33.0",
           exportedAt: new Date().toISOString(),
           data: state
         }, null, 2);
@@ -8341,6 +6962,178 @@
           openSurveyReport(hp || null);
         });
       });
+      document.querySelectorAll(".hp-qr-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const hp = (state.homeProfiles || []).find(x => x.id === btn.dataset.hpId);
+          if (!hp || !window.KhamDuQR) return;
+          const chart = calcFlyingStarChart(hp.period || 9, Number(hp.deg || 0), 0);
+          window.KhamDuQR.openQRSheet({
+            title: hp.name || `Hồ sơ Nhà (${Number(hp.deg || 0).toFixed(0)}°)`,
+            subtitle: `Tọa ${chart.sitting.name} – Hướng ${chart.facing.name} · Vận ${hp.period || 9} · ${chart.pattern}`,
+            payload: buildAppShareUrl({ deg: hp.deg || 0, p: hp.period || 9 }),
+            ecc: "M",
+            filename: `kham-du-${(hp.id || "nha")}-qr`,
+            caption: "Mở nhanh Tinh Bàn của hồ sơ nhà này trên điện thoại khác."
+          });
+        });
+      });
+      document.querySelectorAll(".hp-sync-ck-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const hp = (state.homeProfiles || []).find(x => x.id === btn.dataset.hpId);
+          if (!hp) return;
+          const typeKey = hp.houseType || "nha-pho";
+          const ckItems = (CHECKLIST_BY_TYPE[typeKey] || CHECKLIST_BY_TYPE["nha-pho"]).items || [];
+          const snap = (state.checklistDone || []).filter(id => ckItems.some(it => it.id === id));
+          const maxW = ckItems.reduce((acc, it) => acc + (it.weight || 0), 0);
+          const doneW = ckItems.reduce((acc, it) => acc + (snap.includes(it.id) ? (it.weight || 0) : 0), 0);
+          hp.checklistDone = snap;
+          hp.checklistPct = maxW > 0 ? Math.round((doneW / maxW) * 100) : 0;
+          hp.updatedAt = new Date().toISOString().slice(0, 10);
+          saveState();
+          render();
+          showToast(`Đã lưu Khảo sát Loan Đầu (${snap.length}/${ckItems.length} mục) vào "${hp.name}"`, "check-square");
+        });
+      });
+      document.querySelectorAll(".hp-open-fp-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const hp = (state.homeProfiles || []).find(x => x.id === btn.dataset.hpId);
+          if (!hp) return;
+          state.activeHomeId = hp.id;
+          state.fsPeriod = hp.period || 9;
+          state.fsDeg = Number(hp.deg || 0);
+          state.ckHouseType = hp.houseType || "nha-pho";
+          state.quaiYear = hp.ownerYear || 1993;
+          state.quaiMonth = hp.ownerMonth || 6;
+          state.quaiDay = hp.ownerDay || 15;
+          state.quaiGender = hp.ownerGender || "male";
+          state.tab = "tools";
+          state.toolSubTab = "floorplan";
+          if (window.KhamDuIDB && window.KhamDuIDB.isAvailable()) {
+            window.KhamDuIDB.loadFloorplan("home:" + hp.id).then((rec) => {
+              if (state.activeHomeId !== hp.id) return;
+              if (rec && rec.dataUrl) {
+                const m = rec.meta || {};
+                window._fpCustomDataUrl = rec.dataUrl;
+                window._fpCustomName = m.name || "";
+                if (Array.isArray(m.poly)) state.fpPoly = m.poly;
+                if (m.pins && typeof m.pins === "object") state.fpPins = m.pins;
+                if (Number.isFinite(m.centerX)) state.fpCenterX = m.centerX;
+                if (Number.isFinite(m.centerY)) state.fpCenterY = m.centerY;
+                if (Number.isFinite(m.northOffset)) state.fpNorthOffset = m.northOffset;
+                if (Number.isFinite(m.imgRot)) state.fpImgRot = m.imgRot;
+                if (typeof m.imgMirror === "boolean") state.fpImgMirror = m.imgMirror;
+                if (Number.isFinite(m.scale)) state.fpScale = m.scale;
+                const img = new Image();
+                img.onload = () => {
+                  window._fpCustomImg = img;
+                  state.fpSample = "custom";
+                  saveState();
+                  if (state.tab === "tools" && state.toolSubTab === "floorplan") render();
+                };
+                img.src = rec.dataUrl;
+              } else {
+                window._fpCustomImg = null;
+                window._fpCustomDataUrl = null;
+                window._fpCustomName = "";
+                state.fpPoly = [];
+                state.fpPins = {};
+                if (state.fpSample === "custom") state.fpSample = "apartment";
+                saveState();
+                if (state.tab === "tools" && state.toolSubTab === "floorplan") render();
+              }
+            }).catch(() => {});
+          }
+          saveState();
+          render();
+          scrollAppTo(0, false);
+          showToast(`Đã mở Mặt Bằng của "${hp.name}"`, "layout-grid");
+        });
+      });
+      document.querySelectorAll(".hp-auto-todo-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const hp = (state.homeProfiles || []).find(x => x.id === btn.dataset.hpId);
+          if (!hp || !window.KhamDuDossier) return;
+          const finish = (fpRec) => {
+            const ckSet = CHECKLIST_BY_TYPE[hp.houseType || "nha-pho"] || CHECKLIST_BY_TYPE["nha-pho"];
+            const checkedIds = Array.isArray(hp.checklistDone) ? hp.checklistDone : (state.checklistDone || []);
+            let missingInfo = null;
+            let pinEvals = [];
+            if (fpRec && fpRec.meta && window.KhamDuToolsPro) {
+              const m = fpRec.meta;
+              const poly = Array.isArray(m.poly) ? m.poly : [];
+              const center = { x: m.centerX ?? 0.5, y: m.centerY ?? 0.5 };
+              const northOff = m.northOffset || 0;
+              const chart = calcFlyingStarChart(hp.period || 9, Number(hp.deg || 0), state.fsAnnualYear || 2026);
+              const qm = calcQuaiMenh(hp.ownerYear || 1993, hp.ownerGender || "male", hp.ownerMonth || 6, hp.ownerDay || 15);
+              if (poly.length >= 3) missingInfo = window.KhamDuToolsPro.analyzeMissingCorners(poly, center, northOff, 4 / 3);
+              const pins = (m.pins && typeof m.pins === "object") ? m.pins : {};
+              for (const k of ["door", "kitchen", "altar", "bed", "wc"]) {
+                if (pins[k]) pinEvals.push(window.KhamDuToolsPro.evaluateFloorPlanPin(k, pins[k], center, northOff, m.scale || 0.92, chart, qm, getMountainByDeg, 4 / 3));
+              }
+            }
+            const added = window.KhamDuDossier.suggestRemediationTodos(hp, ckSet, checkedIds, pinEvals, missingInfo);
+            hp._openTodos = true;
+            if (added.length) {
+              hp.todos = [...(Array.isArray(hp.todos) ? hp.todos : []), ...added].slice(0, 30);
+              hp.updatedAt = new Date().toISOString().slice(0, 10);
+              saveState();
+              render();
+              showToast(`Đã gợi ý ${added.length} việc hóa giải ưu tiên`, "sparkles");
+            } else {
+              saveState();
+              render();
+              showToast("Không còn gợi ý mới (đã đủ hoặc đạt tối đa 30 việc)", "info");
+            }
+          };
+          if (window.KhamDuIDB && window.KhamDuIDB.isAvailable()) {
+            window.KhamDuIDB.loadFloorplan("home:" + hp.id).then(finish).catch(() => finish(null));
+          } else {
+            finish(null);
+          }
+        });
+      });
+      document.querySelectorAll(".hp-todo-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const hp = (state.homeProfiles || []).find(x => x.id === btn.dataset.hpId);
+          if (!hp || !Array.isArray(hp.todos)) return;
+          const t = hp.todos.find(x => x.id === btn.dataset.todoId);
+          if (!t) return;
+          t.done = !t.done;
+          hp._openTodos = true;
+          saveState();
+          render();
+        });
+      });
+      document.querySelectorAll(".hp-todo-del").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const hp = (state.homeProfiles || []).find(x => x.id === btn.dataset.hpId);
+          if (!hp || !Array.isArray(hp.todos)) return;
+          hp.todos = hp.todos.filter(x => x.id !== btn.dataset.todoId);
+          hp._openTodos = true;
+          saveState();
+          render();
+        });
+      });
+      const addHomeTodo = (hpId) => {
+        const hp = (state.homeProfiles || []).find(x => x.id === hpId);
+        const inp = document.querySelector(`.hp-todo-input[data-hp-id="${hpId}"]`);
+        if (!hp || !inp || !window.KhamDuDossier) return;
+        const clean = window.KhamDuDossier.sanitizeTodo({ text: inp.value, priority: "mid", done: false }, (hp.todos || []).length);
+        if (!clean) return;
+        hp.todos = [...(Array.isArray(hp.todos) ? hp.todos : []), clean].slice(0, 30);
+        hp._openTodos = true;
+        hp.updatedAt = new Date().toISOString().slice(0, 10);
+        saveState();
+        render();
+      };
+      document.querySelectorAll(".hp-todo-add-btn").forEach(btn => {
+        btn.addEventListener("click", () => addHomeTodo(btn.dataset.hpId));
+      });
+      document.querySelectorAll(".hp-todo-input").forEach(inp => {
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); addHomeTodo(inp.dataset.hpId); }
+        });
+      });
 
       const v9ToFp = document.getElementById("van9-to-floorplan-btn");
       if (v9ToFp) {
@@ -8388,6 +7181,11 @@
       saveState();
       render();
       resetAppScroll();
+      if (_listScrollMem.read > 24) {
+        scrollAppTo(_listScrollMem.read, false);
+        lastScrollY = _listScrollMem.read;
+      }
+      if (typeof syncScrollChrome === "function") syncScrollChrome();
       if (typeof updateReadProgress === "function") updateReadProgress();
       if (typeof updateReadingPillV26 === "function") updateReadingPillV26();
     });
@@ -8408,6 +7206,16 @@
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const nextTab = btn.dataset.tab;
+        if (nextTab === state.tab && !(nextTab === "read" && state.articleId)) {
+          _listScrollMem[nextTab] = 0;
+          scrollAppTo(0, true);
+          lastScrollY = 0;
+          if (typeof syncScrollChrome === "function") syncScrollChrome();
+          return;
+        }
+        if (!(state.tab === "read" && state.articleId)) {
+          _listScrollMem[state.tab] = Math.round(getAppScrollTop());
+        }
         resetAppScroll();
         if (nextTab === "read" && state.tab === "read" && state.articleId) {
           state.articleId = null;
@@ -8416,6 +7224,11 @@
         saveState();
         render();
         resetAppScroll();
+        if (_listScrollMem[nextTab] > 24) {
+          scrollAppTo(_listScrollMem[nextTab], false);
+          lastScrollY = _listScrollMem[nextTab];
+        }
+        if (typeof syncScrollChrome === "function") syncScrollChrome();
         if (typeof updateReadProgress === "function") updateReadProgress();
         if (typeof updateReadingPillV26 === "function") updateReadingPillV26();
       });
@@ -9770,18 +8583,22 @@
       const chart = calcFlyingStarChart(period, deg, annualYear, state.fsMode, state.fsMonth);
       const qm = calcQuaiMenh(ownerYear, ownerGender, ownerMonth, ownerDay);
       const ckSet = CHECKLIST_BY_TYPE[houseType] || CHECKLIST_BY_TYPE["nha-pho"];
-      const doneItems = ckSet.items.filter(x => state.checklistDone.includes(x.id));
+      const activeCkDone = (profile && Array.isArray(profile.checklistDone)) ? profile.checklistDone : (state.checklistDone || []);
+      const doneItems = ckSet.items.filter(x => activeCkDone.includes(x.id));
       const score = doneItems.reduce((s, x) => s + x.weight, 0);
       const maxScore = ckSet.items.reduce((s, x) => s + x.weight, 0);
       const pct = Math.round((score / maxScore) * 100);
-      const missingItems = ckSet.items.filter(x => !state.checklistDone.includes(x.id));
+      const missingItems = ckSet.items.filter(x => !activeCkDone.includes(x.id));
+      const todos = (profile && Array.isArray(profile.todos)) ? profile.todos : [];
       const houseName = (profile && profile.name) || `Nhà Tọa ${chart.sitting.name} Hướng ${chart.facing.name} (Vận ${period})`;
       const todayStr = new Date().toLocaleDateString("vi-VN");
 
       return {
+        profileId: (profile && profile.id) || "",
         houseName, houseType, houseTypeLabel: houseLabels[houseType] || "Nhà ở",
         period, deg, moveInYear, annualYear, ownerName, ownerYear, ownerMonth, ownerDay, ownerGender,
-        note, todayStr, chart, qm, ckSet, score, maxScore, pct, missingItems
+        note, todayStr, chart, qm, ckSet, score, maxScore, pct, missingItems,
+        todos, floorplanRec: null, pinEvals: [], missingInfo: null
       };
     }
 
@@ -9922,6 +8739,8 @@
             ` : `<div class="text-[13px] font-semibold" style="color: #059669;">Tất cả các tiêu chí Loan Đầu quan trọng cho ${d.ckSet.label} đều đã đạt chuẩn.</div>`}
           </div>
 
+          ${window.KhamDuDossier ? window.KhamDuDossier.renderA4UnifiedDossierHTML(d) : ""}
+
           <!-- Section 4: Ghi chú thực địa & Nguồn đối chiếu -->
           <div class="report-section p-4 rounded-2xl space-y-2" style="background: #F8FAFC; border: 1px solid #E2E8F0;">
             <h3 class="text-[14.5px] font-bold" style="color: #0F172A;">4. Ghi chú thực địa &amp; Cơ sở học thuật</h3>
@@ -9940,6 +8759,26 @@
       const body = document.getElementById("report-sheet-body");
       if (body) body.innerHTML = renderSurveyReportInnerHTML(data);
       openSheet("report-sheet");
+      if (window.KhamDuIDB && window.KhamDuIDB.isAvailable()) {
+        const fpKey = (profile && profile.id) ? ("home:" + profile.id) : getActiveFloorplanKey();
+        window.KhamDuIDB.loadFloorplan(fpKey).then((rec) => {
+          if (window._lastReportPayload !== data || !rec || !rec.dataUrl) return;
+          data.floorplanRec = rec;
+          const m = rec.meta || {};
+          if (window.KhamDuToolsPro) {
+            const poly = Array.isArray(m.poly) ? m.poly : [];
+            const center = { x: m.centerX ?? 0.5, y: m.centerY ?? 0.5 };
+            const northOff = m.northOffset || 0;
+            if (poly.length >= 3) data.missingInfo = window.KhamDuToolsPro.analyzeMissingCorners(poly, center, northOff, 4 / 3);
+            const pins = (m.pins && typeof m.pins === "object") ? m.pins : {};
+            data.pinEvals = ["door", "kitchen", "altar", "bed", "wc"]
+              .filter(k => pins[k])
+              .map(k => window.KhamDuToolsPro.evaluateFloorPlanPin(k, pins[k], center, northOff, m.scale || 0.92, data.chart, data.qm, getMountainByDeg, 4 / 3));
+          }
+          const b = document.getElementById("report-sheet-body");
+          if (b && window._lastReportPayload === data) b.innerHTML = renderSurveyReportInnerHTML(data);
+        }).catch(() => {});
+      }
     }
 
     const closeRepBtn = document.getElementById("close-report-sheet");
@@ -12692,7 +11531,7 @@ function closeDiagramLightbox() {
         </div>
 
         <div class="pt-2 border-t text-[11px] flex items-center justify-between" style="border-color: var(--border-hairline); color: var(--text-tertiary);">
-          <span>Nguồn quy ước: Kham Dư v32.0 (70% Loan Đầu · 20% Huyền Không · 10% Bát Trạch)</span>
+          <span>Nguồn quy ước: Kham Dư v33.0 (70% Loan Đầu · 20% Huyền Không · 10% Bát Trạch)</span>
           <span>100% Offline · Không dùng vật phẩm mê tín</span>
         </div>
       `;
@@ -12779,7 +11618,7 @@ function closeDiagramLightbox() {
       const todayStr = new Date().toLocaleDateString("vi-VN");
       const issues = (sum.activeIssues || []);
       const lines = [
-        `KHAM DƯ v32.0 · TÓM TẮT KHẢO SÁT NHÀ Ở`,
+        `KHAM DƯ v33.0 · TÓM TẮT KHẢO SÁT NHÀ Ở`,
         `Nhà: ${auditWiz.name} (${todayStr})`,
         `Vận ${auditWiz.period} · Hướng ${auditWiz.deg}° (${sum.chart.sitting.name} Tọa – ${sum.chart.facing.name} Hướng)`,
         `Tổng điểm: ${sum.total}/100 (${sum.grade.label})`,
@@ -13260,8 +12099,17 @@ function closeDiagramLightbox() {
         const termParam = qs.get("term");
         const degParam = qs.get("deg");
         const pParam = qs.get("p");
-        if (!sc && !artParam && !termParam && degParam === null && pParam === null) return;
+        const syncParam = qs.get("sync");
+        if (!sc && !artParam && !termParam && !syncParam && degParam === null && pParam === null) return;
         setTimeout(() => {
+          if (syncParam && syncParam.startsWith("KD28:")) {
+            try { history.replaceState(null, "", location.pathname); } catch (_) {}
+            if (confirm("Bạn nhận được Mã đồng bộ Kham Dư từ liên kết QR. Nạp dữ liệu này vào thiết bị (ghi đè tiến độ & hồ sơ hiện tại)?")) {
+              const res = decodeAndApplySyncCode(syncParam);
+              showToast(res.msg, res.ok ? "check-circle-2" : "alert-triangle");
+            }
+            return;
+          }
           if (artParam && typeof ARTICLES !== "undefined" && ARTICLES.some(a => a.id === artParam)) {
             state.tab = "read";
             state.readSubTab = "chapters";
@@ -13363,7 +12211,7 @@ function closeDiagramLightbox() {
       // Editorial Header
       ctx.fillStyle = "#0F6A56";
       ctx.font = "bold 20px Georgia, serif";
-      ctx.fillText(`KHAM DƯ v32.0 · Tọa ${chart.sitting.name} Hướng ${chart.facing.name} (${chart.deg.toFixed(1)}°) · Vận ${chart.period}`, pad, 34);
+      ctx.fillText(`KHAM DƯ v33.0 · Tọa ${chart.sitting.name} Hướng ${chart.facing.name} (${chart.deg.toFixed(1)}°) · Vận ${chart.period}`, pad, 34);
       ctx.fillStyle = "#5C564C";
       ctx.font = "600 14px -apple-system, BlinkMacSystemFont, sans-serif";
       const modeLbl = state.fpOverlay === "la-kinh" ? "La Kinh 24 Sơn" : state.fpOverlay === "bat-trach" ? "Bát Trạch" : "Cửu Cung Huyền Không";
@@ -13423,7 +12271,7 @@ function closeDiagramLightbox() {
       const knownFc = Array.isArray(state.flashKnown) ? state.flashKnown.length : 0;
 
       const lines = [
-        `# Sổ tay Cá nhân · Kham Dư v32.0`,
+        `# Sổ tay Cá nhân · Kham Dư v33.0`,
         ``,
         `- **Ngày xuất:** ${todayStr}`,
         `- **Tiến độ đọc:** ${doneCh}/${ARTICLES.length} chương`,
@@ -13466,13 +12314,13 @@ function closeDiagramLightbox() {
         lines.push(`_(Chưa tô sáng trích dẫn nào)_`);
       }
       lines.push(`---`);
-      lines.push(`_Xuất từ ứng dụng Kham Dư v32.0 · 100% Offline_`);
+      lines.push(`_Xuất từ ứng dụng Kham Dư v33.0 · 100% Offline_`);
       return lines.join("\n");
     }
 
     function encodeSyncCode() {
       const payload = {
-        v: "32.0",
+        v: "33.0",
         ts: Date.now(),
         readDone: state.readDone || [],
         bookmarks: state.bookmarks || [],
@@ -13510,7 +12358,41 @@ function closeDiagramLightbox() {
         for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
         const data = JSON.parse(new TextDecoder().decode(bytes));
         if (!data || typeof data !== "object" || !data.v) return { ok: false, msg: "Cấu trúc mã đồng bộ không hợp lệ" };
-        const cleanSync = window.KhamDuSanitize ? window.KhamDuSanitize.sanitizeImportedState(data, DEFAULT_STATE) : data;
+        let expanded = data;
+        if (data.c === 1) {
+          const typeMap = ["nha-pho", "chung-cu", "biet-thu"];
+          expanded = {
+            v: data.v,
+            ts: data.ts,
+            homeProfiles: Array.isArray(data.h) ? data.h.filter(Array.isArray).slice(0, 6).map(a => ({
+              id: String(a[0] || ("home-" + Date.now())),
+              name: String(a[1] || "Ngôi nhà").slice(0, 40),
+              houseType: typeMap[a[2]] || "nha-pho",
+              period: Number(a[3]) || 9,
+              deg: Number(a[4]) || 0,
+              ownerYear: Number(a[5]) || 1993,
+              ownerMonth: Number(a[6]) || 6,
+              ownerDay: Number(a[7]) || 15,
+              ownerGender: a[8] === 1 ? "female" : "male"
+            })) : undefined
+          };
+          if (Array.isArray(data.q)) {
+            if (typeof data.q[0] === "number") expanded.quaiYear = data.q[0];
+            if (typeof data.q[1] === "number") expanded.quaiMonth = data.q[1];
+            if (typeof data.q[2] === "number") expanded.quaiDay = data.q[2];
+            expanded.quaiGender = data.q[3] === 1 ? "female" : "male";
+          }
+          if (Array.isArray(data.f)) {
+            if (typeof data.f[0] === "number") expanded.fsPeriod = data.f[0];
+            if (typeof data.f[1] === "number") expanded.fsDeg = data.f[1];
+          }
+          if (Array.isArray(data.r)) expanded.readDone = data.r;
+          if (Array.isArray(data.b)) expanded.bookmarks = data.b;
+          if (Array.isArray(data.p)) expanded.planDone = data.p;
+          if (Array.isArray(data.sd)) expanded.studyDaysDone = data.sd;
+          if (Array.isArray(data.fk)) expanded.flashKnown = data.fk;
+        }
+        const cleanSync = window.KhamDuSanitize ? window.KhamDuSanitize.sanitizeImportedState(expanded, DEFAULT_STATE) : expanded;
         if (Array.isArray(cleanSync.readDone)) state.readDone = cleanSync.readDone;
         if (Array.isArray(cleanSync.bookmarks)) state.bookmarks = cleanSync.bookmarks;
         if (cleanSync.notes && typeof cleanSync.notes === "object") state.notes = cleanSync.notes;
@@ -13576,6 +12458,29 @@ function closeDiagramLightbox() {
         } else {
           showKdToast("Đã tạo Mã đồng bộ KD28 trong ô văn bản");
         }
+        return;
+      }
+      if (e.target.closest("#qr-sync-code-btn")) {
+        if (!window.KhamDuQR) return;
+        const full = encodeSyncCode();
+        const compact = encodeCompactSyncCodeForQR();
+        const fullBytes = window.KhamDuQR.utf8Bytes(full).length;
+        const maxB = window.KhamDuQR.MAX_BYTES || 1273;
+        const deepUrl = buildAppShareUrl({ sync: compact });
+        const useDeepAsPrimary = window.KhamDuQR.utf8Bytes(deepUrl).length <= maxB;
+        window.KhamDuQR.openQRSheet({
+          title: "Mã QR Đồng bộ Offline",
+          subtitle: "Quét trên thiết bị khác để chuyển nhanh dữ liệu",
+          payload: useDeepAsPrimary ? deepUrl : compact,
+          altPayload: useDeepAsPrimary ? compact : undefined,
+          primaryLabel: "Liên kết tự nạp",
+          altLabel: "Mã KD28 gọn",
+          ecc: "L",
+          filename: "kham-du-sync-qr",
+          caption: fullBytes > maxB
+            ? `Bản đầy đủ (${fullBytes} byte) vượt cỡ QR nên tự rút gọn (tiến độ, hồ sơ nhà, thông số). Để mang cả ghi chú dài, hãy bấm "Tạo & Sao chép Mã" hoặc xuất tệp .JSON.`
+            : "Quét để mở ứng dụng & tự động đề nghị nạp dữ liệu đồng bộ."
+        });
         return;
       }
       if (e.target.closest("#apply-sync-code-btn")) {
@@ -13994,12 +12899,16 @@ function closeDiagramLightbox() {
         if (wrap) wrap.classList.remove("visible");
         decorateLibraryResumeBadges();
       }
+      if (state.tab === "saved" && (state.savedSubTab || "homes") === "homes" && window.KhamDuDossier) {
+        window.KhamDuDossier.hydrateHomeFloorplanSlots(state.homeProfiles || [], window.KhamDuIDB, window.KhamDuToolsPro, calcFlyingStarChart, calcQuaiMenh, getMountainByDeg);
+      }
       initPlateShimmerV26();
       if (window.KhamDuUI31 && window.KhamDuUI31.refreshScrollFades) window.KhamDuUI31.refreshScrollFades();
 
       // Bind Saved -> Highlights card actions
       document.querySelectorAll(".hl-jump-btn").forEach(btn => {
         btn.addEventListener("click", () => {
+          if (!(state.tab === "read" && state.articleId)) _listScrollMem[state.tab] = Math.round(getAppScrollTop());
           state.tab = "read";
           state.articleId = btn.dataset.artId;
           state.lastArticleId = btn.dataset.artId;

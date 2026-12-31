@@ -1,4 +1,4 @@
-KHAM DƯ — CẨM NANG & CÔNG CỤ PHONG THỦY CHÍNH TÔNG (v32.0 · 145 TRANH KIẾN TRÚC · 100% OFFLINE)
+KHAM DƯ — CẨM NANG & CÔNG CỤ PHONG THỦY CHÍNH TÔNG (v33.0 · 145 TRANH KIẾN TRÚC · 100% OFFLINE)
 ======================================================================================================
 
 Điểm mới ở bản v27.0 (Gói Vá QA 1 & 2):
@@ -8,7 +8,7 @@ KHAM DƯ — CẨM NANG & CÔNG CỤ PHONG THỦY CHÍNH TÔNG (v32.0 · 145 TRA
 - Nâng cấp Service Worker (lọc riêng yêu cầu GET + fallback offline về ./index.html) và chống kéo cuộn nền trên iOS Safari (.ios-sheet overscroll-behavior: contain).
 - Đồng bộ phiên bản v27.0 trong tệp sao lưu JSON và tài liệu hướng dẫn.
 
-Tổng quan toàn bộ tính năng hiện có (v32.0):
+Tổng quan toàn bộ tính năng hiện có (v33.0):
 - 21 Chương học chuyên sâu (kèm hộp Ghi nhớ nhanh và trích dẫn ẩn 3 lớp Kinh điển · Drive · Hiệu đính).
 - 212 Thuật ngữ chuẩn chữ Hán phồn thể (212/212 thuật ngữ đủ trường & gắn thẻ chạm-giải-nghĩa trực tiếp trong bài; 0 mục mồ côi; đã đối chiếu trực tiếp 12/36 tập Drive).
 - 64 câu Mini-Quiz (đảo phương án ngẫu nhiên, cân bằng độ dài) + Bài kiểm tra cuối khóa 20 câu + 47 Thẻ Ghi Nhớ (Flashcards, 0 thẻ bị cắt, ≤ 160 ký tự) có bộ lọc "Chỉ ôn chưa thuộc".
@@ -16,7 +16,7 @@ Tổng quan toàn bộ tính năng hiện có (v32.0):
 - 6 Công cụ tính toán thực chiến (Quái Mệnh Lập Xuân, Thước Lỗ Ban 52.2/42.9/38.8 cm, Tinh Bàn 24 Sơn + Thế Quái + Lưu Niên 2025–2035, Áp Mặt Bằng, Trạch Nhật 2025–2030, Khảo sát Loan Đầu 39 mục (13 mục × 3 loại nhà, đủ 3 mức chi phí)) + Trợ lý 5 Bước + Bảng Tra Nhanh 1 Trang + 3 Sơ đồ Trực quan Nhập môn + Lộ trình 30 Ngày.
 
 Hướng dẫn mở nhanh:
-- Mở trực tiếp tệp index.html trên trình duyệt, hoặc triển khai thư mục kham-du-v32.0 lên máy chủ tĩnh/HTTPS và chọn "Thêm vào Màn hình chính" (Add to Home Screen) trên iPhone/iPad để dùng như ứng dụng offline 100%.
+- Mở trực tiếp tệp index.html trên trình duyệt, hoặc triển khai thư mục kham-du-v33.0 lên máy chủ tĩnh/HTTPS và chọn "Thêm vào Màn hình chính" (Add to Home Screen) trên iPhone/iPad để dùng như ứng dụng offline 100%.
 
 
 === v31.7 (Sửa triệt để lỗi bung thanh tiêu đề & mất Tabbar trên iOS PWA) ===

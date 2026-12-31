@@ -1,4 +1,4 @@
-/* Kham Dư v32.0 — Bộ Nâng Cấp Thị Giác, WCAG AA, Tiện ích Offline, App-Shell iOS, Công cụ Thực Địa Pro & Trải Nghiệm Đọc "Mực – Giấy – Ngọc" (100% Offline) */
+/* Kham Dư v33.0 — Bộ Nâng Cấp Thị Giác, WCAG AA, Tiện ích Offline, App-Shell iOS, Công cụ Thực Địa Pro & Trải Nghiệm Đọc "Mực – Giấy – Ngọc" (100% Offline) */
 
 :root {
   color-scheme: light;
@@ -1250,4 +1250,64 @@ html.sheet-scroll-lock #app-scroll {
 .kd-tp-saved-load strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kd-tp-saved-load span { color: var(--accent); font-size: 11.5px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .kd-tp-icon-del { width: 26px; height: 26px; border-radius: 8px; background: var(--danger-soft, var(--bad-soft)); color: var(--danger, var(--bad)); border: none; font-size: 16px; line-height: 1; cursor: pointer; flex-shrink: 0; }
+
+/* 14. v33.0: Gói C — Hồ sơ Nhà Hợp nhất, Mã QR Offline & Desktop TOC Anti-Jitter (.kd-gc-*) */
+@keyframes fadeOnly {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (min-width: 1024px) {
+  .article-split-shell.view-fade {
+    animation: fadeOnly 0.2s ease-out;
+  }
+}
+
+.kd-gc-dossier { display: flex; flex-direction: column; gap: 9px; padding-top: 8px; border-top: 0.5px solid var(--border-hairline); }
+.kd-gc-score-row { display: flex; flex-direction: column; gap: 5px; }
+.kd-gc-score-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-primary); }
+.kd-gc-score-title strong { color: var(--accent); }
+.kd-gc-bar-track { display: flex; height: 7px; width: 100%; border-radius: 999px; overflow: hidden; background: var(--bg-subtle); gap: 2px; }
+.kd-gc-bar-loan { height: 100%; background: var(--accent-solid); }
+.kd-gc-bar-hk { height: 100%; background: var(--gold); }
+.kd-gc-bar-bt { height: 100%; background: var(--text-secondary, #64748B); }
+.kd-gc-score-legend { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11px; color: var(--text-tertiary); }
+.kd-gc-score-legend strong { color: var(--text-secondary); }
+
+.kd-gc-fp-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; border-radius: 11px; background: var(--bg-subtle); border: 0.5px solid var(--border-hairline); }
+.kd-gc-fp-preview { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.kd-gc-fp-thumb { width: 42px; height: 32px; object-fit: cover; border-radius: 6px; border: 0.5px solid var(--border); flex-shrink: 0; background: #FFFFFF; }
+.kd-gc-fp-name { font-size: 12px; font-weight: 700; color: var(--text-primary); }
+
+.kd-gc-todo-box { border-radius: 11px; background: var(--bg-subtle); border: 0.5px solid var(--border-hairline); padding: 7px 10px; }
+.kd-gc-todo-sum { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--text-primary); list-style: none; user-select: none; }
+.kd-gc-todo-sum::-webkit-details-marker { display: none; }
+.kd-gc-todo-body { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; margin-top: 7px; border-top: 0.5px solid var(--border-hairline); }
+.kd-gc-todo-list { display: flex; flex-direction: column; gap: 5px; }
+.kd-gc-todo-row { display: flex; align-items: flex-start; gap: 7px; padding: 6px 8px; border-radius: 9px; background: var(--bg-surface); border: 0.5px solid var(--border-hairline); }
+.kd-gc-todo-row.is-done { opacity: 0.65; }
+.kd-gc-todo-row.is-done .kd-gc-todo-text span:first-child { text-decoration: line-through; }
+.kd-gc-todo-check { width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--accent); background: transparent; color: #FFFFFF; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; margin-top: 1px; }
+.kd-gc-todo-row.is-done .kd-gc-todo-check { background: var(--accent-solid); border-color: var(--accent-solid); }
+.kd-gc-todo-text { flex: 1; min-width: 0; font-size: 12px; line-height: 1.4; color: var(--text-primary); display: flex; flex-direction: column; gap: 2px; }
+.kd-gc-prio { display: inline-block; width: fit-content; font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; }
+.kd-gc-prio.prio-high { background: var(--danger-soft, var(--bad-soft)); color: var(--danger, var(--bad)); }
+.kd-gc-prio.prio-mid { background: var(--warn-soft, var(--gold-soft)); color: var(--warn, var(--gold)); }
+.kd-gc-prio.prio-low { background: var(--bg-subtle); color: var(--text-tertiary); }
+
+/* Offline ISO/IEC 18004 QR Modal */
+#kd-qr-overlay { position: fixed; inset: 0; z-index: 90; background: rgba(0, 0, 0, 0.56); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+#kd-qr-overlay.open { display: flex; }
+.kd-gc-qr-sheet { width: 100%; max-width: 360px; max-height: 92vh; overflow-y: auto; border-radius: 20px; padding: 16px; background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+.kd-gc-qr-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.kd-gc-qr-title { font-size: 16px; font-weight: 800; line-height: 1.25; }
+.kd-gc-qr-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.kd-gc-qr-close { width: 32px; height: 32px; border-radius: 999px; border: none; background: var(--bg-subtle); color: var(--text-primary); font-size: 20px; line-height: 1; cursor: pointer; flex-shrink: 0; }
+.kd-gc-qr-frame { background: #FFFFFF !important; border-radius: 14px; padding: 10px; border: 1px solid #DDD6C7; display: flex; align-items: center; justify-content: center; margin: 0 auto; max-width: 280px; }
+.kd-gc-qr-frame svg { display: block; width: 100%; height: auto; }
+.kd-gc-qr-err { font-size: 12.5px; color: #B91C1C; padding: 16px 8px; text-align: center; line-height: 1.45; }
+.kd-gc-qr-meta { text-align: center; font-size: 11px; color: var(--text-tertiary); margin-top: 9px; font-weight: 600; }
+.kd-gc-qr-cap { text-align: center; font-size: 12px; color: var(--text-secondary); margin-top: 4px; line-height: 1.4; }
+.kd-gc-qr-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
+.kd-gc-qr-actions .kd-tp-btn-soft { width: auto; }
+
 

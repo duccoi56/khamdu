@@ -1,11 +1,12 @@
-// Kham Dư v32.0 — Service Worker 2 tầng cache độc lập (Shell + 145 Tranh bất biến)
-const SHELL_CACHE = 'kham-du-v32-0-offline';
+// Kham Dư v33.0 — Service Worker 2 tầng cache độc lập (Shell + 145 Tranh bất biến)
+const SHELL_CACHE = 'kham-du-v33-0-offline';
 const MEDIA_CACHE = 'kham-du-plates-v4';
 
 // Tầng 1: Core Shell gọn nhẹ (bỏ icon-1024.png ~91 KB khỏi precache)
 const CORE_ASSETS = [
   './',
   './index.html',
+  './js/icons-offline.js',
   './js/sanitize.js',
   './js/storage-idb.js',
   './js/search-vn.js',
@@ -15,14 +16,18 @@ const CORE_ASSETS = [
   './js/ui-v31.js',
   './js/before-after.js',
   './js/tools-pro.js',
+  './js/qr-offline.js',
+  './js/home-dossier.js',
   './css/editorial-v31.css',
   './data/glossary.js',
   './data/articles.js',
   './data/study-data.js',
   './data/cases-and-compare.js',
   './data/star-combos.js',
+  './js/fengshui-engine.js',
   './data/plates-catalog.js',
   './data/gallery-catalog.js',
+  './js/diagrams-svg.js',
   './manifest.webmanifest',
   './favicon.ico',
   './icons/favicon-32.png',

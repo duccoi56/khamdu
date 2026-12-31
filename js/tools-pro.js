@@ -1,4 +1,4 @@
-// Kham Dư v32.0 — Gói A: Công cụ Thực Địa Chuyên Sâu (100% Offline, Node-VM-safe)
+// Kham Dư v33.0 — Gói A: Công cụ Thực Địa Chuyên Sâu (100% Offline, Node-VM-safe)
 // - Mặt Bằng Thông Minh: Đa giác tính tâm Thái Cực, Khuyết góc, Ghim 5 phòng & Xuất chú thích PNG
 // - Trạch Nhật Pro: 12 Canh Giờ Hoàng Đạo, Tìm ngày Cát xuyên tháng & Xuất Lịch .ics
 // - Huyền Không Vận 9 Pro: So sánh Đổi Vận (Vận cũ ↔ Vận 9) & Bản đồ nhiệt Lưu Nguyệt 12 tháng
@@ -705,7 +705,7 @@
       `Ngày: ${dayInfo.canChi} · Trực ${dayInfo.truc ? dayInfo.truc.name : ""}`,
       lunarTxt ? `Âm lịch (UTC+7): ${lunarTxt}` : "",
       hourLine,
-      "Nguồn tính: Kham Dư v32.0 (100% Offline, chuẩn Tiết Khí)"
+      "Nguồn tính: Kham Dư v33.0 (100% Offline, chuẩn Tiết Khí)"
     ].filter(Boolean).join("\n");
 
     return [

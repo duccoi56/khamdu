@@ -44,6 +44,7 @@ console.log("=== KHAM DƯ · BỘ TỰ KIỂM TRA TRƯỚC PHÁT HÀNH ===\n");
 const html = fs.readFileSync(htmlPath, "utf8");
 const sw = fs.readFileSync(swPath, "utf8");
 const MODULE_FILES = [
+  "js/icons-offline.js",
   "js/sanitize.js",
   "js/storage-idb.js",
   "js/search-vn.js",
@@ -55,10 +56,14 @@ const MODULE_FILES = [
   "data/study-data.js",
   "data/cases-and-compare.js",
   "data/star-combos.js",
+  "js/fengshui-engine.js",
   "data/plates-catalog.js",
   "data/gallery-catalog.js",
+  "js/diagrams-svg.js",
   "js/before-after.js",
   "js/tools-pro.js",
+  "js/qr-offline.js",
+  "js/home-dossier.js",
 ];
 const moduleContents = MODULE_FILES.map(f => fs.readFileSync(path.join(__dirname, f), "utf8"));
 const fullText = html + "\n" + moduleContents.join("\n");
@@ -264,13 +269,10 @@ check("7. Trích dẫn Drive (không còn 'Chuyên đề:' thiếu trang) & 0 l�
 check("8. Ví dụ tính tay khớp 100% công cụ thực tế (Quái Mệnh · Tinh Bàn · Trạch Nhật)", () => {
   const engStart = mainJs.indexOf("const QUAI_INFO =");
   const engEnd = mainJs.indexOf("const NON_SUPERSTITION_MYTHS =", engStart);
-  const tnStart = mainJs.indexOf("const TN_STEMS =");
-  const tnEnd = mainJs.indexOf("function renderCasesView()", tnStart);
   const sb = {};
   vm.createContext(sb);
   vm.runInContext(
     mainJs.slice(engStart, engEnd) + "\n" +
-    mainJs.slice(tnStart, tnEnd) + "\n" +
     "this.calcQuaiMenh = calcQuaiMenh; this.calcFlyingStarChart = calcFlyingStarChart; this.evalTrachNhatDay = evalTrachNhatDay;",
     sb
   );
@@ -319,8 +321,7 @@ check("9. Các lỗi đã sửa ở v28.20 không tái diễn", () => {
   const a = mainJs.indexOf("const QUAI_INFO ="), b = mainJs.indexOf("const NON_SUPERSTITION_MYTHS =", a);
   const sbT = {};
   vm.createContext(sbT);
-  const c = mainJs.indexOf("const TN_STEMS ="), d2 = mainJs.indexOf("function renderCasesView()", c);
-  vm.runInContext(mainJs.slice(a, b) + "\n" + mainJs.slice(c, d2) + "\nthis.f = calcFlyingStarChart;", sbT);
+  vm.runInContext(mainJs.slice(a, b) + "\nthis.f = calcFlyingStarChart;", sbT);
   const tm = d => sbT.f(9, d, 0, "ha-quai", 0).thanhMon.map(x => x.name).join();
   assert(tm(90) === "Đông Bắc" && tm(180) === "", `Thành Môn lệch: 90°=${tm(90)} · 180°=${tm(180)}`);
 
@@ -656,15 +657,12 @@ check("20. Kiểm định Gói A (v32.0): Mặt Bằng đa giác/ghim, Trạch N
 
   const engStart = mainJs.indexOf("const QUAI_INFO =");
   const engEnd = mainJs.indexOf("const NON_SUPERSTITION_MYTHS =", engStart);
-  const tnStart = mainJs.indexOf("const TN_STEMS =");
-  const tnEnd = mainJs.indexOf("function renderCasesView()", tnStart);
   const sb = {};
   vm.createContext(sb);
   vm.runInContext(
     fs.readFileSync(path.join(__dirname, "js/sanitize.js"), "utf8") + "\n" +
     fs.readFileSync(tpPath, "utf8") + "\n" +
     mainJs.slice(engStart, engEnd) + "\n" +
-    mainJs.slice(tnStart, tnEnd) + "\n" +
     "this.TP = KhamDuToolsPro; this.calcFlyingStarChart = calcFlyingStarChart; this.calcQuaiMenh = calcQuaiMenh; this.evalTrachNhatDay = evalTrachNhatDay; this.evalLoBan = evalLoBan; this.LOBAN_RULERS = LOBAN_RULERS; this.TN_STEMS = TN_STEMS; this.TN_BRANCHES = TN_BRANCHES; this.MT_TO_BRANCH = MT_TO_BRANCH; this.getMountainByDeg = getMountainByDeg;",
     sb
   );
@@ -715,6 +713,121 @@ check("20. Kiểm định Gói A (v32.0): Mặt Bằng đa giác/ghim, Trạch N
   assert(opt && opt.best.length >= 1, "findNearestGoodLoBan không gợi ý được mốc");
 
   return `index.html ${htmlSizeKb} KiB · L-shape/5 ghim · 12 giờ Hoàng Đạo & .ics · Đổi Vận 8↔9 · Tape Lỗ Ban OK`;
+});
+
+
+// 21. Kiểm định Gói C (v33.0): Tách 3 mô-đun cốt lõi, QR ISO/IEC 18004 offline, Hồ sơ Hợp nhất + A4 & Scroll Memory
+check("21. Kiểm định Gói C (v33.0): Modular extraction, QR ISO 18004 offline, Hồ sơ Hợp nhất & Scroll Memory", () => {
+  const newMods = ["js/icons-offline.js", "js/fengshui-engine.js", "js/diagrams-svg.js", "js/qr-offline.js", "js/home-dossier.js"];
+  for (const f of newMods) {
+    assert(fs.existsSync(path.join(__dirname, f)), `Thiếu tệp Gói C: ${f}`);
+    assert(html.includes(`./${f}`), `index.html thiếu thẻ nạp ./${f}`);
+    assert(sw.includes(`./${f}`), `sw.js CORE_ASSETS thiếu ./${f}`);
+  }
+  const htmlSizeKb = Math.round(Buffer.byteLength(html, "utf8") / 1024);
+  assert(htmlSizeKb < 780, `index.html sau Gói C vẫn lớn (${htmlSizeKb} KiB >= 780 KiB)`);
+
+  // 21a. Kiểm tra 0 thiếu biểu tượng Lucide trong icons-offline.js
+  const sbIc = {};
+  vm.createContext(sbIc);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "js/icons-offline.js"), "utf8"), sbIc);
+  const iconKeys = new Set(Object.keys(sbIc.lucide.ICONS || {}));
+  const usedIcons = new Set();
+  for (const m of fullText.matchAll(/data-lucide="([a-z0-9-]+)"/g)) usedIcons.add(m[1]);
+  const missingIcons = [...usedIcons].filter(k => !iconKeys.has(k));
+  assert(missingIcons.length === 0, `Thiếu biểu tượng Lucide offline: ${missingIcons.join(", ")}`);
+
+  // 21b. QR ISO/IEC 18004 (finder + timing + SVG + over-capacity guard)
+  const sbQr = {};
+  vm.createContext(sbQr);
+  vm.runInContext(
+    fs.readFileSync(path.join(__dirname, "js/sanitize.js"), "utf8") + "\n" +
+    fs.readFileSync(path.join(__dirname, "js/qr-offline.js"), "utf8"),
+    sbQr
+  );
+  const QR = sbQr.KhamDuQR;
+  const checkFinder = (m, r0, c0) => {
+    for (let r = 0; r < 7; r++) {
+      for (let c = 0; c < 7; c++) {
+        const exp = (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+        if (Boolean(m[r0 + r][c0 + c]) !== exp) return false;
+      }
+    }
+    return true;
+  };
+  const qUrl = QR.encode("https://khamdu.vn/?deg=180&p=9", "M");
+  assert(qUrl && qUrl.version >= 1 && qUrl.ecc === "M", "QR URL ngắn lỗi");
+  assert(checkFinder(qUrl.modules, 0, 0) && checkFinder(qUrl.modules, 0, qUrl.size - 7) && checkFinder(qUrl.modules, qUrl.size - 7, 0), "Finder pattern QR URL lỗi");
+  assert(qUrl.modules[6][8] === true && qUrl.modules[6][9] === false && qUrl.modules[8][6] === true, "Timing pattern QR URL lỗi");
+  const svgUrl = QR.toSVG(qUrl);
+  assert(svgUrl.startsWith("<svg") && svgUrl.endsWith("</svg>"), "QR toSVG lỗi");
+
+  // Verify ISO/IEC 18004 V1–V25 matrix codeword math for both L and M
+  for (let v = 1; v <= 25; v++) {
+    const mx = QR.makeEmptyMatrix(v);
+    let unreserved = 0;
+    for (let r = 0; r < mx.size; r++) {
+      for (let c = 0; c < mx.size; c++) if (!mx.reserved[r][c]) unreserved++;
+    }
+    const totalCw = Math.floor(unreserved / 8);
+    for (const ecc of ["L", "M"]) {
+      const [tblTotal, ecPerBlk, g1B, g1D, g2B, g2D] = QR.EC_TABLE[ecc][v];
+      assert(totalCw === tblTotal, `QR V${v}-${ecc} totalCw=${totalCw} != table=${tblTotal}`);
+      const calcTotal = g1B * g1D + g2B * g2D + ecPerBlk * (g1B + g2B);
+      assert(calcTotal === tblTotal, `QR V${v}-${ecc} block sum=${calcTotal} != table=${tblTotal}`);
+    }
+  }
+  const kd28Payload = "KD28:" + "A".repeat(425);
+  const qKd = QR.encode(kd28Payload, "L");
+  assert(qKd && qKd.version <= 15 && qKd.ecc === "L", "QR KD28 ~430B lỗi");
+  assert(checkFinder(qKd.modules, 0, 0) && checkFinder(qKd.modules, 0, qKd.size - 7) && checkFinder(qKd.modules, qKd.size - 7, 0), "Finder pattern QR KD28 lỗi");
+  const qBig = QR.encode("B".repeat(1000), "L");
+  assert(qBig && qBig.version === 22 && qBig.ecc === "L", `QR 1000B kỳ vọng V22-L, nhận V${qBig && qBig.version}-${qBig && qBig.ecc}`);
+  assert(checkFinder(qBig.modules, 0, 0) && checkFinder(qBig.modules, 0, qBig.size - 7) && checkFinder(qBig.modules, qBig.size - 7, 0), "Finder pattern QR 1000B lỗi");
+  assert(QR.encode("X".repeat(1274), "L") === null, "QR vượt 1273 byte phải trả về null");
+
+  // 21c. KhamDuDossier (XSS escape, auto-suggest, strip & A4 HTML)
+  const sbDos = {};
+  vm.createContext(sbDos);
+  vm.runInContext(
+    fs.readFileSync(path.join(__dirname, "js/sanitize.js"), "utf8") + "\n" +
+    fs.readFileSync(path.join(__dirname, "js/home-dossier.js"), "utf8"),
+    sbDos
+  );
+  const DOS = sbDos.KhamDuDossier;
+  const xssHome = DOS.normalizeDossierFields({
+    id: "h1",
+    name: "<script>alert(1)</script>",
+    checklistDone: ["a1"],
+    todos: [{ id: "t1", text: "<img src=x onerror=alert(1)>", priority: "high", done: false }]
+  });
+  const sug = DOS.suggestRemediationTodos(
+    xssHome,
+    { items: [{ id: "a1", weight: 10, fix: "X" }, { id: "a2", weight: 10, tiers: { free: "Mở thoáng cửa sổ" } }] },
+    ["a1"],
+    [{ label: "Bếp", dir: "Tây Bắc", tone: "bad", badge: "Kỵ", summary: "Hỏa khắc Kim. Cần xử lý." }],
+    { isRegular: false, missing: [{ dir: "Đông Bắc", missingPct: 24, severity: "high", remedy: "Tăng sáng" }] }
+  );
+  assert(sug.length === 3, `suggestRemediationTodos lệch số lượng: ${sug.length}`);
+  const strip = DOS.renderHomeDossierStripHTML(xssHome, { total: 80, loanScore: 55, hkScore: 17, btScore: 8 }, { items: [{ id: "a1" }] });
+  assert(!strip.includes("<img src=x") && strip.includes("data-hp-fp-slot") && strip.includes("70 Loan Đầu"), "Strip Hồ sơ lỗi hoặc hổng XSS");
+  const a4 = DOS.renderA4UnifiedDossierHTML({
+    houseName: xssHome.name,
+    todos: xssHome.todos,
+    floorplanRec: { dataUrl: "data:image/png;base64,AA==" },
+    pinEvals: [],
+    missingInfo: null
+  });
+  assert(!a4.includes("<script>") && !a4.includes("<img src=x") && a4.includes("Kế Hoạch Hóa Giải"), "A4 Unified Dossier lỗi hoặc hổng XSS");
+
+  // 21d. Scroll Memory, ?sync=, QR buttons & CSS fadeOnly
+  for (const tok of ["_listScrollMem", 'qs.get("sync")', "qr-van9-btn", "qr-sync-code-btn", "encodeCompactSyncCodeForQR"]) {
+    assert(html.includes(tok), `index.html thiếu Gói C hook: ${tok}`);
+  }
+  const cssTxt = fs.readFileSync(path.join(__dirname, "css/editorial-v31.css"), "utf8");
+  assert(cssTxt.includes("@keyframes fadeOnly") && cssTxt.includes(".kd-gc-qr-frame"), "editorial-v31.css thiếu fadeOnly hoặc .kd-gc-qr-frame");
+
+  return `index.html ${htmlSizeKb} KiB · 0 thiếu icon (${iconKeys.size}) · QR V${qUrl.version}-M / V${qKd.version}-L OK · Dossier/A4 XSS-safe · Scroll Mem & fadeOnly OK`;
 });
 
 console.log(`\n=== KẾT QUẢ: ${passed}/${passed + failed} ĐẠT${failed ? ` · ${failed} LỖI` : " · SẴN SÀNG PHÁT HÀNH"} ===`);

@@ -1,4 +1,4 @@
-// Kham Dư v32.0 — Thanh kéo so sánh Trước → Sau cho 16 Sơ đồ Án lệ & Lightbox Raster Split (100% Offline)
+// Kham Dư v33.0 — Thanh kéo so sánh Trước → Sau cho 16 Sơ đồ Án lệ & Lightbox Raster Split (100% Offline)
 (function (global) {
   "use strict";
 
